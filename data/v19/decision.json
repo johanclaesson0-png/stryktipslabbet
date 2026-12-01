@@ -1,9 +1,745 @@
 {
   "schema": "stryktipslabbet-decision-studio-v19",
-  "status": "Ingen verifierad öppen kupong",
-  "created_at_utc": "2026-11-30T15:30:54.163811+00:00",
-  "matches": [],
-  "systems": [],
-  "review_order": [],
-  "models_available": []
+  "draw_number": 4982,
+  "observed_at_utc": "2026-12-01T06:08:28.150591+00:00",
+  "reg_close_time": "2026-12-05T14:59:00+00:00",
+  "source_snapshot_sha256": "1992acddebbc0a6838b9824cfb59dd246bf1b7b9efe79200450cb0dcdaad3dd2",
+  "created_at_utc": "2026-12-01T06:08:39.147228+00:00",
+  "status": "förhandsfryst – experimentella alternativ, ingen automatisk ändring",
+  "models_available": [
+    "form",
+    "value"
+  ],
+  "factor_evidence": {
+    "form": "ingen påvisad förbättring",
+    "player": "otillräckligt underlag",
+    "value": "endast experimentella systemjämförelser"
+  },
+  "matches": [
+    {
+      "number": 1,
+      "home": "Brentford",
+      "away": "Manchester City",
+      "market_p": [
+        0.262278,
+        0.242607,
+        0.495116
+      ],
+      "crowd_p": [
+        0.47,
+        0.23,
+        0.3
+      ],
+      "market_minus_crowd_pp": [
+        -20.77,
+        1.26,
+        19.51
+      ],
+      "form_delta_pp": [
+        -1.91,
+        -0.51,
+        2.42
+      ],
+      "most_likely_sign": "2",
+      "market_favourite_prob_pct": 49.5,
+      "baseline_choices": {
+        "100": "2",
+        "1800": "1X2"
+      },
+      "experimental_choices": {
+        "form": {
+          "100": "2",
+          "1800": "1X2"
+        },
+        "value": {
+          "100": "2",
+          "1800": "2"
+        }
+      },
+      "review_priority": 24.24,
+      "explanation": "Marknad och folket skiljer sig tydligt; granska spiken/garderingen."
+    },
+    {
+      "number": 2,
+      "home": "Manchester United",
+      "away": "Coventry",
+      "market_p": [
+        0.644024,
+        0.189419,
+        0.166558
+      ],
+      "crowd_p": [
+        0.51,
+        0.25,
+        0.24
+      ],
+      "market_minus_crowd_pp": [
+        13.4,
+        -6.06,
+        -7.34
+      ],
+      "form_delta_pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "most_likely_sign": "1",
+      "market_favourite_prob_pct": 64.4,
+      "baseline_choices": {
+        "100": "1",
+        "1800": "1"
+      },
+      "experimental_choices": {
+        "form": {
+          "100": "1",
+          "1800": "1"
+        },
+        "value": {
+          "100": "1",
+          "1800": "1"
+        }
+      },
+      "review_priority": 13.4,
+      "explanation": "Marknad och folket skiljer sig tydligt; granska spiken/garderingen."
+    },
+    {
+      "number": 3,
+      "home": "Aston Villa",
+      "away": "Crystal Palace",
+      "market_p": [
+        0.584857,
+        0.228438,
+        0.186704
+      ],
+      "crowd_p": [
+        0.49,
+        0.24,
+        0.27
+      ],
+      "market_minus_crowd_pp": [
+        9.49,
+        -1.16,
+        -8.33
+      ],
+      "form_delta_pp": [
+        1.7,
+        -0.53,
+        -1.17
+      ],
+      "most_likely_sign": "1",
+      "market_favourite_prob_pct": 58.5,
+      "baseline_choices": {
+        "100": "1",
+        "1800": "1"
+      },
+      "experimental_choices": {
+        "form": {
+          "100": "1",
+          "1800": "1"
+        },
+        "value": {
+          "100": "1",
+          "1800": "1"
+        }
+      },
+      "review_priority": 10.17,
+      "explanation": "Marknad och folket skiljer sig tydligt; granska spiken/garderingen."
+    },
+    {
+      "number": 4,
+      "home": "Leeds",
+      "away": "Ipswich",
+      "market_p": [
+        0.626409,
+        0.219243,
+        0.154347
+      ],
+      "crowd_p": [
+        0.5,
+        0.24,
+        0.26
+      ],
+      "market_minus_crowd_pp": [
+        12.64,
+        -2.08,
+        -10.57
+      ],
+      "form_delta_pp": [
+        1.99,
+        -0.73,
+        -1.26
+      ],
+      "most_likely_sign": "1",
+      "market_favourite_prob_pct": 62.6,
+      "baseline_choices": {
+        "100": "1",
+        "1800": "1"
+      },
+      "experimental_choices": {
+        "form": {
+          "100": "1",
+          "1800": "1"
+        },
+        "value": {
+          "100": "1",
+          "1800": "1"
+        }
+      },
+      "review_priority": 13.44,
+      "explanation": "Marknad och folket skiljer sig tydligt; granska spiken/garderingen."
+    },
+    {
+      "number": 5,
+      "home": "Nottingham",
+      "away": "Brighton",
+      "market_p": [
+        0.339664,
+        0.265217,
+        0.395119
+      ],
+      "crowd_p": [
+        0.42,
+        0.28,
+        0.3
+      ],
+      "market_minus_crowd_pp": [
+        -8.03,
+        -1.48,
+        9.51
+      ],
+      "form_delta_pp": [
+        -2.46,
+        -0.32,
+        2.78
+      ],
+      "most_likely_sign": "2",
+      "market_favourite_prob_pct": 39.5,
+      "baseline_choices": {
+        "100": "1X2",
+        "1800": "1X2"
+      },
+      "experimental_choices": {
+        "form": {
+          "100": "1X2",
+          "1800": "1X2"
+        },
+        "value": {
+          "100": "1X2",
+          "1800": "1X2"
+        }
+      },
+      "review_priority": 10.63,
+      "explanation": "Marknad och folket skiljer sig tydligt; granska spiken/garderingen."
+    },
+    {
+      "number": 6,
+      "home": "Bournemouth",
+      "away": "Hull",
+      "market_p": [
+        0.689888,
+        0.189381,
+        0.12073
+      ],
+      "crowd_p": [
+        0.49,
+        0.24,
+        0.27
+      ],
+      "market_minus_crowd_pp": [
+        19.99,
+        -5.06,
+        -14.93
+      ],
+      "form_delta_pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "most_likely_sign": "1",
+      "market_favourite_prob_pct": 69.0,
+      "baseline_choices": {
+        "100": "1",
+        "1800": "1"
+      },
+      "experimental_choices": {
+        "form": {
+          "100": "1",
+          "1800": "1"
+        },
+        "value": {
+          "100": "1",
+          "1800": "1"
+        }
+      },
+      "review_priority": 19.99,
+      "explanation": "Marknad och folket skiljer sig tydligt; granska spiken/garderingen."
+    },
+    {
+      "number": 7,
+      "home": "Cardiff",
+      "away": "Lincoln",
+      "market_p": [
+        0.549336,
+        0.235813,
+        0.214851
+      ],
+      "crowd_p": [
+        0.45,
+        0.26,
+        0.29
+      ],
+      "market_minus_crowd_pp": [
+        9.93,
+        -2.42,
+        -7.51
+      ],
+      "form_delta_pp": [
+        -1.71,
+        0.26,
+        1.45
+      ],
+      "most_likely_sign": "1",
+      "market_favourite_prob_pct": 54.9,
+      "baseline_choices": {
+        "100": "1",
+        "1800": "1"
+      },
+      "experimental_choices": {
+        "form": {
+          "100": "1",
+          "1800": "1"
+        },
+        "value": {
+          "100": "1",
+          "1800": "1"
+        }
+      },
+      "review_priority": 10.62,
+      "explanation": "Marknad och folket skiljer sig tydligt; granska spiken/garderingen."
+    },
+    {
+      "number": 8,
+      "home": "Charlton",
+      "away": "Birmingham",
+      "market_p": [
+        0.236366,
+        0.269195,
+        0.494439
+      ],
+      "crowd_p": [
+        0.42,
+        0.27,
+        0.31
+      ],
+      "market_minus_crowd_pp": [
+        -18.36,
+        -0.08,
+        18.44
+      ],
+      "form_delta_pp": [
+        -0.24,
+        -0.08,
+        0.32
+      ],
+      "most_likely_sign": "2",
+      "market_favourite_prob_pct": 49.4,
+      "baseline_choices": {
+        "100": "2",
+        "1800": "1X2"
+      },
+      "experimental_choices": {
+        "form": {
+          "100": "2",
+          "1800": "1X2"
+        },
+        "value": {
+          "100": "2",
+          "1800": "X2"
+        }
+      },
+      "review_priority": 21.07,
+      "explanation": "Marknad och folket skiljer sig tydligt; granska spiken/garderingen."
+    },
+    {
+      "number": 9,
+      "home": "Norwich",
+      "away": "Wrexham",
+      "market_p": [
+        0.516547,
+        0.252236,
+        0.231216
+      ],
+      "crowd_p": [
+        0.47,
+        0.25,
+        0.28
+      ],
+      "market_minus_crowd_pp": [
+        4.65,
+        0.22,
+        -4.88
+      ],
+      "form_delta_pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "most_likely_sign": "1",
+      "market_favourite_prob_pct": 51.7,
+      "baseline_choices": {
+        "100": "1",
+        "1800": "1X"
+      },
+      "experimental_choices": {
+        "form": {
+          "100": "1",
+          "1800": "1X"
+        },
+        "value": {
+          "100": "1",
+          "1800": "1X2"
+        }
+      },
+      "review_priority": 7.38,
+      "explanation": "Experimenten väljer andra tecken – jämför, men byt inte automatiskt."
+    },
+    {
+      "number": 10,
+      "home": "Portsmouth",
+      "away": "West Bromwich",
+      "market_p": [
+        0.307692,
+        0.285068,
+        0.40724
+      ],
+      "crowd_p": [
+        0.44,
+        0.26,
+        0.3
+      ],
+      "market_minus_crowd_pp": [
+        -13.23,
+        2.51,
+        10.72
+      ],
+      "form_delta_pp": [
+        -0.49,
+        -0.08,
+        0.57
+      ],
+      "most_likely_sign": "2",
+      "market_favourite_prob_pct": 40.7,
+      "baseline_choices": {
+        "100": "1X2",
+        "1800": "1X2"
+      },
+      "experimental_choices": {
+        "form": {
+          "100": "1X2",
+          "1800": "1X2"
+        },
+        "value": {
+          "100": "1X2",
+          "1800": "1X2"
+        }
+      },
+      "review_priority": 13.46,
+      "explanation": "Marknad och folket skiljer sig tydligt; granska spiken/garderingen."
+    },
+    {
+      "number": 11,
+      "home": "Stoke",
+      "away": "Queens Park Rangers",
+      "market_p": [
+        0.37889,
+        0.276049,
+        0.345061
+      ],
+      "crowd_p": [
+        0.45,
+        0.27,
+        0.28
+      ],
+      "market_minus_crowd_pp": [
+        -7.11,
+        0.6,
+        6.51
+      ],
+      "form_delta_pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "most_likely_sign": "1",
+      "market_favourite_prob_pct": 37.9,
+      "baseline_choices": {
+        "100": "1X2",
+        "1800": "1X2"
+      },
+      "experimental_choices": {
+        "form": {
+          "100": "1X2",
+          "1800": "1X2"
+        },
+        "value": {
+          "100": "1X2",
+          "1800": "1X2"
+        }
+      },
+      "review_priority": 7.11,
+      "explanation": "Inga stora skillnader mellan tillgängliga analyser."
+    },
+    {
+      "number": 12,
+      "home": "Wolverhampton",
+      "away": "Southampton",
+      "market_p": [
+        0.532409,
+        0.242246,
+        0.225345
+      ],
+      "crowd_p": [
+        0.46,
+        0.26,
+        0.28
+      ],
+      "market_minus_crowd_pp": [
+        7.24,
+        -1.78,
+        -5.47
+      ],
+      "form_delta_pp": [
+        0.77,
+        -0.2,
+        -0.57
+      ],
+      "most_likely_sign": "1",
+      "market_favourite_prob_pct": 53.2,
+      "baseline_choices": {
+        "100": "1",
+        "1800": "1"
+      },
+      "experimental_choices": {
+        "form": {
+          "100": "1",
+          "1800": "1"
+        },
+        "value": {
+          "100": "1",
+          "1800": "1X2"
+        }
+      },
+      "review_priority": 10.05,
+      "explanation": "Experimenten väljer andra tecken – jämför, men byt inte automatiskt."
+    },
+    {
+      "number": 13,
+      "home": "Peterborough",
+      "away": "Oxford",
+      "market_p": [
+        0.379752,
+        0.258023,
+        0.362225
+      ],
+      "crowd_p": [
+        0.41,
+        0.28,
+        0.31
+      ],
+      "market_minus_crowd_pp": [
+        -3.02,
+        -2.2,
+        5.22
+      ],
+      "form_delta_pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "most_likely_sign": "1",
+      "market_favourite_prob_pct": 38.0,
+      "baseline_choices": {
+        "100": "1X2",
+        "1800": "1X2"
+      },
+      "experimental_choices": {
+        "form": {
+          "100": "1X2",
+          "1800": "1X2"
+        },
+        "value": {
+          "100": "1X2",
+          "1800": "1X2"
+        }
+      },
+      "review_priority": 5.22,
+      "explanation": "Inga stora skillnader mellan tillgängliga analyser."
+    }
+  ],
+  "systems": [
+    {
+      "budget": 100,
+      "cost": 81,
+      "baseline_choices": [
+        "2",
+        "1",
+        "1",
+        "1",
+        "1X2",
+        "1",
+        "1",
+        "2",
+        "1",
+        "1X2",
+        "1X2",
+        "1",
+        "1X2"
+      ],
+      "experiments": [
+        {
+          "factor": "form",
+          "title": "Formscenario",
+          "status": "ingen påvisad förbättring",
+          "choices": [
+            "2",
+            "1",
+            "1",
+            "1",
+            "1X2",
+            "1",
+            "1",
+            "2",
+            "1",
+            "1X2",
+            "1X2",
+            "1",
+            "1X2"
+          ],
+          "changes": 0,
+          "same_cost": true,
+          "market_probability_baseline": 0.006020075,
+          "market_probability_experiment": 0.006020075,
+          "activated": false
+        },
+        {
+          "factor": "value",
+          "title": "Streckvärdescenario",
+          "status": "endast experimentella systemjämförelser",
+          "choices": [
+            "2",
+            "1",
+            "1",
+            "1",
+            "1X2",
+            "1",
+            "1",
+            "2",
+            "1",
+            "1X2",
+            "1X2",
+            "1",
+            "1X2"
+          ],
+          "changes": 0,
+          "same_cost": true,
+          "market_probability_baseline": 0.006020075,
+          "market_probability_experiment": 0.006020075,
+          "activated": false
+        }
+      ]
+    },
+    {
+      "budget": 1800,
+      "cost": 1458,
+      "baseline_choices": [
+        "1X2",
+        "1",
+        "1",
+        "1",
+        "1X2",
+        "1",
+        "1",
+        "1X2",
+        "1X",
+        "1X2",
+        "1X2",
+        "1",
+        "1X2"
+      ],
+      "experiments": [
+        {
+          "factor": "form",
+          "title": "Formscenario",
+          "status": "ingen påvisad förbättring",
+          "choices": [
+            "1X2",
+            "1",
+            "1",
+            "1",
+            "1X2",
+            "1",
+            "1",
+            "1X2",
+            "1X",
+            "1X2",
+            "1X2",
+            "1",
+            "1X2"
+          ],
+          "changes": 0,
+          "same_cost": true,
+          "market_probability_baseline": 0.036599582,
+          "market_probability_experiment": 0.036599582,
+          "activated": false
+        },
+        {
+          "factor": "value",
+          "title": "Streckvärdescenario",
+          "status": "endast experimentella systemjämförelser",
+          "choices": [
+            "2",
+            "1",
+            "1",
+            "1",
+            "1X2",
+            "1",
+            "1",
+            "X2",
+            "1X2",
+            "1X2",
+            "1X2",
+            "1X2",
+            "1X2"
+          ],
+          "changes": 4,
+          "same_cost": true,
+          "market_probability_baseline": 0.036599582,
+          "market_probability_experiment": 0.033807943,
+          "activated": false
+        }
+      ]
+    }
+  ],
+  "review_order": [
+    1,
+    8,
+    6,
+    10,
+    4,
+    2,
+    5,
+    7,
+    3,
+    12,
+    9,
+    11,
+    13
+  ],
+  "warnings": [
+    "Streck−marknad i procentenheter är inte verifierat vinstvärde.",
+    "Alla alternativ har exakt samma radkostnad som originalsystemet.",
+    "En förbättrad sannolikhet är inte bevis på högre utdelning.",
+    "API-spelardata publiceras inte och påverkar inte några system.",
+    "Inget system lämnas in eller ersätts automatiskt."
+  ]
 }
