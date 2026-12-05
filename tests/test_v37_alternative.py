@@ -58,3 +58,20 @@ class AlternativeTests(unittest.TestCase):
         d=parse(sample(),"en.1",2026,NOW)
         d["checked_at_utc"]="2026-12-06T00:00:00+00:00"
         self.assertFalse(assess(d,[],"2026-12-05",NOW)["eligible"])
+
+class UpstreamTests(unittest.TestCase):
+    def test_txt_preserves_dates_and_ignores_unplayed(self):
+        from scripts.v37_upstream import parse_txt, improvement
+        txt="= English Premier League 2026/27\n▪ Matchday 1\n  Sat Nov 28 2026\n"
+        txt+="".join(f"    15:00  Club {i} FC v Rival {i} FC 2-1 (1-0)\n" for i in range(1,21))
+        txt+="  Tue Dec 1\n    20:00  Hull City AFC v Coventry City FC 1-0\n"
+        txt+="  Sat Dec 5\n    15:00  Arsenal FC v Chelsea FC 4-0\n"
+        rows=parse_txt(txt,2026,"en.1",NOW)
+        self.assertEqual(len(rows),21)
+        self.assertTrue(improvement(rows[:20],rows))
+        self.assertFalse(improvement(rows[:20],[{**m,"away_goals":8} for m in rows]))
+        self.assertEqual(rows[-1]["home"],"hull")
+    def test_txt_reject_wrong_season(self):
+        from scripts.v37_upstream import parse_txt
+        with self.assertRaises(ValueError):
+            parse_txt("= English Premier League 2025/26\n",2026,"en.1",NOW)
