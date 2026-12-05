@@ -22,6 +22,11 @@ def sample():
     return rows
 
 class AlternativeTests(unittest.TestCase):
+    def test_explicit_provider_aliases(self):
+        from scripts.v37_alternative import canonical
+        for a,b in (("FC Arsenal","Arsenal"),("FC Liverpool","Liverpool"),("Brentford F.C.","Brentford"),("TSG Hoffenheim","TSG 1899 Hoffenheim")):
+            self.assertEqual(canonical(a),canonical(b))
+        self.assertNotEqual(canonical("FC Liverpool"),canonical("Everton"))
     def test_explicit_final_and_kickoff(self):
         d=parse([fixture(5,1,2)],"en.1",2026,NOW)
         self.assertEqual(d["matches"][0]["match_id"],5)
