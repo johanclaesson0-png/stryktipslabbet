@@ -1170,6 +1170,8 @@ def main():
     v35_write(dest / "data", now,
               os.getenv("APIFOOTBALL_KEY_CONFIGURED", "").lower() == "true",
               os.getenv("PLAYER_DATA_PUBLICATION_APPROVED") == "1")
+    from scripts.v36_v37_quality import publish_quality
+    publish_quality(root / "data", dest / "data", now)
     print("Publika filer:", [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()])
 
 
