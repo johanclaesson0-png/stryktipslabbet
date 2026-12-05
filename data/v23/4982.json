@@ -1,30 +1,30 @@
 {
   "schema": "stryktipslabbet-v23-row-payout-v1",
   "draw_number": 4982,
-  "observed_at_utc": "2026-12-05T10:46:58.106443+00:00",
+  "observed_at_utc": "2026-12-05T11:56:21.781139+00:00",
   "reg_close_time": "2026-12-05T14:59:00+00:00",
-  "created_at_utc": "2026-12-05T10:47:17.708800+00:00",
-  "source_snapshot_sha256": "0dba5bb0e947dd387853432d95ffb6d128448481a2ae335172c47a7c5173b7cf",
-  "v22_created_at_utc": "2026-12-05T10:47:10.713178+00:00",
+  "created_at_utc": "2026-12-05T11:56:42.615576+00:00",
+  "source_snapshot_sha256": "6d07a9a7ddb0100fc0e0a5fe395991b186d6b0fa12f63487f19a9ae7a24fe2f8",
+  "v22_created_at_utc": "2026-12-05T11:56:35.366067+00:00",
   "simulation_draws": 6000,
   "hypothetical": true,
   "comparisons": [
     {
       "id": "m",
       "cost": 1458,
-      "p13_market": 0.0386790847,
+      "p13_market": 0.0393358376,
       "p13_external_context": null
     },
     {
       "id": "same_cost",
       "cost": 1458,
-      "p13_market": 0.0526776368,
+      "p13_market": 0.0541473172,
       "p13_external_context": null
     },
     {
       "id": "full_budget",
       "cost": 1800,
-      "p13_market": 0.0604692199,
+      "p13_market": 0.0621404503,
       "p13_external_context": null
     }
   ],
@@ -36,175 +36,175 @@
         {
           "id": "m",
           "cost": 1458,
-          "mean_net_kr": 332,
-          "mean_paid_kr": 1790,
-          "median_net_kr": -1150,
-          "prob_positive_net": 0.204,
-          "prob_zero_payout": 0.220833,
-          "sampling_only_ci95_net_kr": [
-            173,
-            491
-          ]
-        },
-        {
-          "id": "same_cost",
-          "cost": 1458,
-          "mean_net_kr": 150,
-          "mean_paid_kr": 1608,
-          "median_net_kr": -898,
-          "prob_positive_net": 0.288167,
-          "prob_zero_payout": 0.2685,
-          "sampling_only_ci95_net_kr": [
-            65,
-            234
-          ]
-        },
-        {
-          "id": "full_budget",
-          "cost": 1800,
-          "mean_net_kr": 163,
-          "mean_paid_kr": 1963,
-          "median_net_kr": -1026,
-          "prob_positive_net": 0.292333,
-          "prob_zero_payout": 0.238833,
-          "sampling_only_ci95_net_kr": [
-            68,
-            258
-          ]
-        }
-      ]
-    },
-    {
-      "assumed_turnover_kr": 5000000,
-      "crowd_multiplier": 1.0,
-      "systems": [
-        {
-          "id": "m",
-          "cost": 1458,
-          "mean_net_kr": -669,
-          "mean_paid_kr": 789,
-          "median_net_kr": -1376,
-          "prob_positive_net": 0.088833,
-          "prob_zero_payout": 0.233167,
-          "sampling_only_ci95_net_kr": [
-            -745,
-            -593
-          ]
-        },
-        {
-          "id": "same_cost",
-          "cost": 1458,
-          "mean_net_kr": -785,
-          "mean_paid_kr": 673,
-          "median_net_kr": -1244,
-          "prob_positive_net": 0.087667,
-          "prob_zero_payout": 0.2695,
-          "sampling_only_ci95_net_kr": [
-            -824,
-            -745
-          ]
-        },
-        {
-          "id": "full_budget",
-          "cost": 1800,
-          "mean_net_kr": -973,
-          "mean_paid_kr": 827,
-          "median_net_kr": -1499,
-          "prob_positive_net": 0.091667,
-          "prob_zero_payout": 0.239,
-          "sampling_only_ci95_net_kr": [
-            -1017,
-            -929
-          ]
-        }
-      ]
-    },
-    {
-      "assumed_turnover_kr": 5000000,
-      "crowd_multiplier": 2.0,
-      "systems": [
-        {
-          "id": "m",
-          "cost": 1458,
-          "mean_net_kr": -1128,
-          "mean_paid_kr": 330,
-          "median_net_kr": -1427,
-          "prob_positive_net": 0.0405,
-          "prob_zero_payout": 0.329,
-          "sampling_only_ci95_net_kr": [
-            -1164,
-            -1092
-          ]
-        },
-        {
-          "id": "same_cost",
-          "cost": 1458,
-          "mean_net_kr": -1192,
-          "mean_paid_kr": 266,
-          "median_net_kr": -1384,
-          "prob_positive_net": 0.041833,
-          "prob_zero_payout": 0.3455,
-          "sampling_only_ci95_net_kr": [
-            -1211,
-            -1173
-          ]
-        },
-        {
-          "id": "full_budget",
-          "cost": 1800,
-          "mean_net_kr": -1472,
-          "mean_paid_kr": 328,
-          "median_net_kr": -1706,
-          "prob_positive_net": 0.0435,
-          "prob_zero_payout": 0.291667,
-          "sampling_only_ci95_net_kr": [
-            -1494,
-            -1451
-          ]
-        }
-      ]
-    },
-    {
-      "assumed_turnover_kr": 15000000,
-      "crowd_multiplier": 0.5,
-      "systems": [
-        {
-          "id": "m",
-          "cost": 1458,
-          "mean_net_kr": 345,
-          "mean_paid_kr": 1803,
-          "median_net_kr": -1150,
-          "prob_positive_net": 0.204333,
-          "prob_zero_payout": 0.220833,
+          "mean_net_kr": 346,
+          "mean_paid_kr": 1804,
+          "median_net_kr": -1144,
+          "prob_positive_net": 0.203167,
+          "prob_zero_payout": 0.218667,
           "sampling_only_ci95_net_kr": [
             183,
-            507
+            510
           ]
         },
         {
           "id": "same_cost",
           "cost": 1458,
-          "mean_net_kr": 155,
-          "mean_paid_kr": 1613,
-          "median_net_kr": -898,
-          "prob_positive_net": 0.2885,
-          "prob_zero_payout": 0.2685,
+          "mean_net_kr": 108,
+          "mean_paid_kr": 1566,
+          "median_net_kr": -880,
+          "prob_positive_net": 0.286,
+          "prob_zero_payout": 0.264333,
           "sampling_only_ci95_net_kr": [
-            70,
-            239
+            30,
+            187
           ]
         },
         {
           "id": "full_budget",
           "cost": 1800,
-          "mean_net_kr": 169,
-          "mean_paid_kr": 1969,
-          "median_net_kr": -1026,
-          "prob_positive_net": 0.2925,
-          "prob_zero_payout": 0.238833,
+          "mean_net_kr": 153,
+          "mean_paid_kr": 1953,
+          "median_net_kr": -1000,
+          "prob_positive_net": 0.290167,
+          "prob_zero_payout": 0.236,
           "sampling_only_ci95_net_kr": [
-            73,
-            265
+            59,
+            247
+          ]
+        }
+      ]
+    },
+    {
+      "assumed_turnover_kr": 5000000,
+      "crowd_multiplier": 1.0,
+      "systems": [
+        {
+          "id": "m",
+          "cost": 1458,
+          "mean_net_kr": -663,
+          "mean_paid_kr": 795,
+          "median_net_kr": -1378,
+          "prob_positive_net": 0.088167,
+          "prob_zero_payout": 0.2335,
+          "sampling_only_ci95_net_kr": [
+            -742,
+            -585
+          ]
+        },
+        {
+          "id": "same_cost",
+          "cost": 1458,
+          "mean_net_kr": -807,
+          "mean_paid_kr": 651,
+          "median_net_kr": -1238,
+          "prob_positive_net": 0.085,
+          "prob_zero_payout": 0.265,
+          "sampling_only_ci95_net_kr": [
+            -844,
+            -771
+          ]
+        },
+        {
+          "id": "full_budget",
+          "cost": 1800,
+          "mean_net_kr": -979,
+          "mean_paid_kr": 821,
+          "median_net_kr": -1500,
+          "prob_positive_net": 0.091333,
+          "prob_zero_payout": 0.236167,
+          "sampling_only_ci95_net_kr": [
+            -1023,
+            -936
+          ]
+        }
+      ]
+    },
+    {
+      "assumed_turnover_kr": 5000000,
+      "crowd_multiplier": 2.0,
+      "systems": [
+        {
+          "id": "m",
+          "cost": 1458,
+          "mean_net_kr": -1123,
+          "mean_paid_kr": 335,
+          "median_net_kr": -1427,
+          "prob_positive_net": 0.040667,
+          "prob_zero_payout": 0.335333,
+          "sampling_only_ci95_net_kr": [
+            -1160,
+            -1085
+          ]
+        },
+        {
+          "id": "same_cost",
+          "cost": 1458,
+          "mean_net_kr": -1202,
+          "mean_paid_kr": 256,
+          "median_net_kr": -1385,
+          "prob_positive_net": 0.041,
+          "prob_zero_payout": 0.342667,
+          "sampling_only_ci95_net_kr": [
+            -1220,
+            -1185
+          ]
+        },
+        {
+          "id": "full_budget",
+          "cost": 1800,
+          "mean_net_kr": -1474,
+          "mean_paid_kr": 326,
+          "median_net_kr": -1705,
+          "prob_positive_net": 0.045,
+          "prob_zero_payout": 0.292333,
+          "sampling_only_ci95_net_kr": [
+            -1495,
+            -1453
+          ]
+        }
+      ]
+    },
+    {
+      "assumed_turnover_kr": 15000000,
+      "crowd_multiplier": 0.5,
+      "systems": [
+        {
+          "id": "m",
+          "cost": 1458,
+          "mean_net_kr": 360,
+          "mean_paid_kr": 1818,
+          "median_net_kr": -1144,
+          "prob_positive_net": 0.203167,
+          "prob_zero_payout": 0.218667,
+          "sampling_only_ci95_net_kr": [
+            193,
+            527
+          ]
+        },
+        {
+          "id": "same_cost",
+          "cost": 1458,
+          "mean_net_kr": 113,
+          "mean_paid_kr": 1571,
+          "median_net_kr": -880,
+          "prob_positive_net": 0.286167,
+          "prob_zero_payout": 0.264333,
+          "sampling_only_ci95_net_kr": [
+            33,
+            192
+          ]
+        },
+        {
+          "id": "full_budget",
+          "cost": 1800,
+          "mean_net_kr": 159,
+          "mean_paid_kr": 1959,
+          "median_net_kr": -1000,
+          "prob_positive_net": 0.290167,
+          "prob_zero_payout": 0.236,
+          "sampling_only_ci95_net_kr": [
+            65,
+            254
           ]
         }
       ]
@@ -216,40 +216,40 @@
         {
           "id": "m",
           "cost": 1458,
-          "mean_net_kr": -666,
-          "mean_paid_kr": 792,
-          "median_net_kr": -1376,
-          "prob_positive_net": 0.088833,
-          "prob_zero_payout": 0.233167,
+          "mean_net_kr": -660,
+          "mean_paid_kr": 798,
+          "median_net_kr": -1378,
+          "prob_positive_net": 0.088167,
+          "prob_zero_payout": 0.2335,
           "sampling_only_ci95_net_kr": [
-            -743,
-            -589
+            -739,
+            -581
           ]
         },
         {
           "id": "same_cost",
           "cost": 1458,
-          "mean_net_kr": -784,
-          "mean_paid_kr": 674,
-          "median_net_kr": -1244,
-          "prob_positive_net": 0.088,
-          "prob_zero_payout": 0.2695,
+          "mean_net_kr": -806,
+          "mean_paid_kr": 652,
+          "median_net_kr": -1238,
+          "prob_positive_net": 0.085,
+          "prob_zero_payout": 0.265,
           "sampling_only_ci95_net_kr": [
-            -823,
-            -744
+            -843,
+            -770
           ]
         },
         {
           "id": "full_budget",
           "cost": 1800,
-          "mean_net_kr": -971,
-          "mean_paid_kr": 829,
-          "median_net_kr": -1499,
-          "prob_positive_net": 0.091833,
-          "prob_zero_payout": 0.239,
+          "mean_net_kr": -978,
+          "mean_paid_kr": 822,
+          "median_net_kr": -1500,
+          "prob_positive_net": 0.091333,
+          "prob_zero_payout": 0.236167,
           "sampling_only_ci95_net_kr": [
-            -1015,
-            -927
+            -1021,
+            -934
           ]
         }
       ]
@@ -261,40 +261,40 @@
         {
           "id": "m",
           "cost": 1458,
-          "mean_net_kr": -1127,
-          "mean_paid_kr": 331,
+          "mean_net_kr": -1122,
+          "mean_paid_kr": 336,
           "median_net_kr": -1427,
-          "prob_positive_net": 0.0405,
-          "prob_zero_payout": 0.329,
+          "prob_positive_net": 0.040833,
+          "prob_zero_payout": 0.335333,
           "sampling_only_ci95_net_kr": [
-            -1163,
-            -1091
+            -1160,
+            -1084
           ]
         },
         {
           "id": "same_cost",
           "cost": 1458,
-          "mean_net_kr": -1192,
-          "mean_paid_kr": 266,
-          "median_net_kr": -1384,
-          "prob_positive_net": 0.041833,
-          "prob_zero_payout": 0.3455,
+          "mean_net_kr": -1202,
+          "mean_paid_kr": 256,
+          "median_net_kr": -1385,
+          "prob_positive_net": 0.041,
+          "prob_zero_payout": 0.342667,
           "sampling_only_ci95_net_kr": [
-            -1211,
-            -1173
+            -1220,
+            -1184
           ]
         },
         {
           "id": "full_budget",
           "cost": 1800,
-          "mean_net_kr": -1472,
-          "mean_paid_kr": 328,
-          "median_net_kr": -1706,
-          "prob_positive_net": 0.0435,
-          "prob_zero_payout": 0.291667,
+          "mean_net_kr": -1474,
+          "mean_paid_kr": 326,
+          "median_net_kr": -1705,
+          "prob_positive_net": 0.045167,
+          "prob_zero_payout": 0.292333,
           "sampling_only_ci95_net_kr": [
-            -1493,
-            -1451
+            -1495,
+            -1453
           ]
         }
       ]
@@ -306,40 +306,40 @@
         {
           "id": "m",
           "cost": 1458,
-          "mean_net_kr": 348,
-          "mean_paid_kr": 1806,
-          "median_net_kr": -1150,
-          "prob_positive_net": 0.204333,
-          "prob_zero_payout": 0.220833,
+          "mean_net_kr": 364,
+          "mean_paid_kr": 1822,
+          "median_net_kr": -1144,
+          "prob_positive_net": 0.203333,
+          "prob_zero_payout": 0.218667,
           "sampling_only_ci95_net_kr": [
-            186,
-            511
+            196,
+            532
           ]
         },
         {
           "id": "same_cost",
           "cost": 1458,
-          "mean_net_kr": 156,
-          "mean_paid_kr": 1614,
-          "median_net_kr": -898,
-          "prob_positive_net": 0.288667,
-          "prob_zero_payout": 0.2685,
+          "mean_net_kr": 114,
+          "mean_paid_kr": 1572,
+          "median_net_kr": -880,
+          "prob_positive_net": 0.286333,
+          "prob_zero_payout": 0.264333,
           "sampling_only_ci95_net_kr": [
-            71,
-            241
+            34,
+            193
           ]
         },
         {
           "id": "full_budget",
           "cost": 1800,
-          "mean_net_kr": 171,
-          "mean_paid_kr": 1971,
-          "median_net_kr": -1026,
-          "prob_positive_net": 0.292833,
-          "prob_zero_payout": 0.238833,
+          "mean_net_kr": 161,
+          "mean_paid_kr": 1961,
+          "median_net_kr": -1000,
+          "prob_positive_net": 0.290333,
+          "prob_zero_payout": 0.236,
           "sampling_only_ci95_net_kr": [
-            75,
-            267
+            66,
+            256
           ]
         }
       ]
@@ -351,40 +351,40 @@
         {
           "id": "m",
           "cost": 1458,
-          "mean_net_kr": -665,
-          "mean_paid_kr": 793,
-          "median_net_kr": -1376,
-          "prob_positive_net": 0.088833,
-          "prob_zero_payout": 0.233167,
+          "mean_net_kr": -659,
+          "mean_paid_kr": 799,
+          "median_net_kr": -1378,
+          "prob_positive_net": 0.088167,
+          "prob_zero_payout": 0.2335,
           "sampling_only_ci95_net_kr": [
-            -742,
-            -588
+            -739,
+            -579
           ]
         },
         {
           "id": "same_cost",
           "cost": 1458,
-          "mean_net_kr": -783,
-          "mean_paid_kr": 675,
-          "median_net_kr": -1244,
-          "prob_positive_net": 0.088,
-          "prob_zero_payout": 0.2695,
+          "mean_net_kr": -806,
+          "mean_paid_kr": 652,
+          "median_net_kr": -1238,
+          "prob_positive_net": 0.085,
+          "prob_zero_payout": 0.265,
           "sampling_only_ci95_net_kr": [
-            -823,
-            -744
+            -843,
+            -769
           ]
         },
         {
           "id": "full_budget",
           "cost": 1800,
-          "mean_net_kr": -971,
-          "mean_paid_kr": 829,
-          "median_net_kr": -1499,
-          "prob_positive_net": 0.091833,
-          "prob_zero_payout": 0.239,
+          "mean_net_kr": -977,
+          "mean_paid_kr": 823,
+          "median_net_kr": -1500,
+          "prob_positive_net": 0.091333,
+          "prob_zero_payout": 0.236167,
           "sampling_only_ci95_net_kr": [
-            -1015,
-            -927
+            -1021,
+            -934
           ]
         }
       ]
@@ -396,40 +396,40 @@
         {
           "id": "m",
           "cost": 1458,
-          "mean_net_kr": -1127,
-          "mean_paid_kr": 331,
+          "mean_net_kr": -1122,
+          "mean_paid_kr": 336,
           "median_net_kr": -1427,
-          "prob_positive_net": 0.0405,
-          "prob_zero_payout": 0.329,
+          "prob_positive_net": 0.040833,
+          "prob_zero_payout": 0.335333,
           "sampling_only_ci95_net_kr": [
-            -1163,
-            -1091
+            -1159,
+            -1084
           ]
         },
         {
           "id": "same_cost",
           "cost": 1458,
-          "mean_net_kr": -1192,
-          "mean_paid_kr": 266,
-          "median_net_kr": -1384,
-          "prob_positive_net": 0.041833,
-          "prob_zero_payout": 0.3455,
+          "mean_net_kr": -1202,
+          "mean_paid_kr": 256,
+          "median_net_kr": -1385,
+          "prob_positive_net": 0.041,
+          "prob_zero_payout": 0.342667,
           "sampling_only_ci95_net_kr": [
-            -1211,
-            -1173
+            -1220,
+            -1184
           ]
         },
         {
           "id": "full_budget",
           "cost": 1800,
-          "mean_net_kr": -1472,
-          "mean_paid_kr": 328,
-          "median_net_kr": -1706,
-          "prob_positive_net": 0.0435,
-          "prob_zero_payout": 0.291667,
+          "mean_net_kr": -1474,
+          "mean_paid_kr": 326,
+          "median_net_kr": -1705,
+          "prob_positive_net": 0.045167,
+          "prob_zero_payout": 0.292333,
           "sampling_only_ci95_net_kr": [
-            -1493,
-            -1451
+            -1495,
+            -1453
           ]
         }
       ]
