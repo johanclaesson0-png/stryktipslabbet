@@ -359,6 +359,10 @@ def update_leagues(data, now, limit=14):
                         raise ValueError("Källfil för stor")
                 doc = json.loads(raw)
                 parsed = parse_source(doc, season, code, now)
+                if dest.exists() and season == "2026-27":
+                    old=json.loads(dest.read_text(encoding="utf-8"))
+                    if old.get("schema")==DATA_SCHEMA and old.get("matches") and (len(parsed["matches"])<len(old["matches"]) or max(m["date"] for m in parsed["matches"])<max(m["date"] for m in old["matches"])):
+                        raise ValueError("Källan har färre eller äldre resultat än sparad fil")
                 write_json(dest, parsed)
                 state[ref] = now.isoformat()
                 print("Ligadata:", ref, len(parsed["matches"]), "matcher")
@@ -479,6 +483,8 @@ def main():
     now = datetime.now(timezone.utc)
     national_refreshed = update_nationals(data, now)
     got = update_leagues(data, now, max(0, min(30, args.limit)))
+    from scripts.v37_upstream import refresh as refresh_upstream
+    refresh_upstream(data,now)
     db, nfiles = read_db(data,current_asof=now)
     created = 0
     for f in sorted((data / "analysis").glob("*.json")):
