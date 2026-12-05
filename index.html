@@ -30,6 +30,39 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
 </head>
 <body><main>
 <header><div class="brand">STRYKTIPS<span>LABBET</span> ⚽</div><nav class="nav"><a href="./truppkoll.html" style="color:var(--mint);font-weight:800">Startelvor &amp; skador</a><a href="./infor-spelstopp.html" style="color:var(--mint);font-weight:800">Inför spelstopp · två modeller</a><a href="./v28-experiment.html" style="color:var(--mint);font-weight:800">Expertmodell · V25–V28</a><a href="./v24-expertbarometer.html" style="color:var(--mint);font-weight:800">Expertbarometer · V24</a><a href="./v23-matchanalys.html" style="color:var(--mint);font-weight:800">Matchanalys &amp; radpott · V23</a><a href="./v22-radoptimering.html" style="color:var(--mint);font-weight:800">Radoptimering · V22</a><a href="./spelvarde-och-spelformer.html" style="color:var(--mint);font-weight:800">Spelvärde & fler spel</a><a href="./spelarpaverkan.html" style="color:var(--mint);font-weight:800">Nyckelspelare · v17</a><a href="./marknad-och-form.html" style="color:var(--mint);font-weight:800">Odds & form · v13–14</a><a href="./datadjup.html" style="color:var(--mint);font-weight:800">Fem års data</a><a href="./spikvakt.html" style="color:var(--mint);font-weight:800">Spikvakten</a><a href="./spela-sjalv.html" style="color:var(--mint);font-weight:800">Spela själv · 100 kr</a><a href="./veckans-analys.html">Alla tips</a><a href="./fordjupning.html">Fördjupning</a><a href="./status.html">Uppdateringar</a></nav></header>
+<section id="v35-quality" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0;color:inherit" aria-labelledby="v35-heading">
+<h2 id="v35-heading" style="margin:0 0 8px;font-size:1.15rem">Datastatus · V35</h2>
+<p id="v35-meta" role="status">Kontrollerar publicerade data…</p>
+<div id="v35-rows" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px"></div>
+<p style="font-size:.85rem;opacity:.85">Täckning är inte ett mått på prognosernas kvalitet. <a href="./status.html">Mer om uppdateringar</a>.</p>
+</section>
+<script>
+(async()=>{
+ const meta=document.getElementById("v35-meta"), box=document.getElementById("v35-rows");
+ try {
+  const res=await fetch("./data/v35/latest.json",{cache:"no-store"});
+  if(!res.ok)throw Error("Status saknas");
+  const d=await res.json();
+  if(d.schema!=="v35-data-quality-v1"||!Array.isArray(d.rows))throw Error("Ogiltig status");
+  const now=Date.now(), built=Date.parse(d.generated_at), observed=Date.parse(d.observed_at), close=Date.parse(d.reg_close_time);
+  if(!Number.isFinite(built)||built>now+60000)throw Error("Ogiltig byggtid");
+  const closed=Number.isFinite(close)&&now>=close;
+  const stale=!closed&&Number.isFinite(observed)&&now-observed>d.stale_after_minutes*60000;
+  const oldBuild=!closed&&now-built>d.stale_after_minutes*60000;
+  const date=t=>Number.isFinite(t)?new Date(t).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm"}):"saknas";
+  meta.textContent=(d.draw_number?"Omgång "+d.draw_number:"Ingen verifierad kupong")+" · byggd "+date(built)+" · observation "+date(observed)+" · "+(closed?"spelstopp passerat":stale||oldBuild?"Varning: data eller bygge för gammalt":"Kontrollerat vid bygge");
+  const labels={ok:"OK vid bygge",partial:"Delvis",missing:"Saknas",mismatch:"Avvikelse",stale:"För gammalt",closed:"Stängd",configured:"Konfigurerad"};
+  for(const row of d.rows){
+   const tile=document.createElement("div");tile.style.cssText="border:1px solid #536476;border-radius:8px;padding:9px";
+   const h=document.createElement("strong"),detail=document.createElement("div");
+   const state=row.state==="ok"&&(stale||oldBuild)?"stale":row.state==="ok"&&closed?"closed":row.state;
+   h.textContent=row.name+" · "+(labels[state]||"Okänt");
+   detail.textContent=row.detail;detail.style.fontSize=".85rem";
+   tile.append(h,detail);box.append(tile);
+  }
+ }catch(e){meta.textContent="Datastatus kunde inte verifieras. Kontrollera uppdateringar; anta inte att underlaget är aktuellt.";}
+})();
+</script>
 <section class="intro"><div class="eyebrow">För er som är 10 personer i tipslaget</div><h1>Vad ska vi tippa i helgen?</h1>
 <p class="lead">Här får ni tre färdiga förslag på hur ni kan välja tecken i Stryktipsets 13 matcher. Vi jämför dem innan ni bestämmer er.</p></section>
 <div id="status" class="status" role="status">Hämtar senaste tipsförslagen …</div>
