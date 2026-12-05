@@ -71,7 +71,7 @@ def valid_result(d, closes, now):
         return False
 
 
-def main():
+def main(test_now=None):
     root = Path(".")
     dest = Path(".site")
     if dest.exists():
@@ -292,7 +292,7 @@ def main():
     except (OSError,ValueError,TypeError,KeyError,OverflowError,json.JSONDecodeError):
         pass
 
-    now = datetime.now(timezone.utc)
+    now = test_now if test_now is not None else datetime.now(timezone.utc)
     status = {
         "schema": "stryktipslabbet-public-status-v8",
         "generated_at_utc": now.isoformat(),
