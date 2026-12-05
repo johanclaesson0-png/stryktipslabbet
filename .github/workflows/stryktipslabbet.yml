@@ -112,6 +112,13 @@ jobs:
         run: python -m scripts.v24_experts --outdir data
       - name: Bygg fem års historik och kronologisk analys
         run: python -m scripts.history5 --outdir data
+      - name: Bygg säker publiceringsmapp
+        env:
+          APIFOOTBALL_KEY_CONFIGURED: ${{ secrets.APIFOOTBALL_KEY != '' }}
+          PLAYER_DATA_PUBLICATION_APPROVED: ${{ vars.PLAYER_DATA_PUBLICATION_APPROVED }}
+        run: python -m scripts.publish
+      - name: Frys V38/V39 före spelstopp
+        run: python -m scripts.v38_v39_review
       - name: Spara endast offentliga källobservationer
         run: |
           git config user.name 'github-actions[bot]'
@@ -137,11 +144,6 @@ jobs:
               echo "::warning::Nya data kunde inte sparas i repositoryt i denna körning, men finns kvar i webbpubliceringen."
             fi
           fi
-      - name: Bygg säker publiceringsmapp
-        env:
-          APIFOOTBALL_KEY_CONFIGURED: ${{ secrets.APIFOOTBALL_KEY != '' }}
-          PLAYER_DATA_PUBLICATION_APPROVED: ${{ vars.PLAYER_DATA_PUBLICATION_APPROVED }}
-        run: python -m scripts.publish
       - name: Ladda upp Pages-artefakt
         uses: actions/upload-pages-artifact@v4
         with:
