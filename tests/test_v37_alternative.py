@@ -78,3 +78,20 @@ class UpstreamTests(unittest.TestCase):
         from scripts.v37_upstream import parse_txt
         with self.assertRaises(ValueError):
             parse_txt("= English Premier League 2025/26\n",2026,"en.1",NOW)
+
+class OfficialLinkTests(unittest.TestCase):
+    def test_exact_pair_and_preobservation_result(self):
+        from scripts.v36_v37_quality import link_official_fixtures
+        rows=[{"draw":4981,"date":"2026-11-28","home":"hull city","away":"coventry city","hg":1,"ag":0}]
+        snaps={4981:{"observed_at_utc":"2026-11-28T10:00:00+00:00","matches":[{"number":1,"home":"Hull","away":"Coventry","match_start":"2026-11-28T15:00:00+00:00"}]}}
+        results={4981:{"draw_number":4981,"observed_at_utc":"2026-11-28T20:00:00+00:00","outcome":"1"*13}}
+        d=link_official_fixtures(rows,snaps,results,NOW)
+        self.assertEqual(d[0]["official_scheduled_kickoff"],"2026-11-28T15:00:00+00:00")
+        results[4981]["outcome"]="2"*13
+        self.assertNotIn("official_scheduled_kickoff",link_official_fixtures(rows,snaps,results,NOW)[0])
+    def test_late_facit_rejected(self):
+        from scripts.v36_v37_quality import link_official_fixtures
+        rows=[{"draw":4981,"date":"2026-11-28","home":"hull city","away":"coventry city","hg":1,"ag":0}]
+        snaps={4981:{"observed_at_utc":"2026-11-28T10:00:00+00:00","matches":[{"number":1,"home":"Hull","away":"Coventry","match_start":"2026-11-28T15:00:00+00:00"}]}}
+        results={4981:{"draw_number":4981,"observed_at_utc":"2026-12-06T20:00:00+00:00","outcome":"1"*13}}
+        self.assertNotIn("official_scheduled_kickoff",link_official_fixtures(rows,snaps,results,NOW)[0])
