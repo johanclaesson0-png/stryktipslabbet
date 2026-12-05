@@ -1176,6 +1176,8 @@ def main(test_now=None):
     publish_review(dest / "data", root / "data", now, verified_result_draws)
     from scripts.v40_learning import publish as publish_learning
     publish_learning(root / "data", dest / "data", now, verified_result_draws)
+    from scripts.v41_cycle import publish as publish_cycle
+    publish_cycle(dest / "data", root / "data", now, verified_result_draws)
     print("Publika filer:", [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()])
 
 
