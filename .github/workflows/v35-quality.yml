@@ -16,6 +16,10 @@ jobs:
           python-version: '3.12'
       - name: Kör alla tester
         run: python -m unittest discover -s tests -v
+      - name: V37.1 – kontrollera reservkällor i separat granskningsjobb
+        run: |
+          python -m scripts.v37_alternative --outdir data
+          python -m scripts.v37_upstream
       - name: Bygg webb utan API-nycklar
         run: python -m scripts.publish
       - name: Kontrollera statusrapport och startsida
