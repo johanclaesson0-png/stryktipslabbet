@@ -64,7 +64,7 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
     for(const issue of t.issues){const li=document.createElement("div");li.textContent="⚠ "+issue;el.append(li)}
     if(t.state!=="ok"&&t.fallback_last10.length){
       const label=document.createElement("p");label.textContent="Reservkälla (kupongdatum; ej fullständig form):";el.append(label);
-      for(const row of t.fallback_last10){const line=document.createElement("div");line.textContent=row.date+" · "+row.opponent+" · "+row.gf+"–"+row.ga+" ("+row.venue+")";el.append(line);}
+      for(const row of t.fallback_last10){const line=document.createElement("div");line.textContent=row.date+" · "+row.opponent+" · "+row.gf+"–"+row.ga+" ("+row.venue+")"+(row.official_scheduled_kickoff?" · officiell planerad start "+new Date(row.official_scheduled_kickoff).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm"}):"");el.append(line);}
     }
    }
    for(const issue of m.issues){const p=document.createElement("div");p.textContent="• "+issue;el.append(p);}
