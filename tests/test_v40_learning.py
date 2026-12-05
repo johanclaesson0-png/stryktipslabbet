@@ -44,7 +44,7 @@ class LearningTests(unittest.TestCase):
 
 class PrivateTests(unittest.TestCase):
     def test_local_roles_only_and_evidence_validation(self):
-        r=review(base(),{},{},{},{},NOW)
+        r=review(base(),{},{},{},{},{},NOW)
         rows=packet(r)
         self.assertEqual(len(rows),13)
         findings=[{"number":m["number"],"evidence_ids":[m["evidence"][0]["id"]],"comment":"Kontrollera underlaget","needs_review":True} for m in rows]
