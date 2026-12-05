@@ -109,14 +109,19 @@ def assess(doc,primary,cutoff,now):
     # reject rather than guess if overlapping fixtures disagree.
     index={(canonical(m["home"]),canonical(m["away"])):m for m in actual}
     overlaps=0
+    missing=[]; mismatches=[]
     for m in existing:
         k=(canonical(m["home"]),canonical(m["away"]))
         a=index.get(k)
         if a is None:
-            return {**out,"reason":"known primary fixture missing"}
+            missing.append({"date":m["date"],"home":k[0],"away":k[1]});continue
         overlaps+=1
         if a["date"]!=m["date"] or (a["home_goals"],a["away_goals"])!=(m["home_goals"],m["away_goals"]):
-            return {**out,"reason":"primary fixture conflict"}
+            mismatches.append({"primary_date":m["date"],"candidate_date":a["date"],"home":k[0],"away":k[1]})
+    if missing or mismatches:
+        return {**out,"reason":"known primary fixture missing" if missing else "primary fixture conflict","overlap":overlaps,
+                "missing_count":len(missing),"conflict_count":len(mismatches),"missing_sample":missing[:5],
+                "conflict_sample":mismatches[:5],"candidate_teams":sorted(counts)}
     if overlaps<10 or last<=max((m["date"] for m in existing),default="") or len(actual)<=len(existing):
         return {**out,"reason":"insufficient cross-check or no improvement","overlap":overlaps}
     return {**out,"eligible":True,"reason":"complete newer source, overlapping results consistent","overlap":overlaps}
