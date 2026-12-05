@@ -16,6 +16,10 @@ jobs:
           python-version: '3.12'
       - name: Kör alla tester
         run: python -m unittest discover -s tests -v
+      - name: V37.1 – kontrollera reservkällor i separat granskningsjobb
+        run: |
+          python -m scripts.v37_alternative --outdir data
+          python -m scripts.v37_upstream
       - name: Bygg webb utan API-nycklar
         run: python -m scripts.publish
       - name: Kontrollera statusrapport och startsida
@@ -31,6 +35,8 @@ jobs:
           v36=json.loads((site/'data/v36/latest.json').read_text())
           assert v36['schema']=='v36-v37-match-quality-v1'
           assert 'v36-review' in (site/'index.html').read_text()
+          print('V37.1 final source checks:',json.dumps(v36.get('alternative_sources',[]),ensure_ascii=False))
+          print('V37.1 official fixture links:',v36.get('official_fixture_links',0))
           if v36['mode']!='unavailable':
               assert len(v36['matches'])==13
               print('V36:',v36['mode'],'league_ok',v36['league_ok_teams'],'reserve',v36['fallback_teams'],'complete',v36['complete_matches'])

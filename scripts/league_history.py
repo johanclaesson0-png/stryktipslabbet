@@ -292,7 +292,7 @@ def update_nationals(data, now):
         return 0
 
 
-def read_db(data):
+def read_db(data, *, current_asof=None):
     matches = []
     files = sorted((data / "form" / "leagues").glob("*/*.json"))
     for f in files:
@@ -300,7 +300,14 @@ def read_db(data):
             x = json.loads(f.read_text(encoding="utf-8"))
             if x.get("schema") != DATA_SCHEMA or not isinstance(x.get("matches"), list):
                 continue
-            for m in x["matches"]:
+            selected=x["matches"]
+            if current_asof is not None:
+                from scripts.v37_alternative import choose, LEAGUES
+                year=current_asof.year if current_asof.month>=7 else current_asof.year-1
+                season=f"{year}-{str(year+1)[-2:]}"
+                if x["season"]==season and x["league"] in LEAGUES:
+                    selected,_=choose(data,selected,season,x["league"],current_asof.date().isoformat(),current_asof)
+            for m in selected:
                 matches.append({**m, "home": key_team(m["home"]), "away": key_team(m["away"]),
                                 "season": x["season"], "league": x["league"]})
         except (ValueError, OSError, TypeError):
@@ -352,6 +359,10 @@ def update_leagues(data, now, limit=14):
                         raise ValueError("Källfil för stor")
                 doc = json.loads(raw)
                 parsed = parse_source(doc, season, code, now)
+                if dest.exists() and season == "2026-27":
+                    old=json.loads(dest.read_text(encoding="utf-8"))
+                    if old.get("schema")==DATA_SCHEMA and old.get("matches") and (len(parsed["matches"])<len(old["matches"]) or max(m["date"] for m in parsed["matches"])<max(m["date"] for m in old["matches"])):
+                        raise ValueError("Källan har färre eller äldre resultat än sparad fil")
                 write_json(dest, parsed)
                 state[ref] = now.isoformat()
                 print("Ligadata:", ref, len(parsed["matches"]), "matcher")
@@ -453,7 +464,7 @@ def build_features(analysis, db, source_files, created=None):
         "source_snapshot_sha256": analysis.get("source_snapshot_sha256"),
         "created_at_utc": now.isoformat(),
         "cutoff_date_exclusive": cutoff,
-        "source": SOURCE,
+        "source": SOURCE + ("; OpenLigaDB (ODbL 1.0; https://www.openligadb.de)" if any(m.get("source")=="OpenLigaDB" for m in db) else ""),
         "league_files_read": source_files,
         "complete_matches": sum(x["coverage"] == "båda" for x in rows),
         "partial_matches": sum(x["coverage"] == "delvis" for x in rows),
@@ -472,7 +483,9 @@ def main():
     now = datetime.now(timezone.utc)
     national_refreshed = update_nationals(data, now)
     got = update_leagues(data, now, max(0, min(30, args.limit)))
-    db, nfiles = read_db(data)
+    from scripts.v37_upstream import refresh as refresh_upstream
+    refresh_upstream(data,now)
+    db, nfiles = read_db(data,current_asof=now)
     created = 0
     for f in sorted((data / "analysis").glob("*.json")):
         try:

@@ -39,14 +39,21 @@ def league_rows(data, cutoff, now):
         fetched=timestamp(d.get("fetched_at_utc"))
         if d.get("schema")!="stryktipslabbet-league-results-v1" or not fetched or fetched>now:
             continue
-        for m in d.get("matches",[]):
+        selected=d.get("matches",[])
+        from scripts.v37_alternative import choose, LEAGUES
+        year=now.year if now.month>=7 else now.year-1
+        season=f"{year}-{str(year+1)[-2:]}"
+        if d.get("season")==season and d.get("league") in LEAGUES:
+            selected,_=choose(data,selected,season,d["league"],cutoff.isoformat(),now)
+        for m in selected:
             try:
                 day=match_date(m["date"]);h,a=canonical(m["home"]),canonical(m["away"])
                 hg,ag=m["home_goals"],m["away_goals"]
                 if not day or day>=cutoff or not h or not a or h==a or not score(hg,ag):
                     continue
                 rows.append({"date":day.isoformat(),"home":h,"away":a,"hg":hg,"ag":ag,
-                             "source":"league","competition":d["league"]})
+                             "source":"league","competition":d["league"],
+                             **({"provider":"OpenLigaDB","provider_match_id":m["provider_match_id"],"license":"ODbL-1.0"} if m.get("source")=="OpenLigaDB" else {})})
             except (KeyError,TypeError,AttributeError,ValueError):
                 continue
     # National matches are already licensed and locally normalized by league_history.
@@ -90,6 +97,28 @@ def archive_rows(archive, cutoff):
         except (KeyError,TypeError,AttributeError,ValueError):
             continue
     return out
+
+def link_official_fixtures(archive, snapshots, results, observation):
+    """Attach official scheduled kickoff to an exact past coupon fixture.
+    Never claim the planned time is the actual kickoff, or infer a score.
+    """
+    linked=[]
+    for row in archive:
+        snap=snapshots.get(row["draw"],{})
+        official=results.get(row["draw"],{})
+        seen=timestamp(snap.get("observed_at_utc"))
+        settled=timestamp(official.get("observed_at_utc"))
+        if not seen or not settled or not seen<settled<=observation or official.get("draw_number")!=row["draw"]:
+            linked.append(row);continue
+        matches=[m for m in snap.get("matches",[]) if (canonical(m["home"]),canonical(m["away"]))==(row["home"],row["away"])]
+        if len(matches)==1:
+            m=matches[0];kick=timestamp(m.get("match_start"));n=m.get("number")
+            sign="1" if row["hg"]>row["ag"] else "2" if row["hg"]<row["ag"] else "X"
+            outcome=official.get("outcome","")
+            if kick and kick<settled and kick.date()<observation.date() and type(n) is int and 1<=n<=13 and len(outcome)==13 and outcome[n-1]==sign:
+                row={**row,"official_scheduled_kickoff":kick.isoformat(),"official_position":n}
+        linked.append(row)
+    return linked
 
 def reconcile(league, archive):
     # Same ordered teams + exact date: duplicate even across league files.
@@ -164,7 +193,8 @@ def team_review(team, side, league, reserve, conflicts, cutoff, frozen_facts):
         gf,ga=(m["hg"],m["ag"]) if h else (m["ag"],m["hg"])
         return {"date":m["date"],"date_kind":"draw_date" if m["source"]=="coupon" else "match_date",
                 "opponent":m["away"] if h else m["home"],"venue":"neutral" if m.get("neutral") else "home" if h else "away",
-                "gf":gf,"ga":ga,"source":m["source"],**({"draw":m["draw"]} if m["source"]=="coupon" else {})}
+                "gf":gf,"ga":ga,"source":m["source"],
+                **({"provider":"OpenLigaDB","provider_match_id":m["provider_match_id"],"license":"ODbL-1.0"} if m.get("provider")=="OpenLigaDB" else {}),**({"draw":m["draw"],**({"official_scheduled_kickoff":m["official_scheduled_kickoff"],"official_position":m["official_position"]} if m.get("official_scheduled_kickoff") else {})} if m["source"]=="coupon" else {})}
     return {"team":team,"canonical":k,"state":state,"issues":flags,
             "league_count":len(games),"league_last_date":last,"league_age_days":age,
             "league_last5":[own(m) for m in recent5],"league_last10":[own(m) for m in games[:10]],
@@ -217,7 +247,7 @@ def build(snapshot, insights, league, archive, now, expert=None, team_news=None)
             "freshness_days":MAX_AGE,"conflicts":len(conflicts),
             "warning":"Reservarkivet är ett urval av kupongmatcher, inte komplett ligaform. Kupongdatum är inte matchdatum. Ingen automatisk modelljustering."}
 
-def publish_quality(source_data, public_data, now):
+def publish_quality(source_data, public_data, now, snapshots=None, verified_draws=None):
     source_data,public_data=Path(source_data),Path(public_data)
     snap=read(public_data/"latest.json")
     target=public_data/"v36"/"latest.json"
@@ -229,8 +259,24 @@ def publish_quality(source_data, public_data, now):
         # The closed report is explicitly diagnostic, not a frozen forecast.
         lg=league_rows(source_data,obs.date(),now)
         ar=archive_rows(read(public_data/"history"/"summary.json"),obs.date())
+        results={n:read(source_data/"results"/f"{n}.json") for n in (verified_draws or set())}
+        ar=link_official_fixtures(ar,snapshots or {},results,obs)
         result=build(snap,read(public_data/"match_insights"/f'{snap["draw_number"]}.json'),
                      lg,ar,now,read(public_data/"v33"/"latest.json"),read(public_data/"v34"/"latest.json"))
+        from scripts.v37_alternative import LEAGUES, assess, cache_path, SCHEMA as ALT_SCHEMA
+        year=now.year if now.month>=7 else now.year-1
+        season=f"{year}-{str(year+1)[-2:]}"
+        alternatives=[]
+        for code in LEAGUES:
+            doc=read(cache_path(source_data,season,code))
+            primary=read(source_data/"form"/"leagues"/season/(code+".json"))
+            check=assess(doc,primary.get("matches",[]),obs.date().isoformat(),now)
+            alternatives.append({"league":code,**check})
+        result["official_fixture_links"]=sum("official_scheduled_kickoff" in row for row in ar)
+        result["alternative_sources"]=alternatives
+        result["alternative_attribution"]="Data: OpenLigaDB (https://www.openligadb.de), ODbL 1.0"
+        result["alternative_license"]="https://opendatacommons.org/licenses/odbl/1-0/"
+
     except (KeyError,ValueError,TypeError,AttributeError):
         result={"schema":SCHEMA,"mode":"unavailable","matches":[],"warning":"Ingen verifierad kupong. Analysen är inte komplett."}
     target.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

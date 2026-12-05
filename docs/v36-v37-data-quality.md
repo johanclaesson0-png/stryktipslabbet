@@ -17,3 +17,12 @@ Komplettera licensierade, aktuella liga-/xG-källor; verifiera lag-ID och exakta
 
 Test: python -m unittest discover -s tests -v
 Bygg: python -m scripts.publish
+
+
+## V37.1 – aktuella alternativa källor
+- OpenFootball England original-TXT (CC0) för Premier League och Championship kontrolleras dagligen. Den får ersätta en äldre JSON-fil bara vid fler, nyare och överensstämmande resultat. Samma upstream är inte oberoende bevis. En ny JSON-hämtning får inte försämra täckningen.
+- OpenLigaDB kontrolleras för uttryckligen mappade ligor (PL, Bundesliga 1/2, La Liga); daglig central cache, change-marker, inga klientanrop, ingen bilddata. En heltäckande aktuell säsong kan ersätta en äldre liga först efter identitets-, datum-, fullständighets- och överlappskontroll. Inga andra ligor gissas.
+- Data: [OpenLigaDB](https://www.openligadb.de), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Den separata normaliserade databasen under data/form/alternatives/openligadb/ och utdrag därifrån är tillgängliga under ODbL 1.0. Övriga källor behåller sina respektive licenser. Upphovsmannens [API-villkor](https://www.openligadb.de/en/terms-of-use) gäller; källdata är communityinmatade och kan vara ofullständiga. Ingen garanti om tillgänglighet.
+- Officiell planerad matchstart länkas till reservhistoriken när tidigare validerad kupong, entydig matchposition och officiellt facit överensstämmer och båda observationerna föregår aktuell observation. Detta är inte bevis på verklig avsparkstid eller exakt slutresultat. Äldre arkivposter utan officiellt underlag behåller kupongdatum.
+- De nya källorna har en strikt spärr: inga för gamla, ofullständiga eller motstridiga resultat tas automatiskt in som fullständig ligaform. Ordinarie oddsmodell, historiskt frysta prognoser och modellvikter ändras inte. Källtäckning och återstående fel visas på startsidan.
+- Championship och andra ligor som saknar verifierad oberoende täckning behåller befintliga källor och varningar. xG, truppdata och experträttigheter är inte lösta av V37.1.

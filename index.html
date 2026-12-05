@@ -46,6 +46,15 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
   if(d.schema!=="v36-v37-match-quality-v1"||d.draw_number!==snap.draw_number||d.source_snapshot_sha256!==snap.sha256||d.matches.length!==13)throw Error();
   const closed=Date.now()>=Date.parse(d.reg_close_time);
   meta.textContent="Omgång "+d.draw_number+" · "+d.league_ok_teams+"/26 lag med godkänd lagstatistik · "+d.complete_matches+"/13 helt granskade matcher · "+d.fallback_teams+" lag med reservhistorik vid lucka. "+(d.mode==="retrospective_diagnostic"?"Efterhandsdiagnos – inte förhandsprognos.":closed?"Spelstopp passerat.":"Datagrind: "+(d.complete_matches===13?"komplett":"komplettering krävs"));
+  if(Array.isArray(d.alternative_sources)){
+   const h=document.createElement("details"),s=document.createElement("summary");
+   s.textContent="Alternativ resultatkälla · kontroll per liga";h.append(s);
+   for(const a of d.alternative_sources){
+    const p=document.createElement("p");p.textContent=a.league+" · "+(a.eligible?"Godkänd ersättningskälla":"Inte godkänd")+" · "+(a.completed??"–")+"/"+(a.due??"–")+" avslutade historiska matcher · senaste "+(a.last_date||"saknas")+" · "+a.reason;h.append(p);
+   }
+   const p=document.createElement("p"),a=document.createElement("a"),lic=document.createElement("a");
+   a.href="https://www.openligadb.de";a.textContent="Data: OpenLigaDB";lic.href="https://opendatacommons.org/licenses/odbl/1-0/";lic.textContent="ODbL 1.0";p.append(a," · ",lic);h.append(p);box.append(h);
+  }
   for(const m of d.matches){
    const el=document.createElement("details");el.style.cssText="border:1px solid #536476;border-radius:8px;padding:9px;margin:6px 0";
    const h=document.createElement("summary");h.textContent=m.number+". "+m.home.team+" – "+m.away.team+" · "+(m.state==="complete"?"Komplett":"Ofullständigt");
@@ -55,7 +64,7 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
     for(const issue of t.issues){const li=document.createElement("div");li.textContent="⚠ "+issue;el.append(li)}
     if(t.state!=="ok"&&t.fallback_last10.length){
       const label=document.createElement("p");label.textContent="Reservkälla (kupongdatum; ej fullständig form):";el.append(label);
-      for(const row of t.fallback_last10){const line=document.createElement("div");line.textContent=row.date+" · "+row.opponent+" · "+row.gf+"–"+row.ga+" ("+row.venue+")";el.append(line);}
+      for(const row of t.fallback_last10){const line=document.createElement("div");line.textContent=row.date+" · "+row.opponent+" · "+row.gf+"–"+row.ga+" ("+row.venue+")"+(row.official_scheduled_kickoff?" · officiell planerad start "+new Date(row.official_scheduled_kickoff).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm"}):"");el.append(line);}
     }
    }
    for(const issue of m.issues){const p=document.createElement("div");p.textContent="• "+issue;el.append(p);}
