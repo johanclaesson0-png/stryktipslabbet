@@ -132,6 +132,7 @@ jobs:
           fi
       - name: Bygg säker publiceringsmapp
         env:
+          APIFOOTBALL_KEY_CONFIGURED: ${{ secrets.APIFOOTBALL_KEY != '' }}
           PLAYER_DATA_PUBLICATION_APPROVED: ${{ vars.PLAYER_DATA_PUBLICATION_APPROVED }}
         run: python -m scripts.publish
       - name: Ladda upp Pages-artefakt

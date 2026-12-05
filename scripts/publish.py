@@ -1163,6 +1163,11 @@ def main():
 
     (dest / "data" / "status.json").write_text(
         json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # V35 checks only the validated output; no change to forecast inputs.
+    from scripts.v35_quality import write as v35_write
+    v35_write(dest / "data", now,
+              os.getenv("APIFOOTBALL_KEY_CONFIGURED", "").lower() == "true",
+              os.getenv("PLAYER_DATA_PUBLICATION_APPROVED") == "1")
     print("Publika filer:", [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()])
 
 

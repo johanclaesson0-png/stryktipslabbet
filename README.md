@@ -245,3 +245,27 @@ API-anrop för spelaruppgifter, ingen GitHub-synkning och ingen uppdatering
 av ursprungsmodellen sker. Beräkningsvikterna är ett illustrativt
 känslighetstest, inte en skattad effekt. Källgranskning som sker efter
 oddsobservationen är *inte* en giltig historisk förhandsprognos.
+
+
+## V35 – drift och datakvalitet (första etappen)
+
+Statuskortet på startsidan läser `data/v35/latest.json`, som skapas sist i
+Pages-bygget från de redan validerade publicerade filerna. Det kontrollerar
+omgångsnummer, källtid, hash och spelstopp för grundanalys, personligt läge,
+Spikvakt, oddsrörelser, matchfakta, form och streckvärdesunderlag. V33 kräver
+aktuellt underlag och redovisar endast matcher med minst två publicistgrupper.
+V34 räknar lag med faktiska rapporter och skiljer bekräftade elvor från övriga.
+
+Varning efter 60 minuter nära spelstopp, annars 120 minuter; även en gammal
+webbbyggnad markeras i webbläsaren. Detta är initiala driftgränser, inte
+statistiska kvalitetsmått. API-status visar endast konfiguration, inte
+bekräftad leverantörsåtkomst; inga nyckelvärden publiceras. Saknade data
+får aldrig tolkas som skadefri trupp eller en aktuell expertprognos.
+Befintliga sannolikhetsmodeller, insatsgränser och datainsamling är oförändrade.
+
+Testa: `python -m unittest discover -s tests -v` och
+`python -m scripts.publish`. Separat PR-kontroll bygger utan API-nycklar
+och kontrollerar statusrapporten. Byggkontroll bevisar inte att GitHub
+Pages verkligen har driftsatts. Automatisk Forecast Record-import per
+omgång, oberoende övervakning av schemalagda körningar och utökad historisk
+modelluppföljning är nästa etapp.
