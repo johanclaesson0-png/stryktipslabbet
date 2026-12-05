@@ -7,6 +7,7 @@ from collections import defaultdict
 from datetime import datetime,timezone,date,timedelta
 from pathlib import Path
 from urllib.request import Request,urlopen
+from urllib.error import HTTPError
 from scripts.v35_quality import read,timestamp
 from scripts.collect import write_json
 
@@ -60,7 +61,8 @@ def parse(doc,league,year,now,changed=None):
             teams[tid]=name;names[name]=tid
         ids.add(mid);pairs.add((hi,ai))
         row={"match_id":mid,"home_id":hi,"away_id":ai,"date":dt.date().isoformat(),
-             "kickoff_utc":dt.isoformat(),"home":h,"away":a}
+             "kickoff_utc":dt.isoformat(),"home":h,"away":a,
+             "group":(m.get("group") or {}).get("groupOrderID")}
         results=[v for v in m.get("matchResults",[]) if v.get("resultTypeID")==2]
         final=None
         if m.get("matchIsFinished") is True and dt<now and len(results)==1:
@@ -131,20 +133,30 @@ def refresh(data,now,probe=False):
         if last and now-last<timedelta(hours=24):continue
         write_json(state,{"attempted_at":now.isoformat(),"status":"started"})
         try:
-            changed=get(f"/getlastchangedate/{shortcut}/{year}")
-            if not isinstance(changed,str):raise ValueError("invalid change marker")
-            if old.get("schema")==SCHEMA and old.get("change_marker")==changed:
+            # The documented change endpoint requires a specific matchday.
+            # Initial/weekly full refresh; otherwise poll recent matchdays.
+            groups=sorted({m["group"] for m in old.get("fixtures",[])
+                           if type(m.get("group")) is int and m["date"]<=now.date().isoformat()})
+            fetched=timestamp(old.get("fetched_at_utc"))
+            markers={}
+            for group in groups[-2:]:
+                marker=get(f"/getlastchangedate/{shortcut}/{year}/{group}")
+                if not isinstance(marker,str):raise ValueError("invalid change marker")
+                markers[str(group)]=marker
+            if (old.get("schema")==SCHEMA and markers and fetched and now-fetched<timedelta(days=7)
+                    and old.get("change_marker")==markers):
                 old["checked_at_utc"]=now.isoformat();doc=old
             else:
-                doc=parse(get(f"/getmatchdata/{shortcut}/{year}"),league,year,now,changed)
+                doc=parse(get(f"/getmatchdata/{shortcut}/{year}"),league,year,now,markers)
             write_json(p,doc)
             primary=read(Path(data)/"form"/"leagues"/season/(league+".json"))
             check=assess(doc,primary.get("matches",[]),now.date().isoformat(),now)
             write_json(state,{"attempted_at":now.isoformat(),"status":"checked","assessment":check})
             print("V37.1",league,json.dumps(check,ensure_ascii=False),flush=True)
         except (OSError,ValueError,TypeError,KeyError,AttributeError) as exc:
-            write_json(state,{"attempted_at":now.isoformat(),"status":"failed","error":type(exc).__name__})
-            print("V37.1",league,"source unavailable or invalid",type(exc).__name__,flush=True)
+            error=("HTTP "+str(exc.code)) if isinstance(exc,HTTPError) else type(exc).__name__
+            write_json(state,{"attempted_at":now.isoformat(),"status":"failed","error":error})
+            print("V37.1",league,"source unavailable or invalid",error,flush=True)
 
 def choose(data,primary,season,league,cutoff,now):
     """Select an entire qualified current-season competition, never patch partial rows."""
