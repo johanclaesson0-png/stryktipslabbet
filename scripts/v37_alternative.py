@@ -169,7 +169,9 @@ def championship_shortcut(catalog,year):
     names={"championship","efl championship","english championship","england championship","sky bet championship","englische championship"}
     matches=[m for m in catalog if isinstance(m,dict) and str(m.get("leagueName","")).strip().casefold() in names
              and str(m.get("leagueSeason"))==str(year) and valid_shortcut(m.get("leagueShortcut"))]
-    if len(matches)!=1:raise ValueError("Championship not uniquely identified in catalog")
+    if len(matches)!=1:
+        nearby=[str(m.get("leagueName",""))[:100] for m in catalog if isinstance(m,dict) and any(t in str(m.get("leagueName","")).casefold() for t in ("championship","englische","england","english","efl"))]
+        raise ValueError(f"Championship not uniquely identified ({len(matches)} exact); candidates: {nearby[:8]}")
     return matches[0]["leagueShortcut"]
 
 def refresh(data,now,probe=False):
