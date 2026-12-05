@@ -30,6 +30,32 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
 </head>
 <body><main>
 <header><div class="brand">STRYKTIPS<span>LABBET</span> ⚽</div><nav class="nav"><a href="./truppkoll.html" style="color:var(--mint);font-weight:800">Startelvor &amp; skador</a><a href="./infor-spelstopp.html" style="color:var(--mint);font-weight:800">Inför spelstopp · två modeller</a><a href="./v28-experiment.html" style="color:var(--mint);font-weight:800">Expertmodell · V25–V28</a><a href="./v24-expertbarometer.html" style="color:var(--mint);font-weight:800">Expertbarometer · V24</a><a href="./v23-matchanalys.html" style="color:var(--mint);font-weight:800">Matchanalys &amp; radpott · V23</a><a href="./v22-radoptimering.html" style="color:var(--mint);font-weight:800">Radoptimering · V22</a><a href="./spelvarde-och-spelformer.html" style="color:var(--mint);font-weight:800">Spelvärde & fler spel</a><a href="./spelarpaverkan.html" style="color:var(--mint);font-weight:800">Nyckelspelare · v17</a><a href="./marknad-och-form.html" style="color:var(--mint);font-weight:800">Odds & form · v13–14</a><a href="./datadjup.html" style="color:var(--mint);font-weight:800">Fem års data</a><a href="./spikvakt.html" style="color:var(--mint);font-weight:800">Spikvakten</a><a href="./spela-sjalv.html" style="color:var(--mint);font-weight:800">Spela själv · 100 kr</a><a href="./veckans-analys.html">Alla tips</a><a href="./fordjupning.html">Fördjupning</a><a href="./status.html">Uppdateringar</a></nav></header>
+<section id="v40-learning" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
+<h2>V40 · Vad lär vi oss av tidigare kuponger?</h2>
+<p id="v40-summary" role="status">Läser historisk granskning…</p>
+<div id="v40-indicators"></div><div id="v40-rounds"></div>
+<script>
+(async()=>{
+ const summary=document.getElementById("v40-summary"),ind=document.getElementById("v40-indicators"),rounds=document.getElementById("v40-rounds");
+ try{
+ const res=await fetch("./data/v40/latest.json",{cache:"no-store"});if(!res.ok)throw Error();
+ const d=await res.json();if(d.schema!=="v40-learning-v1"||d.mode!=="retrospective_exploratory")throw Error();
+ summary.textContent=d.draws+" omgångar / "+d.matches+" matcher. "+d.failed_spikes.count+" missade spikar och "+d.successful_spikes.count+" lyckade. "+d.warning;
+ for(const [code,m] of Object.entries(d.indicators)){
+  const p=document.createElement("p");p.textContent=code+" · "+m.misses+"/"+m.matches+" favoriter missade · marknaden väntade "+m.expected_misses.toFixed(1)+" · "+(m.sample_status==="small_sample"?"litet urval":"beskrivande");ind.append(p);
+ }
+ for(const r of [...d.rounds].reverse().slice(0,5)){
+  const el=document.createElement("details"),s=document.createElement("summary");
+  s.textContent="Omgång "+r.draw+" · "+r.balanced.max_correct+" rätt · "+r.balanced.cost+" kr insats · "+r.balanced.paid+" kr utdelning (hypotetisk)";el.append(s);
+  for(const m of r.rows.filter(m=>m.spike)){
+   const p=document.createElement("p");p.textContent=(m.covered?"Träff":"Miss")+" · "+m.home+" – "+m.away+" · "+m.selected+" / "+m.actual+" · "+m.flags.join(", ")+" · luckor: "+m.gaps.length;el.append(p);
+  }
+  rounds.append(el);
+ }
+ }catch(e){summary.textContent="Historisk granskning saknas."}
+})();
+</script>
+</section>
 <section id="v38-review" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
 <h2>V38 · Granskningsroller / V39 · Skrällradar</h2>
 <p id="v38-status" role="status">Läser granskningsrapport…</p>
