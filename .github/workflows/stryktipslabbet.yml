@@ -45,6 +45,9 @@ jobs:
         run: python -m scripts.solo --outdir data
       - name: Frys Spikvakt och jämför garderingar utan facit
         run: python -m scripts.spikvakt --outdir data
+      - name: V37.1 – kontrollera oberoende resultatkälla (ODbL)
+        continue-on-error: true
+        run: python -m scripts.v37_alternative --outdir data
       - name: Hämta öppna ligamatcher och bygg formtabeller
         continue-on-error: true
         run: python -m scripts.league_history --outdir data --limit 14
