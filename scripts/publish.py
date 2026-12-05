@@ -438,6 +438,8 @@ def main():
         if status["snapshot_usable_now"]:
             current=next(x for x in report_index if x["draw_number"]==status["latest_draw_number"] and x["observed_at_utc"]==status["latest_observed_at_utc"])
             doc=v33_read(root/"data"/"v31"/"prospective_review.json")
+            from scripts.v35_expert_refresh import select_review
+            doc=select_review(root/"data",current,doc)
             out=dest/"data"/"v33"/"latest.json"
             payload=v33_compare(current,doc,now)
             out.parent.mkdir(parents=True,exist_ok=True)

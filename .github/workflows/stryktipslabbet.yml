@@ -31,6 +31,10 @@ jobs:
         run: python scripts/collect.py --outdir data
       - name: Skapa och frys tre system per observerad kupong
         run: python -m scripts.analyze --outdir data
+      - name: V35.1 – granska aktuella expertobservationer
+        if: vars.FORECASTRECORD_PUBLICATION_APPROVED == '1'
+        continue-on-error: true
+        run: python -m scripts.v35_expert_refresh --outdir data
       - name: V34 – fånga aktuella truppnyheter före spelstopp
         env:
           APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
