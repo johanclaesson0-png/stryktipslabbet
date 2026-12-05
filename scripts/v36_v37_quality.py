@@ -39,14 +39,21 @@ def league_rows(data, cutoff, now):
         fetched=timestamp(d.get("fetched_at_utc"))
         if d.get("schema")!="stryktipslabbet-league-results-v1" or not fetched or fetched>now:
             continue
-        for m in d.get("matches",[]):
+        selected=d.get("matches",[])
+        from scripts.v37_alternative import choose, LEAGUES
+        year=now.year if now.month>=7 else now.year-1
+        season=f"{year}-{str(year+1)[-2:]}"
+        if d.get("season")==season and d.get("league") in LEAGUES:
+            selected,_=choose(data,selected,season,d["league"],cutoff.isoformat(),now)
+        for m in selected:
             try:
                 day=match_date(m["date"]);h,a=canonical(m["home"]),canonical(m["away"])
                 hg,ag=m["home_goals"],m["away_goals"]
                 if not day or day>=cutoff or not h or not a or h==a or not score(hg,ag):
                     continue
                 rows.append({"date":day.isoformat(),"home":h,"away":a,"hg":hg,"ag":ag,
-                             "source":"league","competition":d["league"]})
+                             "source":"league","competition":d["league"],
+                             **({"provider":"OpenLigaDB","provider_match_id":m["provider_match_id"],"license":"ODbL-1.0"} if m.get("source")=="OpenLigaDB" else {})})
             except (KeyError,TypeError,AttributeError,ValueError):
                 continue
     # National matches are already licensed and locally normalized by league_history.
@@ -164,7 +171,8 @@ def team_review(team, side, league, reserve, conflicts, cutoff, frozen_facts):
         gf,ga=(m["hg"],m["ag"]) if h else (m["ag"],m["hg"])
         return {"date":m["date"],"date_kind":"draw_date" if m["source"]=="coupon" else "match_date",
                 "opponent":m["away"] if h else m["home"],"venue":"neutral" if m.get("neutral") else "home" if h else "away",
-                "gf":gf,"ga":ga,"source":m["source"],**({"draw":m["draw"]} if m["source"]=="coupon" else {})}
+                "gf":gf,"ga":ga,"source":m["source"],
+                **({"provider":"OpenLigaDB","provider_match_id":m["provider_match_id"],"license":"ODbL-1.0"} if m.get("provider")=="OpenLigaDB" else {}),**({"draw":m["draw"]} if m["source"]=="coupon" else {})}
     return {"team":team,"canonical":k,"state":state,"issues":flags,
             "league_count":len(games),"league_last_date":last,"league_age_days":age,
             "league_last5":[own(m) for m in recent5],"league_last10":[own(m) for m in games[:10]],
@@ -231,6 +239,19 @@ def publish_quality(source_data, public_data, now):
         ar=archive_rows(read(public_data/"history"/"summary.json"),obs.date())
         result=build(snap,read(public_data/"match_insights"/f'{snap["draw_number"]}.json'),
                      lg,ar,now,read(public_data/"v33"/"latest.json"),read(public_data/"v34"/"latest.json"))
+        from scripts.v37_alternative import LEAGUES, assess, cache_path, SCHEMA as ALT_SCHEMA
+        year=now.year if now.month>=7 else now.year-1
+        season=f"{year}-{str(year+1)[-2:]}"
+        alternatives=[]
+        for code in LEAGUES:
+            doc=read(cache_path(source_data,season,code))
+            primary=read(source_data/"form"/"leagues"/season/(code+".json"))
+            check=assess(doc,primary.get("matches",[]),obs.date().isoformat(),now)
+            alternatives.append({"league":code,**check})
+        result["alternative_sources"]=alternatives
+        result["alternative_attribution"]="Data: OpenLigaDB (https://www.openligadb.de), ODbL 1.0"
+        result["alternative_license"]="https://opendatacommons.org/licenses/odbl/1-0/"
+
     except (KeyError,ValueError,TypeError,AttributeError):
         result={"schema":SCHEMA,"mode":"unavailable","matches":[],"warning":"Ingen verifierad kupong. Analysen är inte komplett."}
     target.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
