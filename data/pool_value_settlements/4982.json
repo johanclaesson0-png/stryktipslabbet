@@ -1,0 +1,76 @@
+{
+  "schema": "stryktipslabbet-pool-value-settlement-v15",
+  "version": "relative-pool-value-2026-11-14-v1",
+  "draw_number": 4982,
+  "source_snapshot_sha256": "6d07a9a7ddb0100fc0e0a5fe395991b186d6b0fa12f63487f19a9ae7a24fe2f8",
+  "report_created_at_utc": "2026-12-05T11:56:23.137776+00:00",
+  "official_result_sha256": "36c791814d04624ec9d31d247bb913f1fbee0abee2292e154740ace14eb999c9",
+  "outcome": "X1X1X211X211X",
+  "payouts": {
+    "13": 1244276.0,
+    "12": 6527.0,
+    "11": 349.0,
+    "10": 82.0
+  },
+  "hypothetical": true,
+  "budget_results": [
+    {
+      "budget_limit": 100,
+      "systems": [
+        {
+          "key": "baseline",
+          "cost": 81,
+          "rows_by_correct": {
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0
+          },
+          "paid": 0.0,
+          "net": -81.0
+        },
+        {
+          "key": "value",
+          "cost": 81,
+          "rows_by_correct": {
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0
+          },
+          "paid": 0.0,
+          "net": -81.0
+        }
+      ]
+    },
+    {
+      "budget_limit": 1800,
+      "systems": [
+        {
+          "key": "baseline",
+          "cost": 1458,
+          "rows_by_correct": {
+            "10": 13,
+            "11": 1,
+            "12": 0,
+            "13": 0
+          },
+          "paid": 1415.0,
+          "net": -43.0
+        },
+        {
+          "key": "value",
+          "cost": 1458,
+          "rows_by_correct": {
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0
+          },
+          "paid": 0.0,
+          "net": -1458.0
+        }
+      ]
+    }
+  ]
+}

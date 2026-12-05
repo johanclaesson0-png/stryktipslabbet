@@ -1,20 +1,20 @@
 {
   "schema": "stryktipslabbet-official-calibration-v21",
-  "generated_at_utc": "2026-12-05T20:28:48.769129+00:00",
+  "generated_at_utc": "2026-12-05T22:43:26.597121+00:00",
   "historical_actuals": {
-    "draws_with_official_turnover_winners": 265,
+    "draws_with_official_turnover_winners": 266,
     "turnover_median_kr": 24852071.0,
     "turnover_p10_kr": 13219761.0,
     "turnover_p90_kr": 32139988.0,
     "by_class": {
       "10": {
-        "rounds_with_winners_data": 265,
-        "winner_rows_median": 84795.0,
+        "rounds_with_winners_data": 266,
+        "winner_rows_median": 83901.0,
         "winner_rows_p10": 14672.0,
-        "winner_rows_p90": 536984.0,
-        "winner_rows_per_million_median": 3726.116,
+        "winner_rows_p90": 531940.0,
+        "winner_rows_per_million_median": 3716.412,
         "winner_rows_per_million_p10": 654.292,
-        "winner_rows_per_million_p90": 26548.308,
+        "winner_rows_per_million_p90": 26276.992,
         "actual_payout_median_kr": 43.0,
         "zero_winner_rounds": 0,
         "zero_payout_rounds": 58,
@@ -22,13 +22,13 @@
         "allocation_ratio_scope": "Retrospective accounting only; includes jackpots and guarantees"
       },
       "11": {
-        "rounds_with_winners_data": 265,
-        "winner_rows_median": 11404.0,
+        "rounds_with_winners_data": 266,
+        "winner_rows_median": 11399.0,
         "winner_rows_p10": 1595.0,
-        "winner_rows_p90": 112266.0,
-        "winner_rows_per_million_median": 507.215,
+        "winner_rows_p90": 107745.0,
+        "winner_rows_per_million_median": 503.159,
         "winner_rows_per_million_p10": 74.521,
-        "winner_rows_per_million_p90": 5830.071,
+        "winner_rows_per_million_p90": 5602.96,
         "actual_payout_median_kr": 153.0,
         "zero_winner_rounds": 0,
         "zero_payout_rounds": 29,
@@ -36,13 +36,13 @@
         "allocation_ratio_scope": "Retrospective accounting only; includes jackpots and guarantees"
       },
       "12": {
-        "rounds_with_winners_data": 265,
-        "winner_rows_median": 872.0,
+        "rounds_with_winners_data": 266,
+        "winner_rows_median": 865.0,
         "winner_rows_p10": 94.0,
-        "winner_rows_p90": 15001.0,
-        "winner_rows_per_million_median": 38.849,
+        "winner_rows_p90": 11672.0,
+        "winner_rows_per_million_median": 37.85,
         "winner_rows_per_million_p10": 4.267,
-        "winner_rows_per_million_p90": 689.01,
+        "winner_rows_per_million_p90": 678.268,
         "actual_payout_median_kr": 2509.0,
         "zero_winner_rounds": 0,
         "zero_payout_rounds": 0,
@@ -50,13 +50,13 @@
         "allocation_ratio_scope": "Retrospective accounting only; includes jackpots and guarantees"
       },
       "13": {
-        "rounds_with_winners_data": 265,
+        "rounds_with_winners_data": 266,
         "winner_rows_median": 29.0,
         "winner_rows_p10": 2.0,
-        "winner_rows_p90": 687.0,
-        "winner_rows_per_million_median": 1.302,
+        "winner_rows_p90": 615.0,
+        "winner_rows_per_million_median": 1.293,
         "winner_rows_per_million_p10": 0.085,
-        "winner_rows_per_million_p90": 30.827,
+        "winner_rows_per_million_p90": 30.432,
         "actual_payout_median_kr": 193595.0,
         "zero_winner_rounds": 14,
         "zero_payout_rounds": 14,
@@ -66,42 +66,42 @@
     }
   },
   "prospective_model_check": {
-    "prospective_draws_with_preclose_streck_and_official_winners": 3,
+    "prospective_draws_with_preclose_streck_and_official_winners": 4,
     "class_error": {
       "10": {
-        "draws": 3,
+        "draws": 4,
         "predicted_winners_median": 299675.542,
         "actual_winners_median": 289503.0,
         "actual_to_independent_crowd_ratio_median": 0.966,
-        "log10_error_mae": 0.04672,
+        "log10_error_mae": 0.06735,
         "reliable_for_multiplier_calibration": false
       },
       "11": {
-        "draws": 3,
+        "draws": 4,
         "predicted_winners_median": 47480.133,
         "actual_winners_median": 44160.0,
         "actual_to_independent_crowd_ratio_median": 0.93,
-        "log10_error_mae": 0.05521,
+        "log10_error_mae": 0.08135,
         "reliable_for_multiplier_calibration": false
       },
       "12": {
-        "draws": 3,
+        "draws": 4,
         "predicted_winners_median": 4307.973,
         "actual_winners_median": 3868.0,
         "actual_to_independent_crowd_ratio_median": 0.898,
-        "log10_error_mae": 0.07883,
+        "log10_error_mae": 0.10182,
         "reliable_for_multiplier_calibration": false
       },
       "13": {
-        "draws": 3,
+        "draws": 4,
         "predicted_winners_median": 169.596,
         "actual_winners_median": 153.0,
         "actual_to_independent_crowd_ratio_median": 0.757,
-        "log10_error_mae": 0.38973,
+        "log10_error_mae": 0.34372,
         "reliable_for_multiplier_calibration": false
       }
     },
-    "correctly_frozen_v20_strategy_draws": 3,
+    "correctly_frozen_v20_strategy_draws": 4,
     "actually_settled_hypothetical_v20_strategies": [
       {
         "draw_number": 4979,
@@ -462,10 +462,148 @@
         "rows_11": 0,
         "rows_12": 0,
         "rows_13": 0
+      },
+      {
+        "draw_number": 4982,
+        "budget": 100,
+        "variant": "odds",
+        "cost": 81,
+        "actual_net_kr": -81,
+        "actual_paid_kr": 0,
+        "rows_10": 0,
+        "rows_11": 0,
+        "rows_12": 0,
+        "rows_13": 0
+      },
+      {
+        "draw_number": 4982,
+        "budget": 100,
+        "variant": "streck_0_25",
+        "cost": 81,
+        "actual_net_kr": -81,
+        "actual_paid_kr": 0,
+        "rows_10": 0,
+        "rows_11": 0,
+        "rows_12": 0,
+        "rows_13": 0
+      },
+      {
+        "draw_number": 4982,
+        "budget": 100,
+        "variant": "streck_0_45",
+        "cost": 81,
+        "actual_net_kr": -81,
+        "actual_paid_kr": 0,
+        "rows_10": 0,
+        "rows_11": 0,
+        "rows_12": 0,
+        "rows_13": 0
+      },
+      {
+        "draw_number": 4982,
+        "budget": 100,
+        "variant": "streck_0_7",
+        "cost": 81,
+        "actual_net_kr": -81,
+        "actual_paid_kr": 0,
+        "rows_10": 0,
+        "rows_11": 0,
+        "rows_12": 0,
+        "rows_13": 0
+      },
+      {
+        "draw_number": 4982,
+        "budget": 100,
+        "variant": "streck_1_0",
+        "cost": 81,
+        "actual_net_kr": -81,
+        "actual_paid_kr": 0,
+        "rows_10": 0,
+        "rows_11": 0,
+        "rows_12": 0,
+        "rows_13": 0
+      },
+      {
+        "draw_number": 4982,
+        "budget": 1800,
+        "variant": "odds",
+        "cost": 1458,
+        "actual_net_kr": -43,
+        "actual_paid_kr": 1415,
+        "rows_10": 13,
+        "rows_11": 1,
+        "rows_12": 0,
+        "rows_13": 0
+      },
+      {
+        "draw_number": 4982,
+        "budget": 1800,
+        "variant": "streck_0_25",
+        "cost": 1458,
+        "actual_net_kr": -43,
+        "actual_paid_kr": 1415,
+        "rows_10": 13,
+        "rows_11": 1,
+        "rows_12": 0,
+        "rows_13": 0
+      },
+      {
+        "draw_number": 4982,
+        "budget": 1800,
+        "variant": "streck_0_45",
+        "cost": 1458,
+        "actual_net_kr": -1458,
+        "actual_paid_kr": 0,
+        "rows_10": 0,
+        "rows_11": 0,
+        "rows_12": 0,
+        "rows_13": 0
+      },
+      {
+        "draw_number": 4982,
+        "budget": 1800,
+        "variant": "streck_0_7",
+        "cost": 1458,
+        "actual_net_kr": -1376,
+        "actual_paid_kr": 82,
+        "rows_10": 1,
+        "rows_11": 0,
+        "rows_12": 0,
+        "rows_13": 0
+      },
+      {
+        "draw_number": 4982,
+        "budget": 1800,
+        "variant": "streck_1_0",
+        "cost": 1458,
+        "actual_net_kr": -1294,
+        "actual_paid_kr": 164,
+        "rows_10": 2,
+        "rows_11": 0,
+        "rows_12": 0,
+        "rows_13": 0
       }
     ]
   },
   "recent_verified_draws": [
+    {
+      "draw_number": 4982,
+      "turnover_kr": 35684145,
+      "winning_rows": {
+        "10": 70643,
+        "11": 7964,
+        "12": 533,
+        "13": 14
+      },
+      "payouts": {
+        "10": 82,
+        "11": 349,
+        "12": 6527,
+        "13": 1244276
+      },
+      "source_url": "https://api.spela.svenskaspel.se/draw/1/stryktipset/draws/4982/result",
+      "time_type": "officiellt resultat efter avslut"
+    },
     {
       "draw_number": 4981,
       "turnover_kr": 31315377,
@@ -554,24 +692,6 @@
         "13": 539682
       },
       "source_url": "https://api.spela.svenskaspel.se/draw/1/stryktipset/draws/4977/result",
-      "time_type": "officiellt resultat efter avslut"
-    },
-    {
-      "draw_number": 4976,
-      "turnover_kr": 27643404,
-      "winning_rows": {
-        "10": 45068,
-        "11": 5811,
-        "12": 446,
-        "13": 18
-      },
-      "payouts": {
-        "10": 99,
-        "11": 371,
-        "12": 6043,
-        "13": 399293
-      },
-      "source_url": "https://api.spela.svenskaspel.se/draw/1/stryktipset/draws/4976/result",
       "time_type": "officiellt resultat efter avslut"
     }
   ],
