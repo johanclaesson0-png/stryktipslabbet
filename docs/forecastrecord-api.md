@@ -8,3 +8,5 @@ Run artifacts remain review data pending alias reconciliation, provenance review
 
 ## V35.1 – aktuell kupong i ordinarie flöde
 Importen försöker en gång 18–30 timmar före spelstopp och en gång 2–8 timmar före spelstopp per kupong, förutsatt att föregående körning kunnat spara sitt försök. Högst 14 anrop per försök och befintligt 7-sekundersintervall. Exakt kickoff från Svenska Spels snapshot krävs; okända och tvetydiga matcher avvisas. Den avgränsade granskningsfilen sparas per kupong; inga råsvar eller citat sparas. V33 använder endast aktuell kupongs maskinellt kontrollerade uppgifter, i samma experimentella modell som tidigare. Det är inte oberoende granskning av originalartiklar. Ordinarie modell är oförändrad. De extra försöken måste räknas tillsammans med tidigare schemalagda och manuella anrop mot leverantörens gemensamma kvot. Om en körning avbryts före data-commit kan försöket upprepas. 
+
+Automatisk publiceringsimport är avstängd tills Repository Variable `FORECASTRECORD_PUBLICATION_APPROVED=1` har satts efter kontroll av publiceringsrättigheterna. Befintligt granskningsflöde fortsätter oförändrat.
