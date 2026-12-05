@@ -49,6 +49,16 @@ def league_rows(data, cutoff, now):
                              "source":"league","competition":d["league"]})
             except (KeyError,TypeError,AttributeError,ValueError):
                 continue
+    # National matches are already licensed and locally normalized by league_history.
+    from scripts.league_history import read_nationals
+    state=read(Path(data)/"form"/"national_fetch_state.json")
+    checked=timestamp(state.get("checked_at_utc"))
+    if checked and checked<=now:
+        for m in read_nationals(Path(data)/"form"/"national_team_results.csv"):
+            if match_date(m["date"]) and match_date(m["date"])<cutoff:
+                rows.append({"date":m["date"],"home":canonical(m["home"]),"away":canonical(m["away"]),
+                             "hg":m["home_goals"],"ag":m["away_goals"],"source":"league",
+                             "competition":"men-national-teams","neutral":m.get("neutral",False)})
     return rows
 
 def archive_rows(archive, cutoff):
@@ -95,17 +105,22 @@ def reconcile(league, archive):
             conflicts.append({"date":k[0],"home":k[1],"away":k[2]})
         else:
             good.append(items[0])
-    reserve=[]; seen=[]
+    reserve=[]; seen={}
+    by_pair={}
+    for m in league:
+        by_pair.setdefault((m["home"],m["away"]),[]).append(m)
     for m in sorted(archive,key=lambda x:(x["date"],x["draw"]),reverse=True):
         day=match_date(m["date"])
-        nearby=[x for x in league+seen if (x["home"],x["away"])==(m["home"],m["away"])
-                and abs((match_date(x["date"])-day).days)<=7]
+        pair=(m["home"],m["away"])
+        earlier=seen.setdefault(pair,[])
+        nearby=[x for x in by_pair.get(pair,[])+earlier
+                if abs((match_date(x["date"])-day).days)<=7]
         if nearby:
             if any((x["hg"],x["ag"])!=(m["hg"],m["ag"]) for x in nearby):
                 conflicts.append({"date":m["date"],"home":m["home"],"away":m["away"]})
-            seen.append(m)
+            earlier.append(m)
             continue
-        seen.append(m);reserve.append(m)
+        earlier.append(m);reserve.append(m)
     # A conflict with an archive is not used as a fallback and is surfaced.
     return good,reserve,conflicts
 
@@ -121,7 +136,7 @@ def team_review(team, side, league, reserve, conflicts, cutoff, frozen_facts):
     age=(cutoff-match_date(last)).days if last else None
     recent5=games[:5]
     own_home=side=="home"
-    venue=[m for m in games if (m["home"]==k)==own_home]
+    venue=[m for m in games if not m.get("neutral") and (m["home"]==k)==own_home]
     flags=[]
     if not games: flags.append("Ligadata saknas")
     if age is not None and age>MAX_AGE: flags.append("Senaste ligamatch äldre än 21 dagar")
@@ -141,7 +156,7 @@ def team_review(team, side, league, reserve, conflicts, cutoff, frozen_facts):
         h=m["home"]==k
         gf,ga=(m["hg"],m["ag"]) if h else (m["ag"],m["hg"])
         return {"date":m["date"],"date_kind":"draw_date" if m["source"]=="coupon" else "match_date",
-                "opponent":m["away"] if h else m["home"],"venue":"home" if h else "away",
+                "opponent":m["away"] if h else m["home"],"venue":"neutral" if m.get("neutral") else "home" if h else "away",
                 "gf":gf,"ga":ga,"source":m["source"],**({"draw":m["draw"]} if m["source"]=="coupon" else {})}
     return {"team":team,"canonical":k,"state":state,"issues":flags,
             "league_count":len(games),"league_last_date":last,"league_age_days":age,
