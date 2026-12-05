@@ -42,8 +42,11 @@ class AlternativeTests(unittest.TestCase):
         primary=d["matches"][:20]
         # Both sets use the same scores and dates, but the original is older.
         # Move only non-overlapping candidate fixtures to a later date.
-        for m in d["matches"][20:]:
-            m["date"]="2026-12-01"
+        ids={m["match_id"] for m in d["matches"][20:]}
+        for m in d["matches"]+d["fixtures"]:
+            if m["match_id"] in ids:
+                m["date"]="2026-12-01"
+                m["kickoff_utc"]="2026-12-01T15:00:00+00:00"
         self.assertTrue(assess(d,primary,"2026-12-05",NOW)["eligible"])
     def test_historical_gap_rejected(self):
         d=parse(sample(),"en.1",2026,NOW)
