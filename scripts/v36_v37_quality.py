@@ -122,6 +122,13 @@ def reconcile(league, archive):
             continue
         earlier.append(m);reserve.append(m)
     # A conflict with an archive is not used as a fallback and is surfaced.
+    # Remove all reserve candidates near a disputed pair/date, including
+    # earlier candidates that were provisionally accepted.
+    disputes={}
+    for m in conflicts:
+        disputes.setdefault((m["home"],m["away"]),[]).append(match_date(m["date"]))
+    reserve=[m for m in reserve if not any(abs((match_date(m["date"])-d).days)<=7
+              for d in disputes.get((m["home"],m["away"]),[]))]
     return good,reserve,conflicts
 
 def relevant(rows,team):
