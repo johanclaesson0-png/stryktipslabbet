@@ -188,7 +188,8 @@ def build(base,db,source_files,created=None):
              "url":"https://github.com/openfootball/football.json"},
             {"name":"martj42/international_results","license":"CC0-1.0",
              "url":"https://github.com/martj42/international_results"}
-        ],
+        ] + ([{"name":"OpenLigaDB","license":"ODbL-1.0","url":"https://www.openligadb.de"}]
+             if any(g.get("source")=="OpenLigaDB" for g in db) else []),
         "matches":out,
         "notes":[
             "Matcher från observationsdagen och senare ingår aldrig.",
@@ -245,8 +246,8 @@ def main():
     ap.add_argument("--outdir",default="data")
     args=ap.parse_args()
     root=Path(args.outdir)
-    db,source_files=read_db(root)
     now=datetime.now(timezone.utc)
+    db,source_files=read_db(root,current_asof=now)
     made=0
     for file in sorted((root/"analysis").glob("*.json")):
         try:
