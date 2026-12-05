@@ -16,3 +16,5 @@ Fas betyder att kontrollen ska göras, inte att samtliga källor är kompletta. 
 Varje fas sparar första och senaste verkliga förhandsrapport per kupong i data/v41/archive/. En arkiverad rapport kan vara blockerad eller ofullständig. Missad fas redovisas som saknad, inte efterhandsfylld. Arkivstatus syns vid nästa byggning när tidigare rapport har sparats. Befintlig push-rutin kan vid konflikt inte spara data; detta redovisas inte som bekräftat arkiv förrän filen återlästs. V40 används först med officiellt verifierat facit. Inga sannolikheter eller system ändras.
 
 V42 ska validera modell- och indikatorfaktorer separat med förregistrerade kriterier. V41 är arbetsflödesövervakning och inte en ny prognosmodell.
+
+Separat read-only heartbeat-jobb körs timvis enligt :12 och kan även startas manuellt. Det läser publicerad rapport och kupong, kontrollerar identitet och ålder, och markerar GitHub-jobbet rött vid avvikelse. Det garanterar inte att en ny kupong upptäcks av källan eller att en separat avisering når användaren. Ingen notifiering har lagts till utanför GitHub.
