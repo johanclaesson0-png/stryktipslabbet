@@ -1,0 +1,60 @@
+import unittest
+from datetime import datetime,timezone
+from scripts.v37_alternative import parse, assess, SCHEMA, LEAGUES
+NOW=datetime(2026,12,5,20,tzinfo=timezone.utc)
+
+def fixture(i,h,a,day="2026-11-28",finished=True,score=(1,0)):
+    return {"matchID":i,"leagueShortcut":"pl","matchDateTimeUTC":day+"T15:00:00",
+            "team1":{"teamId":h,"teamName":"Club "+str(h)},
+            "team2":{"teamId":a,"teamName":"Club "+str(a)},
+            "matchIsFinished":finished,
+            "matchResults":[{"resultTypeID":2,"pointsTeam1":score[0],"pointsTeam2":score[1]}]}
+
+def sample():
+    # 20 teams, full ordered schedule, five finished fixtures per team.
+    rows=[];i=0
+    for h in range(1,21):
+        for a in range(1,21):
+            if h==a:continue
+            i+=1
+            done=(a-h)%20 in (1,2,3)
+            rows.append(fixture(i,h,a,"2026-11-28" if done else "2027-01-10",done))
+    return rows
+
+class AlternativeTests(unittest.TestCase):
+    def test_explicit_final_and_kickoff(self):
+        d=parse([fixture(5,1,2)],"en.1",2026,NOW)
+        self.assertEqual(d["matches"][0]["match_id"],5)
+        self.assertEqual(d["matches"][0]["kickoff_utc"],"2026-11-28T15:00:00+00:00")
+        self.assertEqual(d["license"],"ODbL-1.0")
+    def test_not_finished_excluded(self):
+        self.assertFalse(parse([fixture(5,1,2,finished=False)],"en.1",2026,NOW)["matches"])
+    def test_wrong_league(self):
+        m=fixture(5,1,2);m["leagueShortcut"]="wrong"
+        with self.assertRaises(ValueError):parse([m],"en.1",2026,NOW)
+    def test_duplicate_identity(self):
+        with self.assertRaises(ValueError):parse([fixture(5,1,2),fixture(5,2,1)],"en.1",2026,NOW)
+    def test_incomplete_fixture_list_rejected(self):
+        d=parse([fixture(5,1,2)],"en.1",2026,NOW)
+        self.assertFalse(assess(d,[],"2026-12-05",NOW)["eligible"])
+    def test_complete_comparable_source(self):
+        d=parse(sample(),"en.1",2026,NOW)
+        primary=d["matches"][:20]
+        # Both sets use the same scores and dates, but the original is older.
+        # Move only non-overlapping candidate fixtures to a later date.
+        for m in d["matches"][20:]:
+            m["date"]="2026-12-01"
+        self.assertTrue(assess(d,primary,"2026-12-05",NOW)["eligible"])
+    def test_historical_gap_rejected(self):
+        d=parse(sample(),"en.1",2026,NOW)
+        d["matches"].pop()
+        self.assertFalse(assess(d,[],"2026-12-05",NOW)["eligible"])
+    def test_conflicting_primary_rejected(self):
+        d=parse(sample(),"en.1",2026,NOW)
+        p=[{**m} for m in d["matches"][:20]]
+        p[0]["home_goals"]=9
+        self.assertFalse(assess(d,p,"2026-12-05",NOW)["eligible"])
+    def test_future_cache_rejected(self):
+        d=parse(sample(),"en.1",2026,NOW)
+        d["checked_at_utc"]="2026-12-06T00:00:00+00:00"
+        self.assertFalse(assess(d,[],"2026-12-05",NOW)["eligible"])
