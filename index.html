@@ -30,6 +30,31 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
 </head>
 <body><main>
 <header><div class="brand">STRYKTIPS<span>LABBET</span> ⚽</div><nav class="nav"><a href="./truppkoll.html" style="color:var(--mint);font-weight:800">Startelvor &amp; skador</a><a href="./infor-spelstopp.html" style="color:var(--mint);font-weight:800">Inför spelstopp · två modeller</a><a href="./v28-experiment.html" style="color:var(--mint);font-weight:800">Expertmodell · V25–V28</a><a href="./v24-expertbarometer.html" style="color:var(--mint);font-weight:800">Expertbarometer · V24</a><a href="./v23-matchanalys.html" style="color:var(--mint);font-weight:800">Matchanalys &amp; radpott · V23</a><a href="./v22-radoptimering.html" style="color:var(--mint);font-weight:800">Radoptimering · V22</a><a href="./spelvarde-och-spelformer.html" style="color:var(--mint);font-weight:800">Spelvärde & fler spel</a><a href="./spelarpaverkan.html" style="color:var(--mint);font-weight:800">Nyckelspelare · v17</a><a href="./marknad-och-form.html" style="color:var(--mint);font-weight:800">Odds & form · v13–14</a><a href="./datadjup.html" style="color:var(--mint);font-weight:800">Fem års data</a><a href="./spikvakt.html" style="color:var(--mint);font-weight:800">Spikvakten</a><a href="./spela-sjalv.html" style="color:var(--mint);font-weight:800">Spela själv · 100 kr</a><a href="./veckans-analys.html">Alla tips</a><a href="./fordjupning.html">Fördjupning</a><a href="./status.html">Uppdateringar</a></nav></header>
+<section id="v41-cycle" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
+<h2>V41 · Veckans analysprocess</h2>
+<p id="v41-state" role="status">Läser veckostatus…</p>
+<div id="v41-steps"></div><div id="v41-tasks"></div><div id="v41-gaps"></div>
+<script>
+(async()=>{
+ const s=document.getElementById("v41-state"),steps=document.getElementById("v41-steps"),tasks=document.getElementById("v41-tasks"),gaps=document.getElementById("v41-gaps");
+ const labels={reviewed:"Granskad",reviewed_with_gaps:"Granskad med luckor",blocked:"Blockerad",settled:"Facit verifierat",waiting_result:"Inväntar facit",recorded:"Arkiverad",active:"Aktuell fas",missed:"Arkiv saknas",upcoming:"Kommande",ok:"Kontrollerad",incomplete:"Ofullständig",closed:"Stängd",waiting:"Inväntar",due:"Ska arkiveras",missing:"Saknas"};
+ try{
+ const [d,snap]=await Promise.all(["v41/latest.json","latest.json"].map(p=>fetch("./data/"+p,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()})));
+ if(d.schema!=="v41-weekly-cycle-v1"||d.draw_number!==snap.draw_number||d.source_snapshot_sha256!==snap.sha256||d.matches.length!==13)throw Error();
+ const generated=Date.parse(d.generated_at),close=Date.parse(d.reg_close_time),obs=Date.parse(d.observed_at),now=Date.now();
+ if(![generated,close,obs].every(Number.isFinite)||generated>now+300000)throw Error();
+ const stale=(now-generated)>90*60000||(now<close&&now-obs>(close-now>24*3600000?120:60)*60000);
+ const changed=d.mode==="prospective"&&now>=close;
+ s.textContent="Omgång "+d.draw_number+" · "+d.phase_label+" · "+(stale?"Inaktuell publicering – kontrollera drift":changed?"Spelstopp passerat – inväntar ny status":labels[d.status]||d.status)+" · "+d.complete_matches+"/13 helt granskade matcher. Byggd "+new Date(generated).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm"})+".";
+ for(const k of d.checkpoints){const p=document.createElement("p");p.textContent=k.label+" · "+(labels[k.state]||k.state)+(k.recorded_status?" ("+(labels[k.recorded_status]||k.recorded_status)+")":"")+(k.recorded_at?" · "+new Date(k.recorded_at).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm"}):"");steps.append(p)}
+ for(const k of d.tasks){const p=document.createElement("p");p.textContent=k.label+" · "+(labels[k.state]||k.state)+" – "+k.detail;tasks.append(p)}
+ if(d.mode==="prospective"&&!changed){
+ for(const m of d.matches.filter(m=>!m.complete)){const el=document.createElement("details"),sum=document.createElement("summary");sum.textContent=m.number+". "+m.home+" – "+m.away+" · "+m.gaps.length+" luckor";el.append(sum);for(const g of m.gaps){const p=document.createElement("p");p.textContent=g;el.append(p)}gaps.append(el)}
+ }
+ }catch(e){s.textContent="Ingen verifierad veckostatus. Granskningen är inte komplett."}
+})();
+</script>
+</section>
 <section id="v40-learning" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
 <h2>V40 · Vad lär vi oss av tidigare kuponger?</h2>
 <p id="v40-summary" role="status">Läser historisk granskning…</p>

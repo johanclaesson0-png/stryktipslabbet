@@ -61,5 +61,12 @@ jobs:
           assert 'v40-learning' in (site/'index.html').read_text()
           assert not (site/'private').exists() and not (site/'data/private').exists()
           print('V40 summary',json.dumps({k:v for k,v in learn.items() if k!='rounds'},ensure_ascii=False))
+          cycle=json.loads((site/'data/v41/latest.json').read_text())
+          assert cycle['schema']=='v41-weekly-cycle-v1'
+          assert 'v41-cycle' in (site/'index.html').read_text()
+          if cycle['mode']!='unavailable':
+              assert len(cycle['matches'])==13 and cycle['model_effect']==0
+              assert len(cycle['checkpoints'])==5
+              print('V41',cycle['phase'],cycle['status'],[(x['phase'],x['state']) for x in cycle['checkpoints']],cycle['tasks'][-1])
           print('V35 statusrapport byggd och startsidan ansluten')
           PY
