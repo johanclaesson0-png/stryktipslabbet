@@ -55,5 +55,11 @@ jobs:
                   if m['number'] in (3,6):
                       print('V39',m['home'],m['away'],[f['code'] for f in m['flags']],m['gaps'])
           print('V39 evaluation',json.loads((site/'data/v38/evaluation.json').read_text()))
+          learn=json.loads((site/'data/v40/latest.json').read_text())
+          assert learn['schema']=='v40-learning-v1' and learn['mode']=='retrospective_exploratory'
+          assert learn['model_effect']==0 and learn['matches']==13*learn['draws']
+          assert 'v40-learning' in (site/'index.html').read_text()
+          assert not (site/'private').exists() and not (site/'data/private').exists()
+          print('V40 summary',json.dumps({k:v for k,v in learn.items() if k!='rounds'},ensure_ascii=False))
           print('V35 statusrapport byggd och startsidan ansluten')
           PY
