@@ -32,7 +32,9 @@ def get(path):
 def canonical(name):
     from scripts.league_history import key_team
     # Explicit names only. Do not equate clubs based on fuzzy text.
-    aliases={"tottenham":"tottenham hotspur","tottenham hotspur":"tottenham hotspur",
+    aliases={"fc arsenal":"arsenal","fc liverpool":"liverpool","brentford f c":"brentford",
+             "tsg hoffenheim":"tsg 1899 hoffenheim",
+             "tottenham":"tottenham hotspur","tottenham hotspur":"tottenham hotspur",
              "hull city":"hull","hull":"hull","coventry city":"coventry",
              "norwich city":"norwich","stoke city":"stoke","peterborough united":"peterborough",
              "brighton hove albion":"brighton hove albion"}
