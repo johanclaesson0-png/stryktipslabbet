@@ -138,5 +138,24 @@ def freeze(public_data,source_data,now):
     if not old or timestamp(d["generated_at"])>old:write_json(latest,d)
     return True
 
+def publication_problems(report,snap,now):
+    """Independent heartbeat only: not an assertion of provider availability."""
+    made=timestamp(report.get("generated_at"))
+    obs=timestamp(snap.get("observed_at_utc"))
+    close=timestamp(snap.get("reg_close_time"))
+    problems=[]
+    if (report.get("schema")!=SCHEMA or report.get("draw_number")!=snap.get("draw_number")
+            or report.get("source_snapshot_sha256")!=snap.get("sha256") or not index(snap)
+            or not made or not obs or not close or not obs<=made<=now or not obs<close):
+        return ["Publicerad rapport saknas, är framtida eller matchar inte kupongen"]
+    if now-made>timedelta(minutes=90):problems.append("Publicerat bygge äldre än 90 minuter")
+    if now<close:
+        current=phase(close,now)
+        if now-obs>timedelta(minutes=LIMITS[current]):problems.append("Officiell oddsobservation för gammal")
+        if report.get("mode")!="prospective":problems.append("Fel fas före spelstopp")
+    elif report.get("mode")=="prospective" and now-close>timedelta(minutes=60):
+        problems.append("Ingen uppdaterad status efter spelstopp")
+    return problems
+
 if __name__=="__main__":
     freeze(".site/data","data",datetime.now(timezone.utc))
