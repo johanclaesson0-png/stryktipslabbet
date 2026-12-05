@@ -87,6 +87,9 @@ def assess(doc,primary,cutoff,now):
     fixtures=doc.get("fixtures",[]);rows=doc.get("matches",[])
     due=[m for m in fixtures if m["date"]<cutoff]
     actual=[m for m in rows if m["date"]<cutoff]
+    due_index={m["match_id"]:m for m in due}
+    if len(due_index)!=len(due) or len({m["match_id"] for m in actual})!=len(actual) or any(m["match_id"] not in due_index or not due_index[m["match_id"]]["finished"] or any(m[k]!=due_index[m["match_id"]][k] for k in ("home","away","date","kickoff_utc","home_id","away_id")) for m in actual):
+        return {"eligible":False,"reason":"cached result identity mismatch"}
     last=max((m["date"] for m in actual),default=None)
     out={"eligible":False,"last_date":last,"due":len(due),"completed":len(actual),
          "fixture_count":len(fixtures),"team_count":doc.get("team_count")}
