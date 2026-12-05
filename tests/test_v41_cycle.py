@@ -1,7 +1,7 @@
 import tempfile,unittest
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
-from scripts.v41_cycle import phase,build,freeze,SCHEMA
+from scripts.v41_cycle import phase,build,freeze,SCHEMA,publication_problems
 from scripts.collect import write_json
 NOW=datetime(2026,12,12,13,tzinfo=timezone.utc)
 CLOSE=NOW+timedelta(hours=1)
@@ -65,3 +65,11 @@ class CycleTests(unittest.TestCase):
         s,q,r,h=docs();d=build(s,q,r,h,{},[],NOW)
         result=build(s,q,r,h,{},[{**d,"draw_number":4982}],NOW)
         self.assertEqual(result["checkpoints"][3]["state"],"active")
+
+    def test_independent_heartbeat(self):
+        s,q,r,h=docs();d=build(s,q,r,h,{},[],NOW)
+        self.assertEqual(publication_problems(d,s,NOW),[])
+        self.assertTrue(publication_problems(d,{**s,"sha256":"b"*64},NOW))
+        self.assertTrue(publication_problems(d,s,NOW+timedelta(minutes=45)))
+        self.assertTrue(publication_problems(d,s,CLOSE+timedelta(minutes=61)))
+        self.assertTrue(publication_problems(d,s,NOW-timedelta(seconds=1)))
