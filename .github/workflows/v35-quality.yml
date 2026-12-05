@@ -1,0 +1,32 @@
+name: V35 – verifiera datakvalitet
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Kör alla tester
+        run: python -m unittest discover -s tests -v
+      - name: Bygg webb utan API-nycklar
+        run: python -m scripts.publish
+      - name: Kontrollera statusrapport och startsida
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          site=Path('.site')
+          d=json.loads((site/'data/v35/latest.json').read_text())
+          assert d['schema']=='v35-data-quality-v1'
+          assert len(d['rows'])==11
+          assert 'v35-quality' in (site/'index.html').read_text()
+          print('V35 statusrapport byggd och startsidan ansluten')
+          PY
