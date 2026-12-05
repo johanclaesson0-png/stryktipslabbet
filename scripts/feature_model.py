@@ -134,13 +134,28 @@ def source_ok(base, personal, form, when):
         return False
 
 
+def fresh_form(team, cutoff):
+    # Only for explicitly versioned new source reports. Archived V14 reports
+    # remain reproducible under the rules that existed when they were frozen.
+    try:
+        from datetime import date
+        age = (date.fromisoformat(cutoff)-date.fromisoformat(team["last_match_date"])).days
+        return 0 < age <= 21 and team["last5"]["n"] >= 5
+    except (ValueError,TypeError,KeyError):
+        return False
+
+
 def build(base, personal, form, created=None):
     now = created or datetime.now(timezone.utc)
     if not source_ok(base, personal, form, now):
         raise ValueError("Modellen kräver tidsfryst förhandskupong och lagform")
     matches, all_p = [], []
     for row, f in zip(base["matches"], form["matches"]):
-        improved, signal, applied, why = form_adjustment(row["p"], f["home_form"], f["away_form"])
+        if form.get("freshness_gate_version") == "v36-21-days" and not all(
+                fresh_form(f[k], form["cutoff_date_exclusive"]) for k in ("home_form","away_form")):
+            improved, signal, applied, why = row["p"][:], 0.0, False, "V36: för gammal eller otillräcklig ligastatistik"
+        else:
+            improved, signal, applied, why = form_adjustment(row["p"], f["home_form"], f["away_form"])
         all_p.append(improved)
         matches.append({
             "number": row["number"], "home": row["home"], "away": row["away"],
