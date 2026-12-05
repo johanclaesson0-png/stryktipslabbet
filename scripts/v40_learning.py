@@ -2,8 +2,7 @@
 Replays historical market snapshots, not new forecasts. Never promotes a rule.
 """
 from collections import defaultdict
-from datetime import timedelta
-import math, random
+import random
 from pathlib import Path
 from scripts.v19_evaluation import choose_report, archived_reports
 from scripts.v38_v39_review import review, aligned, SIGNS
@@ -30,6 +29,9 @@ def audit_draw(base,official,insights,moves,now):
     # No current league cache, current AI text, or reconstructed team news.
     r=review(base,{},insights,moves,{},{},now)
     outcome=official["outcome"]
+    seen=timestamp(official.get("observed_at_utc"));close=timestamp(base.get("reg_close_time"))
+    if official.get("draw_number")!=base["draw_number"] or not seen or not close or not close<=seen<=now:
+        raise ValueError("unverified result timing or identity")
     if len(outcome)!=13 or any(x not in SIGNS for x in outcome):raise ValueError("invalid result")
     by={m["number"]:m for m in r["matches"]}
     system=next(s for s in base["systems"] if s["key"]=="balanserad")
@@ -84,10 +86,10 @@ def build(data,now,verified_draws):
             i=pick_source(Path(data),"match_insights",base,now,("source_observed_at_utc",))
             m=pick_source(Path(data),"market_moves",base,now,("observed_at_utc",))
             rounds.append(audit_draw(base,official,i,m,now))
-        except (KeyError,TypeError,ValueError,AttributeError):skipped+=1
+        except (KeyError,TypeError,ValueError,AttributeError,StopIteration,ArithmeticError):skipped+=1
     rows=[m for d in rounds for m in d["rows"]]
     codes=sorted({f for m in rows for f in m["flags"]})
-    flags={f:summarize(rows,f) for f in codes}
+    flags={f:{**summarize(rows,f),"without_flag":summarize([m for m in rows if f not in m["flags"]])} for f in codes}
     failed=[m for m in rows if m["spike"] and not m["covered"]]
     succeeded=[m for m in rows if m["spike"] and m["covered"]]
     def group(x):
