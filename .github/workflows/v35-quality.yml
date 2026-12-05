@@ -45,5 +45,15 @@ jobs:
                       if t['canonical'] in ('hull city','aston villa','crystal palace','bournemouth'):
                           print('V37',t['team'],t['state'],t['league_last_date'],t['fallback_count'])
 
+          review=json.loads((site/'data/v38/latest.json').read_text())
+          assert review['schema']=='v38-v39-review-v1'
+          assert 'v38-review' in (site/'index.html').read_text()
+          if review['mode']!='unavailable':
+              assert len(review['matches'])==13 and review['model_effect']==0
+              assert all(len(m['roles'])==9 for m in review['matches'])
+              for m in review['matches']:
+                  if m['number'] in (3,6):
+                      print('V39',m['home'],m['away'],[f['code'] for f in m['flags']],m['gaps'])
+          print('V39 evaluation',json.loads((site/'data/v38/evaluation.json').read_text()))
           print('V35 statusrapport byggd och startsidan ansluten')
           PY

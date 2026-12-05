@@ -1172,6 +1172,8 @@ def main(test_now=None):
               os.getenv("PLAYER_DATA_PUBLICATION_APPROVED") == "1")
     from scripts.v36_v37_quality import publish_quality
     publish_quality(root / "data", dest / "data", now, source_snapshots, verified_result_draws)
+    from scripts.v38_v39_review import publish as publish_review
+    publish_review(dest / "data", root / "data", now, verified_result_draws)
     print("Publika filer:", [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()])
 
 

@@ -15,12 +15,12 @@ BASE="https://api.openligadb.de"
 LICENSE="https://opendatacommons.org/licenses/odbl/1-0/"
 SCHEMA="v37-openligadb-results-v1"
 # Only explicit verified competition shortcuts, not guessed league IDs.
-LEAGUES={"en.1":("pl",20,380),"de.1":("bl1",18,306),"de.2":("bl2",18,306),"es.1":("la1",20,380)}
+LEAGUES={"en.2":("catalog",24,552),"en.1":("pl",20,380),"de.1":("bl1",18,306),"de.2":("bl2",18,306),"es.1":("la1",20,380)}
 AGENT="Stryktipslabbet/37.1 (+https://github.com/johanclaesson0-png/stryktipslabbet/issues)"
 MAX_BYTES=8_000_000
 
 def get(path):
-    if not path.startswith(("/getlastchangedate/","/getmatchdata/")):
+    if not path.startswith(("/getlastchangedate/","/getmatchdata/","/getavailableleagues/")):
         raise ValueError("unapproved endpoint")
     req=Request(BASE+path,headers={"Accept":"application/json","User-Agent":AGENT})
     with urlopen(req,timeout=22) as r:
@@ -41,8 +41,11 @@ def canonical(name):
     k=key_team(name)
     return aliases.get(k,k)
 
-def parse(doc,league,year,now,changed=None):
+def parse(doc,league,year,now,changed=None,discovered_shortcut=None):
     shortcut,expected_teams,expected_fixtures=LEAGUES[league]
+    if league=="en.2":
+        if not discovered_shortcut or not valid_shortcut(discovered_shortcut):raise ValueError("unverified Championship shortcut")
+        shortcut=discovered_shortcut
     if not isinstance(doc,list) or not doc or len(doc)>expected_fixtures+30:
         raise ValueError("unexpected fixture count")
     ids=set();teams={};names={};pairs=set();rows=[];fixtures=[]
@@ -157,6 +160,20 @@ def assess(doc,primary,cutoff,now):
 def cache_path(data,season,league):
     return Path(data)/"form"/"alternatives"/"openligadb"/season/(league+".json")
 
+def valid_shortcut(value):
+    import re
+    return isinstance(value,str) and re.fullmatch(r"[a-zA-Z0-9_-]{1,60}",value) is not None
+
+def championship_shortcut(catalog,year):
+    if not isinstance(catalog,list):raise ValueError("invalid catalog")
+    names={"championship","efl championship","english championship","england championship","sky bet championship","englische championship"}
+    matches=[m for m in catalog if isinstance(m,dict) and str(m.get("leagueName","")).strip().casefold() in names
+             and str(m.get("leagueSeason"))==str(year) and valid_shortcut(m.get("leagueShortcut"))]
+    if len(matches)!=1:
+        nearby=[str(m.get("leagueName",""))[:100] for m in catalog if isinstance(m,dict) and any(t in str(m.get("leagueName","")).casefold() for t in ("championship","englische","england","english","efl"))]
+        raise ValueError(f"Championship not uniquely identified ({len(matches)} exact); candidates: {nearby[:8]}")
+    return matches[0]["leagueShortcut"]
+
 def refresh(data,now,probe=False):
     year=now.year if now.month>=7 else now.year-1
     season=f"{year}-{str(year+1)[-2:]}"
@@ -166,6 +183,9 @@ def refresh(data,now,probe=False):
         if last and now-last<timedelta(hours=24):continue
         write_json(state,{"attempted_at":now.isoformat(),"status":"started"})
         try:
+            if league=="en.2":
+                shortcut=championship_shortcut(get(f"/getavailableleagues/{year}"),year)
+                if old.get("source_url")!=BASE+f"/getmatchdata/{shortcut}/{year}":old={}
             # The documented change endpoint requires a specific matchday.
             # Initial/weekly full refresh; otherwise poll recent matchdays.
             groups=sorted({m["group"] for m in old.get("fixtures",[])
@@ -180,14 +200,14 @@ def refresh(data,now,probe=False):
                     and old.get("change_marker")==markers):
                 old["checked_at_utc"]=now.isoformat();doc=old
             else:
-                doc=parse(get(f"/getmatchdata/{shortcut}/{year}"),league,year,now,markers)
+                doc=parse(get(f"/getmatchdata/{shortcut}/{year}"),league,year,now,markers,discovered_shortcut=shortcut if league=="en.2" else None)
             write_json(p,doc)
             primary=read(Path(data)/"form"/"leagues"/season/(league+".json"))
             check=assess(doc,primary.get("matches",[]),now.date().isoformat(),now)
             write_json(state,{"attempted_at":now.isoformat(),"status":"checked","assessment":check})
             print("V37.1",league,json.dumps(check,ensure_ascii=False),flush=True)
         except (OSError,ValueError,TypeError,KeyError,AttributeError) as exc:
-            error=("HTTP "+str(exc.code)) if isinstance(exc,HTTPError) else type(exc).__name__
+            error=("HTTP "+str(exc.code)) if isinstance(exc,HTTPError) else type(exc).__name__+(": "+str(exc)[:150] if isinstance(exc,ValueError) else "")
             write_json(state,{"attempted_at":now.isoformat(),"status":"failed","error":error})
             print("V37.1",league,"source unavailable or invalid",error,flush=True)
 
