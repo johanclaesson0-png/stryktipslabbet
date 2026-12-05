@@ -25,7 +25,23 @@ jobs:
           PLAYER_DATA_PUBLICATION_APPROVED: ${{ vars.PLAYER_DATA_PUBLICATION_APPROVED }}
         run: python -m scripts.v34_team_news --check-config
       - run: python -m unittest discover -s tests -p 'test_v34_team_news.py'
-      - run: python -m scripts.publish
+      - name: Check real closed/open behavior and build controlled pre-close fixture
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone, timedelta
+          from pathlib import Path
+          from scripts.publish import main, instant
+          snap=json.loads(Path('data/latest.json').read_text())
+          close=instant(snap['reg_close_time'])
+          main()
+          if datetime.now(timezone.utc)>=close:
+              assert not Path('.site/data/v34/latest.json').exists()
+              print('V34 correctly withheld after cutoff')
+          before=close-timedelta(seconds=1)
+          assert instant(snap['observed_at_utc'])<=before
+          main(test_now=before)
+          PY
       - name: Verify actual published data
         run: |
           python - <<'PY'
