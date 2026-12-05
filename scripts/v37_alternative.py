@@ -79,6 +79,32 @@ def parse(doc,league,year,now,changed=None):
             "team_count":len(teams),"expected_teams":expected_teams,"expected_fixtures":expected_fixtures,
             "fixtures":fixtures,"matches":rows}
 
+# Manually reviewed, exact fixture correction. Raw provider cache is preserved.
+# Do not generalize this exception to any other conflict.
+REVIEWED_CORRECTIONS = {
+    ("en.1","2026-27","2026-09-12","bournemouth","brentford"): {
+        "score":(2,2),"reviewed_on":"2026-12-05",
+        "sources":["https://www.premierleague.com/en/news/4715192/bournemouth-2-brentford-2-schades-brace-secures-draw-on-south-coast",
+                   "https://www.brentfordfc.com/en/matches/mens/bournemouth-v-brentford-premier-league-20260912"]
+    }
+}
+
+def reviewed_rows(doc,primary,now):
+    primary_index={(m["date"],canonical(m["home"]),canonical(m["away"])):m for m in primary}
+    rows=[];corrections=[]
+    for m in doc.get("matches",[]):
+        k=(m["date"],canonical(m["home"]),canonical(m["away"]))
+        review=REVIEWED_CORRECTIONS.get((doc.get("league"),doc.get("season"),*k))
+        old=primary_index.get(k)
+        if review and now.date().isoformat()>=review["reviewed_on"] and old and (old["home_goals"],old["away_goals"])==review["score"] and (m["home_goals"],m["away_goals"])!=review["score"]:
+            corrections.append({"match_id":m["match_id"],"date":m["date"],"home":m["home"],"away":m["away"],
+                                "provider_score":[m["home_goals"],m["away_goals"]],"verified_score":list(review["score"]),
+                                "sources":review["sources"],"reviewed_on":review["reviewed_on"]})
+            m={**m,"home_goals":review["score"][0],"away_goals":review["score"][1],
+               "score_correction_sources":review["sources"]}
+        rows.append(m)
+    return rows,corrections
+
 def assess(doc,primary,cutoff,now):
     """Only choose a complete, newer league season with consistent overlap.
     Missing/unfinished historical fixtures block replacement, even if latest is fresh.
@@ -88,7 +114,7 @@ def assess(doc,primary,cutoff,now):
     checked=timestamp(doc.get("checked_at_utc"));fetched=timestamp(doc.get("fetched_at_utc"))
     if not checked or not fetched or not fetched<=checked<=now or now-checked>timedelta(days=2):
         return {"eligible":False,"reason":"cache stale or future"}
-    fixtures=doc.get("fixtures",[]);rows=doc.get("matches",[])
+    fixtures=doc.get("fixtures",[]);rows,corrections=reviewed_rows(doc,primary,now)
     due=[m for m in fixtures if m["date"]<cutoff]
     actual=[m for m in rows if m["date"]<cutoff]
     due_index={m["match_id"]:m for m in due}
@@ -96,7 +122,7 @@ def assess(doc,primary,cutoff,now):
         return {"eligible":False,"reason":"cached result identity mismatch"}
     last=max((m["date"] for m in actual),default=None)
     out={"eligible":False,"last_date":last,"due":len(due),"completed":len(actual),
-         "fixture_count":len(fixtures),"team_count":doc.get("team_count")}
+         "fixture_count":len(fixtures),"team_count":doc.get("team_count"),"reviewed_corrections":corrections}
     _,nt,nf=LEAGUES[doc["league"]]
     if len(fixtures)!=nf or doc.get("team_count")!=nt or len(actual)<20 or len(due)!=len(actual):
         return {**out,"reason":"fixture list or historical results incomplete"}
@@ -170,10 +196,12 @@ def choose(data,primary,season,league,cutoff,now):
     doc=read(cache_path(data,season,league))
     result=assess(doc,primary,cutoff,now)
     if not result["eligible"]:return primary,result
+    reviewed,_=reviewed_rows(doc,primary,now)
     rows=[{"date":m["date"],"home":m["home"],"away":m["away"],
            "home_goals":m["home_goals"],"away_goals":m["away_goals"],
-           "provider_match_id":m["match_id"],"source":"OpenLigaDB","license":"ODbL-1.0"}
-          for m in doc["matches"] if m["date"]<cutoff]
+           "provider_match_id":m["match_id"],"source":"OpenLigaDB","license":"ODbL-1.0",
+           **({"score_correction_sources":m["score_correction_sources"]} if m.get("score_correction_sources") else {})}
+          for m in reviewed if m["date"]<cutoff]
     return rows,result
 
 def main():
