@@ -54,6 +54,22 @@ def build(data, now, key_configured=False, publication_approved=False):
             "missing" if not d else "mismatch",
             "Samma observation som grunddata" if aligned else
             "Saknas i publiceringen" if not d else "Fel omgång, källtid eller källhash")
+    # V36: a matching file/hash does not establish usable form.
+    if valid:
+        deep=read(data/"match_insights"/f"{n}.json")
+        if (deep.get("draw_number")==n and deep.get("source_snapshot_sha256")==snapshot["sha256"]
+                and timestamp(deep.get("source_observed_at_utc"))==obs):
+            sides=[m.get(k,{}) for m in deep.get("matches",[]) for k in ("home_facts","away_facts")]
+            usable=sum(type(s.get("days_since_last_match_at_observation")) is int
+                       and 0<s["days_since_last_match_at_observation"]<=21
+                       and len(s.get("last10_matches") or [])>=5 for s in sides)
+        else:
+            usable=0
+        if usable<26:
+            for row in rows:
+                if row["name"] in ("Matchfakta","Formmodell") and row["state"] in ("ok","closed","stale"):
+                    row["state"]="partial"
+                    row["detail"]=f"{usable}/26 lag med minst fem registrerade matcher och senaste match högst 21 dagar gammal; se V36"
     def current(name):
         d = read(data / name / "latest.json")
         return d if valid and d.get("draw_number") == n and timestamp(d.get("market_observed_at")) == obs and timestamp(d.get("reg_close_time")) == close and timestamp(d.get("generated_at")) is not None and obs <= timestamp(d["generated_at"]) <= now and timestamp(d["generated_at"]) < close else {}
