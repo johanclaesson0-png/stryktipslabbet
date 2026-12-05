@@ -100,3 +100,17 @@ class OfficialLinkTests(unittest.TestCase):
         snaps={4981:{"observed_at_utc":"2026-11-28T10:00:00+00:00","matches":[{"number":1,"home":"Hull","away":"Coventry","match_start":"2026-11-28T15:00:00+00:00"}]}}
         results={4981:{"draw_number":4981,"observed_at_utc":"2026-12-06T20:00:00+00:00","outcome":"1"*13}}
         self.assertNotIn("official_scheduled_kickoff",link_official_fixtures(rows,snaps,results,NOW)[0])
+
+class ReviewedCorrectionTests(unittest.TestCase):
+    def test_only_exact_verified_match_is_corrected(self):
+        from scripts.v37_alternative import reviewed_rows
+        row={"match_id":11,"date":"2026-09-12","home":"bournemouth","away":"brentford","home_goals":2,"away_goals":1}
+        doc={"league":"en.1","season":"2026-27","matches":[row,{**row,"match_id":12,"date":"2026-09-13"}]}
+        primary=[{**row,"away_goals":2}]
+        rows,corrections=reviewed_rows(doc,primary,NOW)
+        self.assertEqual((rows[0]["home_goals"],rows[0]["away_goals"]),(2,2))
+        self.assertEqual(rows[1]["away_goals"],1)
+        self.assertEqual(row["away_goals"],1)
+        self.assertEqual(len(corrections),1)
+        self.assertEqual(len(corrections[0]["sources"]),2)
+        self.assertEqual(reviewed_rows(doc,[],NOW)[1],[])
