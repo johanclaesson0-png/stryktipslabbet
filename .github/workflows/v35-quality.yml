@@ -28,5 +28,16 @@ jobs:
           assert d['schema']=='v35-data-quality-v1'
           assert len(d['rows'])==11
           assert 'v35-quality' in (site/'index.html').read_text()
+          v36=json.loads((site/'data/v36/latest.json').read_text())
+          assert v36['schema']=='v36-v37-match-quality-v1'
+          assert 'v36-review' in (site/'index.html').read_text()
+          if v36['mode']!='unavailable':
+              assert len(v36['matches'])==13
+              print('V36:',v36['mode'],'league_ok',v36['league_ok_teams'],'reserve',v36['fallback_teams'],'complete',v36['complete_matches'])
+              for m in v36['matches']:
+                  for t in (m['home'],m['away']):
+                      if t['canonical'] in ('hull city','aston villa','crystal palace','bournemouth'):
+                          print('V37',t['team'],t['state'],t['league_last_date'],t['fallback_count'])
+
           print('V35 statusrapport byggd och startsidan ansluten')
           PY

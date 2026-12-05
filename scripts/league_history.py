@@ -40,6 +40,11 @@ SOURCES = {
 }
 
 ALIASES = {
+    "hull city":"hull",
+    "coventry city":"coventry",
+    "norwich city":"norwich",
+    "stoke city":"stoke",
+    "peterborough united":"peterborough",
     "manchester u":"manchester united",
     "man utd":"manchester united",
     "manchester united":"manchester united",
@@ -296,7 +301,8 @@ def read_db(data):
             if x.get("schema") != DATA_SCHEMA or not isinstance(x.get("matches"), list):
                 continue
             for m in x["matches"]:
-                matches.append({**m, "season": x["season"], "league": x["league"]})
+                matches.append({**m, "home": key_team(m["home"]), "away": key_team(m["away"]),
+                                "season": x["season"], "league": x["league"]})
         except (ValueError, OSError, TypeError):
             continue
     matches.extend(read_nationals(data / "form" / "national_team_results.csv"))
@@ -474,6 +480,7 @@ def main():
             if now >= instant(analysis["reg_close_time"]):
                 continue
             result = build_features(analysis, db, nfiles, created=now)
+            result["freshness_gate_version"] = "v36-21-days"
             write_json(data / "form" / "features" / f.name, result)
             created += 1
         except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:

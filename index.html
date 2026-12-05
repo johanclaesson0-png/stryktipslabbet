@@ -30,6 +30,40 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
 </head>
 <body><main>
 <header><div class="brand">STRYKTIPS<span>LABBET</span> ⚽</div><nav class="nav"><a href="./truppkoll.html" style="color:var(--mint);font-weight:800">Startelvor &amp; skador</a><a href="./infor-spelstopp.html" style="color:var(--mint);font-weight:800">Inför spelstopp · två modeller</a><a href="./v28-experiment.html" style="color:var(--mint);font-weight:800">Expertmodell · V25–V28</a><a href="./v24-expertbarometer.html" style="color:var(--mint);font-weight:800">Expertbarometer · V24</a><a href="./v23-matchanalys.html" style="color:var(--mint);font-weight:800">Matchanalys &amp; radpott · V23</a><a href="./v22-radoptimering.html" style="color:var(--mint);font-weight:800">Radoptimering · V22</a><a href="./spelvarde-och-spelformer.html" style="color:var(--mint);font-weight:800">Spelvärde & fler spel</a><a href="./spelarpaverkan.html" style="color:var(--mint);font-weight:800">Nyckelspelare · v17</a><a href="./marknad-och-form.html" style="color:var(--mint);font-weight:800">Odds & form · v13–14</a><a href="./datadjup.html" style="color:var(--mint);font-weight:800">Fem års data</a><a href="./spikvakt.html" style="color:var(--mint);font-weight:800">Spikvakten</a><a href="./spela-sjalv.html" style="color:var(--mint);font-weight:800">Spela själv · 100 kr</a><a href="./veckans-analys.html">Alla tips</a><a href="./fordjupning.html">Fördjupning</a><a href="./status.html">Uppdateringar</a></nav></header>
+<section id="v36-review" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
+<h2 style="margin:0 0 8px;font-size:1.15rem">Matchgranskning · V36/V37</h2>
+<p id="v36-meta" role="status">Kontrollerar matchinnehåll…</p>
+<div id="v36-rows"></div>
+<p style="font-size:.85rem;opacity:.85">Reservhistorik är ett urval av kupongmatcher, inte komplett ligaform. Kupongdatum är inte exakt matchdatum. En granskad fil betyder inte att prognosen är korrekt.</p>
+</section>
+<script>
+(async()=>{
+ const meta=document.getElementById("v36-meta"),box=document.getElementById("v36-rows");
+ try {
+  const [r,s]=await Promise.all([fetch("./data/v36/latest.json",{cache:"no-store"}),fetch("./data/latest.json",{cache:"no-store"})]);
+  if(!r.ok||!s.ok)throw Error();
+  const d=await r.json(), snap=await s.json();
+  if(d.schema!=="v36-v37-match-quality-v1"||d.draw_number!==snap.draw_number||d.source_snapshot_sha256!==snap.sha256||d.matches.length!==13)throw Error();
+  const closed=Date.now()>=Date.parse(d.reg_close_time);
+  meta.textContent="Omgång "+d.draw_number+" · "+d.league_ok_teams+"/26 lag med godkänd lagstatistik · "+d.complete_matches+"/13 helt granskade matcher · "+d.fallback_teams+" lag med reservhistorik vid lucka. "+(d.mode==="retrospective_diagnostic"?"Efterhandsdiagnos – inte förhandsprognos.":closed?"Spelstopp passerat.":"Datagrind: "+(d.complete_matches===13?"komplett":"komplettering krävs"));
+  for(const m of d.matches){
+   const el=document.createElement("details");el.style.cssText="border:1px solid #536476;border-radius:8px;padding:9px;margin:6px 0";
+   const h=document.createElement("summary");h.textContent=m.number+". "+m.home.team+" – "+m.away.team+" · "+(m.state==="complete"?"Komplett":"Ofullständigt");
+   el.append(h);
+   for(const t of [m.home,m.away]){
+    const p=document.createElement("p");p.textContent=t.team+" · "+t.league_count+" källmatcher · senaste "+(t.league_last_date||"saknas")+" · "+t.fallback_count+" extra kupongposter";el.append(p);
+    for(const issue of t.issues){const li=document.createElement("div");li.textContent="⚠ "+issue;el.append(li)}
+    if(t.state!=="ok"&&t.fallback_last10.length){
+      const label=document.createElement("p");label.textContent="Reservkälla (kupongdatum; ej fullständig form):";el.append(label);
+      for(const row of t.fallback_last10){const line=document.createElement("div");line.textContent=row.date+" · "+row.opponent+" · "+row.gf+"–"+row.ga+" ("+row.venue+")";el.append(line);}
+    }
+   }
+   for(const issue of m.issues){const p=document.createElement("div");p.textContent="• "+issue;el.append(p);}
+   box.append(el);
+  }
+ }catch(e){meta.textContent="Matchgranskning saknas eller avser fel kupong. Analysen är inte komplett.";}
+})();
+</script>
 <section id="v35-quality" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0;color:inherit" aria-labelledby="v35-heading">
 <h2 id="v35-heading" style="margin:0 0 8px;font-size:1.15rem">Datastatus · V35</h2>
 <p id="v35-meta" role="status">Kontrollerar publicerade data…</p>
