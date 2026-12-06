@@ -506,6 +506,20 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px;bor
  line(squad,"Saknad rapport betyder inte skadefritt lag.");
 })();
 </script></section>
+<section class="panel" id="v97-v99-evidence"><h2>V97–V99 · Informationsunderlag före stopp</h2><p class="small">Skiljer aktuell granskning från tidsfrysta uppgifter. Inga nya prognoser.</p><div id="v99-content" aria-live="polite"></div><script>
+(async()=>{
+ const box=document.getElementById("v99-content");
+ const line=(parent,t)=>{const p=document.createElement("p");p.textContent=t;parent.append(p)};
+ const group=(title)=>{const d=document.createElement("details"),s=document.createElement("summary");s.textContent=title;d.append(s);box.append(d);return d};
+ const load=async(v,schema)=>{try{const r=await fetch("./data/v"+v+"/latest.json",{cache:"no-store"});if(!r.ok)return null;const d=await r.json();return d.schema===schema?d:null}catch{return null}};
+ const [a,b]=await Promise.all([load(97,"v97-availability-v1"),load(99,"v99-availability-evaluation-v1")]);
+ const current=group("Aktuell informationsgranskning");current.open=true;
+ if(a&&a.status==="preclose"&&Date.now()<Date.parse(a.reg_close_time)&&Date.now()-Date.parse(a.generated_at)<=90*60000){line(current,"Omgång "+a.draw_number+" · "+a.reviewed_matches+"/13 granskade · "+a.complete_matches+"/13 kompletta.");for(const r of a.matches)line(current,r.number+". "+r.home+" – "+r.away+" · "+(r.complete?"komplett":r.gaps.join("; ")))}else line(current,"Ingen aktuell verifierad förhandsrapport.");
+ const past=group("Frysta rapporter och officiellt facit");
+ if(b){line(past,b.settled_draws+" rättade · "+b.pending+" väntar på facit · "+b.rejected+" avvisade.");for(const d of b.draws){const det=document.createElement("details"),sum=document.createElement("summary");sum.textContent="Omgång "+d.draw_number+" · fryst "+d.frozen_at;det.append(sum);for(const r of d.matches)line(det,r.number+". "+r.home+" – "+r.away+" · facit "+r.official_outcome+" · "+(r.complete?"komplett":r.gaps.join("; ")));past.append(det)}}else line(past,"Inget verifierat arkiv tillgängligt.");
+ line(past,"Lokala tidsfrysta rapporter, inte oberoende publiceringsbevis. Saknade uppgifter bevisar inte orsakssamband.");
+})();
+</script></section>
 <section class="panel" id="project-audit"><h2>V85–V87 · Projektrevision</h2><p id="audit-status" role="status">Läser revision…</p><div id="audit-items"></div><script>
 (async()=>{const s=document.getElementById("audit-status"),box=document.getElementById("audit-items");function line(t){const p=document.createElement("p");p.textContent=t;box.append(p)}
 try{const r=await fetch("./data/v85/latest.json",{cache:"no-store"});if(!r.ok)throw Error();const d=await r.json();if(d.schema!=="v85-v87-project-audit-v1")throw Error();

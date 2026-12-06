@@ -137,6 +137,8 @@ jobs:
         run: python -m scripts.v49_v51_experiment
       - name: V63 – frys utfalls- och likakostnadsexperiment före stopp
         run: python -m scripts.v61_v63_outcomes
+      - name: V98 – frys informationsluckor före spelstopp
+        run: python -m scripts.v97_v99_evidence
       - name: Spara endast offentliga källobservationer
         run: |
           git config user.name 'github-actions[bot]'
