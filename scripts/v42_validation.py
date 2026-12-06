@@ -108,13 +108,14 @@ def pair_metrics(rows):
     for name in ("draw","opponent_win","away_upset"):
         eligible=[r for r in rows if name in r["events"]]
         out[name]={"n":len(eligible),"market_brier":sum(r["events"][name][0][0] for r in eligible)/len(eligible) if eligible else None,
-                   "candidate_brier":sum(r["events"][name][1][0] for r in eligible)/len(eligible) if eligible else None}
+                   "candidate_brier":sum(r["events"][name][1][0] for r in eligible)/len(eligible) if eligible else None,
+                   "market_logloss":sum(r["events"][name][0][1] for r in eligible)/len(eligible) if eligible else None,
+                   "candidate_logloss":sum(r["events"][name][1][1] for r in eligible)/len(eligible) if eligible else None}
     return out
 
 def compare_systems(p,q,outcome,payouts,budget=1800):
     # Compare identical actual row counts, not merely identical ceilings.
     cost,masks=optimize(p,budget)
-    _,qm=optimize(q,cost)
     # The optimizer can prefer fewer rows. Use exact-cost DP instead.
     dp={1:(0,())}
     for v in q:
@@ -136,6 +137,7 @@ def compare_systems(p,q,outcome,payouts,budget=1800):
     return {"cost":cost,"market":settle(a),"candidate":settle(b),"changed":a!=b}
 
 def walk_forward(rounds,variant):
+    if len({d["draw"] for d in rounds})!=len(rounds):raise ValueError("duplicate draw")
     rounds=sorted(rounds,key=lambda d:(timestamp(d["observed"]),d["draw"]))
     scored=[];systems=[];skipped=0
     for d in rounds:
@@ -160,7 +162,8 @@ def walk_forward(rounds,variant):
             "equal_cost_total":sum(s["cost"] for s in systems),
             "market_paid":sum(s["market"]["paid"] for s in systems),
             "candidate_paid":sum(s["candidate"]["paid"] for s in systems),
-            "future_metrics":pair_metrics([r for r in scored if r["draw"]>DESIGN_END]),
+            "adjusted_only_metrics":pair_metrics([r for r in scored if r["changed"]]),
+            "post_design_replay_metrics":pair_metrics([r for r in scored if r["draw"]>DESIGN_END]),
             "model_effect":0}
 
 def build(data,now,verified_draws):
