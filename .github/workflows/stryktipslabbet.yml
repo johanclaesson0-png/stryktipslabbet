@@ -112,6 +112,9 @@ jobs:
         run: python -m scripts.v24_experts --outdir data
       - name: Bygg fem års historik och kronologisk analys
         run: python -m scripts.history5 --outdir data
+      - name: V46–V48 – uppdatera licensmärkta forskningskällor och ligaschema
+        continue-on-error: true
+        run: python -m scripts.v46_v48_depth
       - name: Bygg säker publiceringsmapp
         env:
           APIFOOTBALL_KEY_CONFIGURED: ${{ secrets.APIFOOTBALL_KEY != '' }}

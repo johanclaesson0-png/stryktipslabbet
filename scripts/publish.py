@@ -1184,6 +1184,8 @@ def main(test_now=None):
     publish_inventory(root / "data", dest / "data", now, verified_result_draws)
     from scripts.v45_evaluation import publish as publish_prospective
     publish_prospective(root / "data", dest / "data", now, verified_result_draws)
+    from scripts.v46_v48_depth import publish as publish_depth
+    publish_depth(root / "data", dest / "data", now)
     print("Publika filer:", [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()])
 
 

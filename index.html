@@ -30,6 +30,34 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
 </head>
 <body><main>
 <header><div class="brand">STRYKTIPS<span>LABBET</span> ⚽</div><nav class="nav"><a href="./truppkoll.html" style="color:var(--mint);font-weight:800">Startelvor &amp; skador</a><a href="./infor-spelstopp.html" style="color:var(--mint);font-weight:800">Inför spelstopp · två modeller</a><a href="./v28-experiment.html" style="color:var(--mint);font-weight:800">Expertmodell · V25–V28</a><a href="./v24-expertbarometer.html" style="color:var(--mint);font-weight:800">Expertbarometer · V24</a><a href="./v23-matchanalys.html" style="color:var(--mint);font-weight:800">Matchanalys &amp; radpott · V23</a><a href="./v22-radoptimering.html" style="color:var(--mint);font-weight:800">Radoptimering · V22</a><a href="./spelvarde-och-spelformer.html" style="color:var(--mint);font-weight:800">Spelvärde & fler spel</a><a href="./spelarpaverkan.html" style="color:var(--mint);font-weight:800">Nyckelspelare · v17</a><a href="./marknad-och-form.html" style="color:var(--mint);font-weight:800">Odds & form · v13–14</a><a href="./datadjup.html" style="color:var(--mint);font-weight:800">Fem års data</a><a href="./spikvakt.html" style="color:var(--mint);font-weight:800">Spikvakten</a><a href="./spela-sjalv.html" style="color:var(--mint);font-weight:800">Spela själv · 100 kr</a><a href="./veckans-analys.html">Alla tips</a><a href="./fordjupning.html">Fördjupning</a><a href="./status.html">Uppdateringar</a></nav></header>
+<section id="v46-v48-depth" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
+<h2>V46–V48 · Historiska odds, xG och engelska ligor</h2>
+<p id="v46-v48-status" role="status">Läser forskningsunderlag…</p>
+<div id="v46-v48-sources"></div>
+<script>
+(async()=>{
+ const status=document.getElementById("v46-v48-status"),box=document.getElementById("v46-v48-sources");
+ const names={"en.1":"Premier League","en.2":"Championship","en.3":"League One","en.4":"League Two","en.5":"National League"};
+ function line(parent,txt){const el=document.createElement("p");el.textContent=txt;parent.append(el)}
+ function source(parent,d){const p=document.createElement("p"),a=document.createElement("a"),lic=document.createElement("a");a.href=d.source.reference;a.textContent=d.source.credit;lic.href=d.license_url;lic.textContent=d.source.license;p.append(a," · ",lic);parent.append(p)}
+ try{
+ const [o,x,e]=await Promise.all(["v46/latest.json","v47/latest.json","v48/latest.json"].map(p=>fetch("./data/"+p,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()})));
+ if(o.schema!=="v46-odds-history-v1"||x.schema!=="v47-xg-history-v1"||e.schema!=="v48-english-audit-v1")throw Error();
+ status.textContent=o.matches+" engelska matcher med externa odds · "+x.matches+" matcher i xG-källan. Separat forskningsdata; inte Svenska Spels frysta odds och ingen modelländring.";
+ for(const [d,kind] of [[o,"odds"],[x,"xg"]]){
+ const details=document.createElement("details"),s=document.createElement("summary");s.textContent=kind==="odds"?"V46 · Historiska bookmakerodds":"V47 · xG och xGA";details.append(s);source(details,d);
+ line(details,d.warning);line(details,"Hämtad: "+(d.fetched_at?new Date(d.fetched_at).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm"}):"ingen verifierad hämtning"));
+ for(const [k,v] of Object.entries(d.leagues)){line(details,(names[k]||k)+" · "+v.matches+" matcher · "+v.first+" – "+v.latest+" · "+(kind==="odds"?v.pre+" före avspark, "+v.closing+" stängningsodds":v.xg+" med xG, "+v.shots+" med skott"))}
+ if(kind==="xg")for(const [k,teams] of Object.entries(d.research_team_form||{})){const group=document.createElement("details"),sum=document.createElement("summary");sum.textContent=(names[k]||k)+" · "+Object.keys(teams).length+" lag med fem registrerade xG-matcher";group.append(sum);for(const [t,f] of Object.entries(teams))line(group,t+" · xG "+f.xg+" / xGA "+f.xga+" · senaste "+f.latest);details.append(group)}
+ box.append(details);
+ }
+ const d=document.createElement("details"),s=document.createElement("summary");s.textContent="V48 · Engelska ligor och resultatkonflikter";d.append(s);line(d,e.warning);
+ for(const a of e.leagues){line(d,(names[a.league]||a.league)+" · primär "+a.primary_matches+" · kandidat "+a.candidate_matches+" · senaste "+(a.candidate_latest||"saknas")+" · "+a.crosschecked_results+" korsgranskade resultat · "+(a.fixture_count?a.missing_scheduled+" saknade schemamatcher":"fullständigt schema saknas")+" · "+(a.primary_conflicts+a.schedule_score_conflicts)+" källkonflikter. Ej produktionsgodkänd.");if(a.historical_primary_matches!==undefined)line(d,"Tidigare säsongers sparade ligamatcher: "+a.historical_primary_matches)}
+ box.append(d);
+ }catch(e){status.textContent="Forskningsdata saknas eller är ogiltig. Inga nya källor har godkänts."}
+})();
+</script>
+</section>
 <section id="v43-v45-evidence" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
 <h2>V43–V45 · Från historik till verkliga förhandstest</h2>
 <p id="v43-status" role="status">Läser evidensarkiv…</p>
