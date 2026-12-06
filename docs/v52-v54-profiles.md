@@ -8,3 +8,5 @@ V54 beräknar separata fönster för de senaste fem schemalagda ligamatcherna to
 
 Test: python -m unittest discover -s tests -v
 Bygg: python -m scripts.publish
+
+En reserv som ännu inte innehåller senaste matchdagen kan användas för enskilda äldre resultat om den fortfarande är aktuell enligt V37:s cachegräns och passerar hela V37-grinden med sin faktiska tidigare kontrolldag som exklusiv datumgräns. Denna kvalificeringsgräns sparas i proveniensen. Dagens saknade matcher förblir saknade; ingen hel dagsaktuell liga certifieras.
