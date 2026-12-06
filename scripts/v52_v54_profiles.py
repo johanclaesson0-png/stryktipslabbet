@@ -73,6 +73,7 @@ def publish(data,public,now):
         profiles[league]=[profile(g,t,now.date(),cups) for t in sorted(g["teams"])]
         report.append({"league":league,"due":len(g["due"]),"known_results":len(set(g["known"])-g["conflicts"]),
                        "alternative_added":g.get("alternative_added",0),"alternative_source":g.get("alternative_source"),
+                       "official_added":g.get("official_added",0),"official_evidence":g.get("official_evidence",[]),
                        "crosschecked_xg":len(g["verified"]),"conflicts":len(g["conflicts"]),
                        "gap_count":len(missing),"recent_gaps":sum(r["days_ago"]<=21 for r in missing),"gaps":missing})
     r={"schema":"v52-result-reconciliation-v1","generated_at":now.isoformat(),"leagues":report,
