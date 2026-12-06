@@ -63,9 +63,9 @@ def profile(group,name,day,cups):
             "verified_recent_xg":team_form(group,name,day) is not None,
             "model_effect":0}
 
-def publish(data,public,now):
+def publish(data,public,now,research=None):
     data=Path(data);public=Path(public)
-    groups,prov=prior_rows(data,now);xg=cache(data,"xg",now)
+    groups,prov=prior_rows(data,now) if research is None else research;xg=cache(data,"xg",now)
     cups,cup_coverage=observations(data,now)
     report=[];profiles={}
     for league,g in groups.items():
