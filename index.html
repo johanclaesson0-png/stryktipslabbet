@@ -30,6 +30,42 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
 </head>
 <body><main>
 <header><div class="brand">STRYKTIPS<span>LABBET</span> ⚽</div><nav class="nav"><a href="./truppkoll.html" style="color:var(--mint);font-weight:800">Startelvor &amp; skador</a><a href="./infor-spelstopp.html" style="color:var(--mint);font-weight:800">Inför spelstopp · två modeller</a><a href="./v28-experiment.html" style="color:var(--mint);font-weight:800">Expertmodell · V25–V28</a><a href="./v24-expertbarometer.html" style="color:var(--mint);font-weight:800">Expertbarometer · V24</a><a href="./v23-matchanalys.html" style="color:var(--mint);font-weight:800">Matchanalys &amp; radpott · V23</a><a href="./v22-radoptimering.html" style="color:var(--mint);font-weight:800">Radoptimering · V22</a><a href="./spelvarde-och-spelformer.html" style="color:var(--mint);font-weight:800">Spelvärde & fler spel</a><a href="./spelarpaverkan.html" style="color:var(--mint);font-weight:800">Nyckelspelare · v17</a><a href="./marknad-och-form.html" style="color:var(--mint);font-weight:800">Odds & form · v13–14</a><a href="./datadjup.html" style="color:var(--mint);font-weight:800">Fem års data</a><a href="./spikvakt.html" style="color:var(--mint);font-weight:800">Spikvakten</a><a href="./spela-sjalv.html" style="color:var(--mint);font-weight:800">Spela själv · 100 kr</a><a href="./veckans-analys.html">Alla tips</a><a href="./fordjupning.html">Fördjupning</a><a href="./status.html">Uppdateringar</a></nav></header>
+<section id="v64-v66-review" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
+<h2>V64–V66 · Spikgranskning, faktorkombinationer och modellregister</h2>
+<p id="v66-status" role="status">Läser granskningsrapport…</p><div id="v66-content"></div>
+<script>
+(async()=>{
+ const s=document.getElementById("v66-status"),box=document.getElementById("v66-content");
+ function line(parent,t){const p=document.createElement("p");p.textContent=t;parent.append(p)}
+ function detail(parent,t){const e=document.createElement("details"),x=document.createElement("summary");x.textContent=t;e.append(x);parent.append(e);return e}
+ try{
+ const [a,b,c]=await Promise.all([64,65,66].map(v=>fetch("./data/v"+v+"/latest.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
+ if(a.schema!=="v64-spike-review-v1"||b.schema!=="v65-combination-audit-v1"||c.schema!=="v66-model-register-v1")throw Error();
+ s.textContent="Oförändrad ordinarie modell · separata historiska och prospektiva experiment.";
+ function spike(p,m){const d=detail(p,m.number+". "+m.home+" – "+m.away+" · valt "+m.selected+(m.actual?" · facit "+m.actual:""));
+ line(d,"Marknadsrisk "+(100*m.miss_probability).toFixed(1)+" % · alternativ "+Object.entries(m.alternatives).map(([k,v])=>k+" "+(100*v).toFixed(1)+" %").join(", "));
+ for(const f of [...m.market_indicators,...m.sporting_counter_indicators])line(d,f.detail);
+ line(d,"Informationsluckor: "+(m.gaps.join(" · ")||"Inga identifierade inom täckningen"));}
+ if(a.live_spikes.length){const d=detail(box,"Aktuella spikar – granskningsunderlag");for(const m of a.live_spikes)spike(d,m)}
+ if(a.latest_settled){const r=a.latest_settled,d=detail(box,"Senast rättade omgång "+r.draw+" · "+r.balanced.max_correct+" rätt");
+ line(d,"Låst observation "+r.observed_at+" · facit "+r.outcome);
+ for(const m of r.spikes)spike(d,m);
+ line(d,r.replay.warning);
+ for(const [k,v] of Object.entries(r.replay.metrics))line(d,k+" · "+v.adjusted+" ändrade sannolikheter · Brier "+v.market_brier.toFixed(5)+" / "+v.candidate_brier.toFixed(5));
+ for(const [k,v] of Object.entries(r.replay.systems))line(d,"Budgettak "+k+" · samma kostnad "+v.cost+" · rätt "+v.market_correct+" / "+v.candidate_correct+" · hypotetisk utdelning "+v.market_paid+" / "+v.candidate_paid);
+ for(const m of r.replay.matches)line(d,m.number+". "+m.home+" – "+m.away+" · odds "+m.market_p.map(x=>(100*x).toFixed(1)).join("/")+" · replay "+m.predictions.combined.map(x=>(100*x).toFixed(1)).join("/")+" · facit "+m.actual);
+ }
+ const combos=detail(box,"V65 · faktorkombinationer ("+b.draws+" omgångar)");
+ for(const [k,v] of Object.entries(b.combinations)){const m=v.positive;line(combos,k+" · "+m.matches+" matcher, "+m.misses+" missar; marknaden förväntade "+m.expected_misses.toFixed(2)+". "+v.coverage_note)}
+ line(combos,b.warning);
+ for(const mode of ["prospective","retrospective"]){const d=detail(box,mode==="prospective"?"V66 · faktiska förhandsarkiv":"V66 · historiska replaytester");
+ for(const m of c.models.filter(x=>x.mode===mode))line(d,m.version+" "+m.name+" · "+m.matches+" testmatcher / "+m.adjusted_matches+" justerade · "+(m.market_brier===null?"inget testresultat":m.market_brier.toFixed(5)+" / "+m.candidate_brier.toFixed(5))+" · "+m.state);
+ }
+ line(box,c.warning);
+ }catch(e){s.textContent="V64–V66 saknas eller är ogiltig."}
+})();
+</script>
+</section>
 <section id="v61-v63-outcomes" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
 <h2>V61–V63 · Kryss, riktning och likakostnadsexperiment</h2>
 <p id="v63-status" role="status">Läser experiment…</p><div id="v63-content"></div>

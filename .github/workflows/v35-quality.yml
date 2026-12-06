@@ -140,5 +140,16 @@ jobs:
           assert set(v63['evaluation']['equal_cost'])=={'100','1800'}
           assert 'v61-v63-outcomes' in (site/'index.html').read_text()
           print('V63 summary',json.dumps(v63,ensure_ascii=False))
+          v64=json.loads((site/'data/v64/latest.json').read_text())
+          v65=json.loads((site/'data/v65/latest.json').read_text())
+          v66=json.loads((site/'data/v66/latest.json').read_text())
+          assert v64['schema']=='v64-spike-review-v1' and v65['schema']=='v65-combination-audit-v1' and v66['schema']=='v66-model-register-v1'
+          assert all(x['model_effect']==0 for x in (v64,v65,v66))
+          assert 'v64-v66-review' in (site/'index.html').read_text()
+          if v64['latest_settled']:
+              r=v64['latest_settled']
+              print('V64 summary',json.dumps({'draw':r['draw'],'observed_at':r['observed_at'],'balanced':r['balanced'],'metrics':r['replay']['metrics'],'systems':r['replay']['systems'],'matches':[{'number':m['number'],'p':m['market_p'],'q':m['predictions']['combined'],'league':m['league'],'actual':m['actual'],'evidence':m['evidence']} for m in r['replay']['matches']]},ensure_ascii=False))
+          print('V65 summary',json.dumps(v65,ensure_ascii=False))
+          print('V66 summary',json.dumps(v66,ensure_ascii=False))
           print('V35 statusrapport byggd och startsidan ansluten')
           PY
