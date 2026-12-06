@@ -30,6 +30,37 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
 </head>
 <body><main>
 <header><div class="brand">STRYKTIPS<span>LABBET</span> ⚽</div><nav class="nav"><a href="./truppkoll.html" style="color:var(--mint);font-weight:800">Startelvor &amp; skador</a><a href="./infor-spelstopp.html" style="color:var(--mint);font-weight:800">Inför spelstopp · två modeller</a><a href="./v28-experiment.html" style="color:var(--mint);font-weight:800">Expertmodell · V25–V28</a><a href="./v24-expertbarometer.html" style="color:var(--mint);font-weight:800">Expertbarometer · V24</a><a href="./v23-matchanalys.html" style="color:var(--mint);font-weight:800">Matchanalys &amp; radpott · V23</a><a href="./v22-radoptimering.html" style="color:var(--mint);font-weight:800">Radoptimering · V22</a><a href="./spelvarde-och-spelformer.html" style="color:var(--mint);font-weight:800">Spelvärde & fler spel</a><a href="./spelarpaverkan.html" style="color:var(--mint);font-weight:800">Nyckelspelare · v17</a><a href="./marknad-och-form.html" style="color:var(--mint);font-weight:800">Odds & form · v13–14</a><a href="./datadjup.html" style="color:var(--mint);font-weight:800">Fem års data</a><a href="./spikvakt.html" style="color:var(--mint);font-weight:800">Spikvakten</a><a href="./spela-sjalv.html" style="color:var(--mint);font-weight:800">Spela själv · 100 kr</a><a href="./veckans-analys.html">Alla tips</a><a href="./fordjupning.html">Fördjupning</a><a href="./status.html">Uppdateringar</a></nav></header>
+<section id="v70-v72-evidence" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
+<h2>V70–V72 · Rättfördelning, informationsluckor och felmönster</h2>
+<p id="v72-status" role="status">Läser evidensrapport…</p><div id="v72-content"></div>
+<script>
+(async()=>{
+ const s=document.getElementById("v72-status"),box=document.getElementById("v72-content");
+ const labels={form:"Form",movement:"Oddsrörelse",experts:"Expertunderlag",team_news:"Trupp och startelvor",h2h:"Inbördes möten",quality_review:"Tidsfryst kvalitetsgranskning",other:"Övrigt"};
+ function line(p,t){const e=document.createElement("p");e.textContent=t;p.append(e)}
+ function detail(p,t){const e=document.createElement("details"),x=document.createElement("summary");x.textContent=t;e.append(x);p.append(e);return e}
+ try{
+ const [a,b,c]=await Promise.all([70,71,72].map(v=>fetch("./data/v"+v+"/latest.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
+ if(a.schema!=="v70-coverage-distribution-v1"||b.schema!=="v71-information-gaps-v1"||c.schema!=="v72-error-priorities-v1")throw Error();
+ s.textContent=c.draws+" verifierade historiska omgångar · "+c.matches+" matcher · inga nya ordinarie modellvikter.";
+ if(a.latest){const d=detail(box,"V70 · Omgång "+a.latest.draw);
+ for(const [k,v] of Object.entries(a.latest.budgets)){
+ line(d,"Budgettak "+k+" · "+v.cost+" rader · bästa rad i facit "+v.actual_best+" rätt");
+ for(const n of [10,11,12,13])line(d,"Minst "+n+" rätt: "+(100*v.best_at_least[n]).toFixed(2)+" % · förväntat antal rader med exakt "+n+": "+v.expected_rows_exact[n].toFixed(3)+" · faktiska rader "+v.actual_rows[n]);
+ }line(d,a.warning)}
+ const g=detail(box,"V71 · Informationsluckor och känslighet");
+ if(b.latest)for(const m of b.latest.matches)line(g,m.home+" – "+m.away+" · "+(m.first_grid_pp===null?"ingen strikt ändring upp till 10 pp":m.first_grid_pp+" pp")+(m.covered?" · täckt":" · ej täckt")+" · "+m.gap_categories.map(x=>labels[x]||x).join(", "));
+ for(const [k,v] of Object.entries(b.groups))line(g,labels[k]+" · lucka rapporterad i "+v.reported_gap.matches+" matcher · "+v.reported_gap.uncovered+" ej täckta · "+v.reported_gap.near_boundary+" nära gräns");
+ line(g,b.warning);
+ const e=detail(box,"V72 · Historiska felmönster");
+ for(const [k,v] of Object.entries(c.errors.outcomes))line(e,k+" · faktiskt "+v.actual+" · marknadens förväntade "+v.expected.toFixed(2)+" · Brier "+(v.binary_brier===null?"saknas":v.binary_brier.toFixed(4)));
+ for(const [k,v] of Object.entries(c.errors.favorites))line(e,"Favorit "+k+" · "+v.misses+"/"+v.n+" missar · förväntat "+v.expected_misses.toFixed(2));
+ for(const mode of ["prospective","retrospective"]){const d=detail(e,mode==="prospective"?"Verkliga förhandsarkiv":"Historiska replaytester");for(const m of c.models.filter(x=>x.mode===mode))line(d,m.version+" "+m.name+" · "+m.adjusted_matches+"/"+m.matches+" justerade · "+m.state);}
+ line(e,c.warning);line(e,"Prioritet: verifiera faktiska förhandsarkiv, mät justeringstäckning, komplettera verifierade källluckor, granska parade utfallsfel.");
+ }catch(e){s.textContent="V70–V72 saknas eller är ogiltig."}
+})();
+</script>
+</section>
 <section id="v67-v69-sensitivity" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
 <h2>V67–V69 · Systemkänslighet och historiska stresstester</h2>
 <p id="v69-status" role="status">Läser forskningsrapport…</p><div id="v69-content"></div>
