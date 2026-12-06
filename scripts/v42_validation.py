@@ -133,7 +133,7 @@ def compare_systems(p,q,outcome,payouts,budget=1800):
                 value=s+math.log(sum(v[j] for j in range(3) if mask&(1<<j)))
                 if new not in nxt or value>nxt[new][0]:nxt[new]=(value,ms+(mask,))
         dp=nxt
-    qm=dp[cost][1]
+    qm=masks if p==q else dp[cost][1]
     a=[selected_signs(m) for m in masks];b=[selected_signs(m) for m in qm]
     assert math.prod(map(len,a))==math.prod(map(len,b))==cost
     def settle(choices):
