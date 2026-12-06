@@ -20,6 +20,8 @@ jobs:
         run: |
           python -m scripts.v37_alternative --outdir data
           python -m scripts.v37_upstream
+      - name: V46–V48 – provkör verkliga forskningskällor
+        run: python -m scripts.v46_v48_depth
       - name: Bygg webb utan API-nycklar
         run: python -m scripts.publish
       - name: Kontrollera statusrapport och startsida
@@ -83,5 +85,16 @@ jobs:
           print('V43 summary',json.dumps({k:v for k,v in inventory.items() if k!='draws'},ensure_ascii=False))
           print('V44 status',json.dumps(frozen,ensure_ascii=False))
           print('V45 summary',json.dumps(future,ensure_ascii=False))
+          odds=json.loads((site/'data/v46/latest.json').read_text())
+          xg=json.loads((site/'data/v47/latest.json').read_text())
+          english=json.loads((site/'data/v48/latest.json').read_text())
+          assert odds['schema']=='v46-odds-history-v1' and odds['model_effect']==0
+          assert xg['schema']=='v47-xg-history-v1' and xg['model_effect']==0
+          assert english['schema']=='v48-english-audit-v1' and len(english['leagues'])==4
+          assert all(not x['production_eligible'] for x in english['leagues'])
+          assert 'v46-v48-depth' in (site/'index.html').read_text()
+          print('V46 summary',json.dumps(odds,ensure_ascii=False))
+          print('V47 summary',json.dumps({k:v for k,v in xg.items() if k!='research_team_form'},ensure_ascii=False))
+          print('V48 summary',json.dumps(english,ensure_ascii=False))
           print('V35 statusrapport byggd och startsidan ansluten')
           PY
