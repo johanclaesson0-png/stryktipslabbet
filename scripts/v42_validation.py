@@ -9,7 +9,7 @@ from pathlib import Path
 import math
 from scripts.v19_evaluation import choose_report, score, valid_p
 from scripts.v40_learning import pick_source
-from scripts.v38_v39_review import review
+from scripts.v38_v39_review import review, aligned
 from scripts.match_insights import validate as validate_insights
 from scripts.analyze import optimize,selected_signs,correct_rows
 from scripts.v35_quality import timestamp
@@ -41,7 +41,8 @@ def fresh_adjusted(facts,cutoff):
     except (KeyError,TypeError,ValueError,AttributeError):return None
 
 def features(base,insights,moves,now):
-    if not validate_insights(insights,base):insights={}
+    obs=timestamp(base["observed_at_utc"]);close=timestamp(base["reg_close_time"])
+    if not validate_insights(insights,base) or not aligned(insights,base,obs,close,now,("source_observed_at_utc",)):insights={}
     rr=review(base,{},insights,moves,{},{},now)
     ix={m["number"]:m for m in insights.get("matches",[])}
     by={m["number"]:m for m in rr["matches"]}
