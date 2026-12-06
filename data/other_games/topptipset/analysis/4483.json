@@ -35,9 +35,9 @@
         7.5
       ],
       "streck": [
-        82.0,
+        83.0,
         9.0,
-        9.0
+        8.0
       ],
       "p": [
         0.665668164,
@@ -155,21 +155,62 @@
       "number": 8,
       "home": "Dordrecht",
       "away": "Vitesse",
-      "odds": null,
+      "odds": [
+        2.6,
+        3.25,
+        2.4
+      ],
       "streck": [
         34.0,
         28.0,
         38.0
       ],
-      "p": null,
+      "p": [
+        0.346820809,
+        0.277456647,
+        0.375722543
+      ],
       "match_start": "2026-12-07T20:00:00+01:00"
     }
   ],
-  "observed_at_utc": "2026-12-06T17:21:38.411306+00:00",
-  "source_snapshot_sha256": "e2fa1e56cbeabd0f08c6f66bbe40a6e7c0bf21e51025936209d8de1f81283337",
+  "observed_at_utc": "2026-12-06T18:02:00.158328+00:00",
+  "source_snapshot_sha256": "0d7924ea5ff05289af45e5d6ca9470aee66084febb6fed0751aa978fb41a4023",
   "reg_close_time": "2026-12-07T17:59:00+00:00",
-  "created_at_utc": "2026-12-06T17:21:38.412529+00:00",
-  "systems": [],
-  "complete_odds": false,
-  "note": "Verklig kupong men otillräckliga odds för systemförslag."
+  "created_at_utc": "2026-12-06T18:02:00.159423+00:00",
+  "systems": [
+    {
+      "budget_limit": 100,
+      "profile": "balanserad",
+      "cost": 81,
+      "choices": [
+        "1",
+        "1",
+        "2",
+        "1",
+        "1X2",
+        "1X2",
+        "1X2",
+        "1X2"
+      ],
+      "estimated_all_correct": 0.1509844627
+    },
+    {
+      "budget_limit": 100,
+      "profile": "streckvarde",
+      "cost": 96,
+      "choices": [
+        "1X",
+        "1X",
+        "X2",
+        "1",
+        "1X",
+        "1",
+        "12",
+        "1X2"
+      ],
+      "estimated_all_correct": 0.1093052629
+    }
+  ],
+  "complete_odds": true,
+  "note": "Hypotetiska matematiska system; ej inlämnade och ingen bevisad överavkastning."
 }
