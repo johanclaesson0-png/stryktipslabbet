@@ -67,3 +67,28 @@ class ProfilesTests(unittest.TestCase):
             with patch("scripts.v37_alternative.choose",return_value=([row],{"eligible":False})):
                 groups,_=prior_rows(p,NOW)
             self.assertEqual(groups["en.1"]["alternative_added"],0)
+
+    def test_raw_official_score_and_hash(self):
+        import json,hashlib
+        from datetime import timedelta
+        from scripts.v52_official_scores import extract
+        from scripts.publish import LIVE,RESULT
+        close=NOW-timedelta(days=1,hours=1)
+        kick=close+timedelta(minutes=1)
+        seen=close+timedelta(hours=3)
+        s={"schema":LIVE,"draw_number":4982,"observed_at_utc":(close-timedelta(hours=1)).isoformat(),"reg_close_time":close.isoformat(),
+           "matches":[{"number":i,"home":f"Club {i}","away":f"Other {i}","odds":[2.,3.,4.],"streck":[50,30,20],"match_start":kick.isoformat()} for i in range(1,14)]}
+        events=[{"eventNumber":i,"outcome":"1","cancelled":False,"participantType":"Team",
+                 "participants":[{"type":"home","name":f"Club {i}"},{"type":"away","name":f"Other {i}"}],
+                 "outcomeScore":{"home":2,"away":1},"matchId":i} for i in range(1,14)]
+        data={"result":{"drawNumber":4982,"productName":"Stryktipset","cancelled":False,"events":events,
+                         "distribution":[{"name":str(i)+" rätt","amount":i} for i in range(10,14)]}}
+        raw=json.dumps(data).encode()
+        o={"schema":RESULT,"draw_number":4982,"observed_at_utc":seen.isoformat(),"outcome":"1"*13,
+           "payouts":{str(i):i for i in range(10,14)},"sha256":hashlib.sha256(raw).hexdigest()}
+        self.assertEqual(len(extract(raw,o,s,NOW)),13)
+        self.assertEqual(extract(raw,o,s,NOW)[0]["score"],(2,1))
+        self.assertEqual(extract(raw+b" ",o,s,NOW),[])
+        events[0]["outcomeScore"]={"home":0,"away":1}
+        raw=json.dumps(data).encode();o["sha256"]=hashlib.sha256(raw).hexdigest()
+        self.assertEqual(len(extract(raw,o,s,NOW)),12)
