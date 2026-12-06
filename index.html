@@ -30,6 +30,33 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
 </head>
 <body><main>
 <header><div class="brand">STRYKTIPS<span>LABBET</span> ⚽</div><nav class="nav"><a href="./truppkoll.html" style="color:var(--mint);font-weight:800">Startelvor &amp; skador</a><a href="./infor-spelstopp.html" style="color:var(--mint);font-weight:800">Inför spelstopp · två modeller</a><a href="./v28-experiment.html" style="color:var(--mint);font-weight:800">Expertmodell · V25–V28</a><a href="./v24-expertbarometer.html" style="color:var(--mint);font-weight:800">Expertbarometer · V24</a><a href="./v23-matchanalys.html" style="color:var(--mint);font-weight:800">Matchanalys &amp; radpott · V23</a><a href="./v22-radoptimering.html" style="color:var(--mint);font-weight:800">Radoptimering · V22</a><a href="./spelvarde-och-spelformer.html" style="color:var(--mint);font-weight:800">Spelvärde & fler spel</a><a href="./spelarpaverkan.html" style="color:var(--mint);font-weight:800">Nyckelspelare · v17</a><a href="./marknad-och-form.html" style="color:var(--mint);font-weight:800">Odds & form · v13–14</a><a href="./datadjup.html" style="color:var(--mint);font-weight:800">Fem års data</a><a href="./spikvakt.html" style="color:var(--mint);font-weight:800">Spikvakten</a><a href="./spela-sjalv.html" style="color:var(--mint);font-weight:800">Spela själv · 100 kr</a><a href="./veckans-analys.html">Alla tips</a><a href="./fordjupning.html">Fördjupning</a><a href="./status.html">Uppdateringar</a></nav></header>
+<section id="v67-v69-sensitivity" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
+<h2>V67–V69 · Systemkänslighet och historiska stresstester</h2>
+<p id="v69-status" role="status">Läser forskningsrapport…</p><div id="v69-content"></div>
+<script>
+(async()=>{
+ const s=document.getElementById("v69-status"),box=document.getElementById("v69-content");
+ const labels={nominal:"Ordinarie sannolikheter",uniform_3pp:"Stress ±3 pp",gap_scenario_5pp:"Stress ±5 pp vid luckor"};
+ function line(p,t){const e=document.createElement("p");e.textContent=t;p.append(e)}
+ function detail(p,t){const e=document.createElement("details"),x=document.createElement("summary");x.textContent=t;e.append(x);p.append(e);return e}
+ try{
+ const [a,b,c]=await Promise.all([67,68,69].map(v=>fetch("./data/v"+v+"/latest.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
+ if(a.schema!=="v67-sensitivity-v1"||b.schema!=="v68-stress-v1"||c.schema!=="v69-allocation-history-v1")throw Error();
+ s.textContent="Historiska experiment · "+c.draws+" verifierade omgångar · ingen ändring av ordinarie modell.";
+ if(a.latest){const r=a.latest;
+ for(const [budget,x] of Object.entries(r.budgets)){const d=detail(box,"Omgång "+r.draw+" · budgettak "+budget+" · "+x.cost+" rader");
+ line(d,a.warning);
+ for(const m of x.sensitivity){const f=r.matches[m.number-1];line(d,f.home+" – "+f.away+" · "+m.selected_count+" tecken · "+(m.first_grid_pp===null?"ingen strikt ändring upp till 10 pp":"första strikt ändrade matchval vid "+m.first_grid_pp+" pp"))}
+ for(const [k,v] of Object.entries(x.strategies))line(d,labels[k]+" · "+v.changed_matches+" ändrade matcher · "+v.max_correct+" rätt · stressad täckning "+(100*v.stress_p13).toFixed(3)+" %");
+ }}
+ for(const [budget,rs] of Object.entries(c.totals)){const d=detail(box,"Historisk jämförelse · budgettak "+budget);
+ for(const [k,v] of Object.entries(rs))line(d,labels[k]+" · "+v.draws_with_changed_system+" ändrade omgångar · hypotetisk kostnad "+v.cost+" · utdelning "+v.hypothetical_paid+" kr · snitt bästa rad "+(v.mean_max_correct===null?"saknas":v.mean_max_correct.toFixed(2)));
+ }
+ line(box,b.warning);line(box,c.warning);
+ }catch(e){s.textContent="V67–V69 saknas eller är ogiltig."}
+})();
+</script>
+</section>
 <section id="v64-v66-review" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
 <h2>V64–V66 · Spikgranskning, faktorkombinationer och modellregister</h2>
 <p id="v66-status" role="status">Läser granskningsrapport…</p><div id="v66-content"></div>
