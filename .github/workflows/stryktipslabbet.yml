@@ -115,6 +115,9 @@ jobs:
       - name: V46–V48 – uppdatera licensmärkta forskningskällor och ligaschema
         continue-on-error: true
         run: python -m scripts.v46_v48_depth
+      - name: V53 – kontrollera cuptävlingar i öppen katalog
+        continue-on-error: true
+        run: python -m scripts.v53_cup_load
       - name: Bygg säker publiceringsmapp
         env:
           APIFOOTBALL_KEY_CONFIGURED: ${{ secrets.APIFOOTBALL_KEY != '' }}
