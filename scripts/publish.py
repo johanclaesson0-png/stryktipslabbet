@@ -1188,6 +1188,8 @@ def main(test_now=None):
     publish_depth(root / "data", dest / "data", now)
     from scripts.v49_v51_experiment import publish as publish_combined
     publish_combined(root / "data", dest / "data", now, verified_result_draws)
+    from scripts.v52_v54_profiles import publish as publish_profiles
+    publish_profiles(root / "data", dest / "data", now)
     print("Publika filer:", [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()])
 
 
