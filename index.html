@@ -30,6 +30,41 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
 </head>
 <body><main>
 <header><div class="brand">STRYKTIPS<span>LABBET</span> ⚽</div><nav class="nav"><a href="./truppkoll.html" style="color:var(--mint);font-weight:800">Startelvor &amp; skador</a><a href="./infor-spelstopp.html" style="color:var(--mint);font-weight:800">Inför spelstopp · två modeller</a><a href="./v28-experiment.html" style="color:var(--mint);font-weight:800">Expertmodell · V25–V28</a><a href="./v24-expertbarometer.html" style="color:var(--mint);font-weight:800">Expertbarometer · V24</a><a href="./v23-matchanalys.html" style="color:var(--mint);font-weight:800">Matchanalys &amp; radpott · V23</a><a href="./v22-radoptimering.html" style="color:var(--mint);font-weight:800">Radoptimering · V22</a><a href="./spelvarde-och-spelformer.html" style="color:var(--mint);font-weight:800">Spelvärde & fler spel</a><a href="./spelarpaverkan.html" style="color:var(--mint);font-weight:800">Nyckelspelare · v17</a><a href="./marknad-och-form.html" style="color:var(--mint);font-weight:800">Odds & form · v13–14</a><a href="./datadjup.html" style="color:var(--mint);font-weight:800">Fem års data</a><a href="./spikvakt.html" style="color:var(--mint);font-weight:800">Spikvakten</a><a href="./spela-sjalv.html" style="color:var(--mint);font-weight:800">Spela själv · 100 kr</a><a href="./veckans-analys.html">Alla tips</a><a href="./fordjupning.html">Fördjupning</a><a href="./status.html">Uppdateringar</a></nav></header>
+<section id="v52-v54-profiles" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
+<h2>V52–V54 · Resultatkomplettering, cuper och lagprofiler</h2>
+<p id="v54-status" role="status">Läser källkontroller…</p>
+<div id="v54-content"></div>
+<script>
+(async()=>{
+ const s=document.getElementById("v54-status"),box=document.getElementById("v54-content");
+ const labels={"en.1":"Premier League","en.2":"Championship",fa_cup:"FA-cupen",efl_cup:"Ligacupen",ucl:"Champions League",uel:"Europa League",uecl:"Conference League"};
+ const issues={result_conflict:"Resultatkonflikt",result_missing:"Bekräftat resultat saknas",xg_record_missing:"xG-post saknas",xg_result_not_crosschecked:"xG-postens resultat ej korsgranskat",xg_value_missing:"xG-värde saknas"};
+ function line(parent,t){const p=document.createElement("p");p.textContent=t;parent.append(p)}
+ function details(parent,t){const el=document.createElement("details"),sum=document.createElement("summary");sum.textContent=t;el.append(sum);parent.append(el);return el}
+ try{
+ const [r,c,p]=await Promise.all([52,53,54].map(v=>fetch("./data/v"+v+"/latest.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
+ if(r.schema!=="v52-result-reconciliation-v1"||c.schema!=="v53-cup-load-v1"||p.schema!=="v54-team-profiles-v1")throw Error();
+ s.textContent="Aktuell forskningsdiagnos · inga ändrade modellvikter.";
+ const credit=document.createElement("a");credit.href="https://www.openligadb.de";credit.textContent="OpenLigaDB · ODbL 1.0";box.append(credit);
+ for(const l of r.leagues){
+ const el=details(box,labels[l.league]+" · "+l.known_results+"/"+l.due+" resultat · "+l.alternative_added+" kompletterade");
+ line(el,l.crosschecked_xg+" korsgranskade xG-resultat · "+l.conflicts+" konflikter · "+l.recent_gaps+" luckor senaste 21 dagar.");
+ for(const m of [...l.gaps].reverse())line(el,m.date+" · "+m.home+" – "+m.away+" · "+m.issues.map(x=>issues[x]||x).join(", "));
+ }
+ const cup=details(box,"Cup- och Europamatcher · "+c.observations+" observerade källposter");
+ line(cup,c.warning);for(const [k,v] of Object.entries(c.coverage))line(cup,labels[k]+" · "+v.rows+" · "+(v.status==="observed_not_complete"?"Observerat, ej fullständig täckning":"Källa saknas eller för gammal"));
+ for(const [k,teams] of Object.entries(p.leagues)){
+ const el=details(box,labels[k]+" · "+teams.length+" lagprofiler");
+ for(const t of teams){const d=details(el,t.team);for(const [key,w] of Object.entries(t.windows)){
+ line(d,({overall:"Senaste fem",home:"Fem senaste hemma",away:"Fem senaste borta"})[key]+": "+w.confirmed+"/"+w.scheduled+" bekräftade · "+(w.complete?w.wins+" V / "+w.draws+" O / "+w.losses+" F · mål "+w.goals_for+"–"+w.goals_against+" · PPM "+w.points_per_match:"Otillräckligt resultatunderlag")+(w.xg!==null?" · xG "+w.xg+" / xGA "+w.xga+" · trend "+w.trend:" · xG ej komplett")+(w.fresh_21d?"":" · äldre eller okänd"));
+ }
+ line(d,t.league_load?"Ligamatcher 7/14 dagar: "+t.league_load.league_matches_7d+"/"+t.league_load.league_matches_14d:"Ligabelastning ej komplett");
+ line(d,"Observerade cupmatcher 7/14 dagar: "+t.cup_load.observed_cup_7d+"/"+t.cup_load.observed_cup_14d+" · total belastning och verklig vila okänd");
+ }}
+ }catch(e){s.textContent="Ingen verifierad V52–V54-rapport."}
+})();
+</script>
+</section>
 <section id="v49-v51-experiment" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
 <h2>V49–V51 · xG, ligabelastning och kombinationsexperiment</h2>
 <p id="v51-status" role="status">Läser experimentrapport…</p>
