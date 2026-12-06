@@ -73,7 +73,9 @@ def refresh(data,now):
     for code,short in shortcuts.items():
         if not short:reports[code]={"status":"not_uniquely_listed"};continue
         try:
-            d=parse(get(f"/getmatchdata/{short}/{year}"),code,short,year,now)
+            payload=get(f"/getmatchdata/{short}/{year}")
+            completed=max(now,datetime.now(timezone.utc))
+            d=parse(payload,code,short,year,completed)
             write_json(folder/(code+".json"),d)
             reports[code]={"status":"ok","rows":len(d["rows"]),"fixture_count":d["fixture_count"]}
         except (OSError,ValueError,TypeError,KeyError,AttributeError) as e:
