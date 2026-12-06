@@ -1,0 +1,69 @@
+import tempfile,unittest
+from datetime import datetime,timezone,date
+from pathlib import Path
+from unittest.mock import patch
+from scripts.v52_v54_profiles import gaps,window,profile
+from scripts.v53_cup_load import discover,parse,cup_load
+from scripts.v49_v51_experiment import prior_rows
+from scripts.collect import write_json
+NOW=datetime(2026,12,6,12,tzinfo=timezone.utc)
+
+def group():
+    due={};known={};verified={}
+    for i,day in enumerate(("2026-11-18","2026-11-24","2026-11-28","2026-12-01","2026-12-03")):
+        k=(day,"norwich","club "+str(i));due[k]={"date":day,"home":k[1],"away":k[2]}
+        known[k]=(2,1);verified[k]={"id":str(i),"date":day,"league":"en.2","home":k[1],"away":k[2],"xg_home":1.5,"xg_away":.8}
+    return {"due":due,"known":known,"verified":verified,"conflicts":set()}
+
+class ProfilesTests(unittest.TestCase):
+    def test_strict_home_away_windows(self):
+        g=group();p=profile(g,"norwich",NOW.date(),[])
+        self.assertEqual(p["windows"]["overall"]["points_per_match"],3)
+        self.assertEqual(p["windows"]["home"]["goals_for"],10)
+        self.assertEqual(p["windows"]["home"]["xga"],.8)
+        self.assertIsNone(p["windows"]["away"]["points_per_match"])
+        self.assertIsNone(p["cup_load"]["actual_rest_days"])
+    def test_missing_score_blocks_profile(self):
+        g=group();k=max(g["known"]);del g["known"][k];del g["verified"][k]
+        w=window(g,sorted(g["due"],reverse=True),"norwich")
+        self.assertEqual(w["confirmed"],4)
+        self.assertIsNone(w["goals_for"])
+        self.assertIsNone(w["xg"])
+    def test_distinguish_missing_xg_and_result(self):
+        g=group();k=max(g["known"]);g["conflicts"].add(k);del g["verified"][k]
+        r=gaps(g,list(g["verified"].values()),"en.2",NOW.date())
+        self.assertEqual(len(r),1)
+        self.assertIn("result_conflict",r[0]["issues"])
+        self.assertIn("xg_record_missing",r[0]["issues"])
+    def test_exact_cup_catalog_only(self):
+        item={"leagueName":"UEFA Champions League","leagueSeason":"2026","leagueShortcut":"cl26"}
+        self.assertEqual(discover([item],2026)["ucl"],"cl26")
+        self.assertIsNone(discover([item,item],2026)["ucl"])
+        self.assertIsNone(discover([{**item,"leagueName":"Women's Champions League"}],2026)["ucl"])
+        self.assertIsNone(discover([item],2025)["ucl"])
+    def test_cup_finished_and_cutoff(self):
+        m={"matchID":5,"leagueShortcut":"cl26","matchDateTimeUTC":"2026-12-02T20:00:00",
+           "team1":{"teamId":1,"teamName":"Norwich"},"team2":{"teamId":2,"teamName":"Arsenal"},
+           "matchIsFinished":True,"matchResults":[{"resultTypeID":2,"pointsTeam1":1,"pointsTeam2":2}]}
+        r=parse([m],"ucl","cl26",2026,NOW)
+        self.assertEqual(len(r["rows"]),1)
+        self.assertEqual(cup_load(r["rows"],"norwich",NOW.date())["observed_cup_7d"],1)
+        self.assertFalse(cup_load(r["rows"],"norwich",NOW.date())["complete"])
+        self.assertEqual(parse([{**m,"matchIsFinished":False}],"ucl","cl26",2026,NOW)["rows"],[])
+    def test_cup_duplicates_not_counted(self):
+        r={"date":"2026-12-02","home":"norwich","away":"arsenal","competition":"ucl"}
+        self.assertEqual(cup_load([r,{**r,"competition":"uel"}],"norwich",NOW.date())["observed_cup_14d"],0)
+        self.assertEqual(cup_load([r],"norwich",NOW.date(),[("2026-12-02","norwich","arsenal")])["observed_cup_14d"],0)
+    def test_qualified_alternative_reused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp);names=[f"Club {i}" for i in range(20)]
+            fixtures=[{"date":"2026-12-02","home":h,"away":a,"score":None} for h in names for a in names if h!=a]
+            write_json(p/"v46_v48/en.1-schedule.json",{"schema":"v48-fixtures-v1","season":"2026-27","fetched_at":NOW.isoformat(),"fixtures":fixtures})
+            row={"date":"2026-12-02","home":"Club 0","away":"Club 1","home_goals":2,"away_goals":0}
+            with patch("scripts.v37_alternative.choose",return_value=([row],{"eligible":True})):
+                groups,_=prior_rows(p,NOW)
+            self.assertEqual(groups["en.1"]["alternative_added"],1)
+            self.assertEqual(groups["en.1"]["known"][("2026-12-02","club 0","club 1")],(2,0))
+            with patch("scripts.v37_alternative.choose",return_value=([row],{"eligible":False})):
+                groups,_=prior_rows(p,NOW)
+            self.assertEqual(groups["en.1"]["alternative_added"],0)
