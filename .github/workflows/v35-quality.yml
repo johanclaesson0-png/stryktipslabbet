@@ -7,8 +7,8 @@ permissions:
   contents: read
 jobs:
   quality:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -200,5 +200,20 @@ jobs:
           assert 'match-list' in (site/'matcher.html').read_text()
           assert 'v73-v75-readiness' not in (site/'index.html').read_text().split('<script>')[0] or 'id="v73-v75-readiness"' not in (site/'index.html').read_text()
           print('V76–V78 navigation and inline JavaScript syntax verified')
+          v80=json.loads((site/'data/v80/latest.json').read_text())
+          v81=json.loads((site/'data/v81/latest.json').read_text())
+          assert v80['schema']=='v80-match-report-v1' and v81['schema']=='v81-round-change-v1'
+          assert v80['model_effect']==v81['model_effect']==0
+          if v80['mode']=='current_preclose': assert len(v80['matches'])==13
+          if v81['state']=='comparable': assert len(v81['matches'])==13
+          print('V80 summary',json.dumps({k:v for k,v in v80.items() if k!='matches'},ensure_ascii=False))
+          print('V81 summary',json.dumps(v81,ensure_ascii=False))
           print('V35 statusrapport byggd och startsidan ansluten')
           PY
+
+      - name: V79 – installera webbläsartest
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: V79 – testa den byggda webbplatsen i tre skärmbredder
+        run: python -m scripts.v79_browser_smoke

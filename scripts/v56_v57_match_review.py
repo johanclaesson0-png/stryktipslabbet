@@ -107,6 +107,7 @@ def publish(data,public,now):
                    lineup_teams=sum(bool(s["lineup"]) for m in pr for s in m["sides"].values()),
                    warning="Only existing licence-approved V17 and validated V34 reports. No new player source activated.")
         v57.update(draw_number=n,mode="current_preclose" if live else "closed",matches=ms,
+                   source_snapshot_sha256=base["source_snapshot_sha256"],observed_at=base["observed_at_utc"],reg_close_time=base["reg_close_time"],
                    exact_fixture_matches=sum(m["league"] is not None for m in ms),
                    comparable_form_matches=sum(m["overall_comparison"]["status"]=="descriptive" for m in ms),
                    warning="Current comparison, not a frozen forecast. No automatic changes to odds. Closed coupons are not reconstructed.")
