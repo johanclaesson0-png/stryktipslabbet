@@ -22,6 +22,8 @@ jobs:
           python -m scripts.v37_upstream
       - name: V46–V48 – provkör verkliga forskningskällor
         run: python -m scripts.v46_v48_depth
+      - name: V53 – provkör verklig cupkatalog
+        run: python -m scripts.v53_cup_load
       - name: Bygg webb utan API-nycklar
         run: python -m scripts.publish
       - name: Kontrollera statusrapport och startsida
@@ -101,5 +103,16 @@ jobs:
           assert set(combined['evaluation']['variants'])=={'xg','workload','combined'}
           assert 'v49-v51-experiment' in (site/'index.html').read_text()
           print('V51 summary',json.dumps({k:v for k,v in combined.items() if k!='frozen_matches'},ensure_ascii=False))
+          v52=json.loads((site/'data/v52/latest.json').read_text())
+          v53=json.loads((site/'data/v53/latest.json').read_text())
+          v54=json.loads((site/'data/v54/latest.json').read_text())
+          assert v52['schema']=='v52-result-reconciliation-v1'
+          assert v53['schema']=='v53-cup-load-v1'
+          assert v54['schema']=='v54-team-profiles-v1'
+          assert all(x['model_effect']==0 for x in (v52,v53,v54))
+          assert 'v52-v54-profiles' in (site/'index.html').read_text()
+          print('V52 summary',json.dumps([{k:v for k,v in x.items() if k!='gaps'} for x in v52['leagues']],ensure_ascii=False))
+          print('V53 summary',json.dumps(v53,ensure_ascii=False))
+          print('V54 summary',json.dumps({k:{'teams':len(v),'complete_recent_form':sum(t['windows']['overall']['complete'] and t['windows']['overall']['fresh_21d'] for t in v),'complete_xg':sum(t['verified_recent_xg'] for t in v),'league_load':sum(t['league_load'] is not None for t in v)} for k,v in v54['leagues'].items()},ensure_ascii=False))
           print('V35 statusrapport byggd och startsidan ansluten')
           PY
