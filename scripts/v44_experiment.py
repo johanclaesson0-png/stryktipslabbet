@@ -66,7 +66,7 @@ def valid(doc,snap,now):
         return doc["model_effect"]==0
     except (ValueError,TypeError,KeyError,AttributeError,ArithmeticError):return False
 
-def freeze(public_data,source_data,now,verified_draws=None):
+def freeze(public_data,source_data,now,verified_draws=None,clock=None):
     p=Path(public_data);source=Path(source_data)
     snap=read(p/"latest.json")
     n=snap.get("draw_number");close=timestamp(snap.get("reg_close_time"));obs=timestamp(snap.get("observed_at_utc"))
@@ -78,12 +78,13 @@ def freeze(public_data,source_data,now,verified_draws=None):
     previous=settled_records(source,obs,draws)
     try:
         doc=make(snap,read(p/"match_insights"/f"{n}.json"),read(p/"market_moves"/f"{n}.json"),previous,now)
-        # Recheck real time after generation in CLI, supplied time for tests.
-        if not valid(doc,snap,now):return False
+        completed=clock() if clock is not None else now
+        # No writes if the job ran beyond the predeclared window.
+        if completed<now or close-completed<timedelta(minutes=30) or not valid(doc,snap,completed):return False
     except (ValueError,TypeError,KeyError,AttributeError,ArithmeticError):return False
     write_json(target,doc)
     return True
 
 if __name__=="__main__":
     # Freeze in the actual scheduled job, never in historical page replay.
-    freeze(".site/data","data",datetime.now(timezone.utc))
+    freeze(".site/data","data",datetime.now(timezone.utc),clock=lambda:datetime.now(timezone.utc))
