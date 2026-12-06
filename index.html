@@ -45,10 +45,10 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
  const [r,c,p]=await Promise.all([52,53,54].map(v=>fetch("./data/v"+v+"/latest.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
  if(r.schema!=="v52-result-reconciliation-v1"||c.schema!=="v53-cup-load-v1"||p.schema!=="v54-team-profiles-v1")throw Error();
  s.textContent="Aktuell forskningsdiagnos · inga ändrade modellvikter.";
- const credit=document.createElement("a");credit.href="https://www.openligadb.de";credit.textContent="OpenLigaDB · ODbL 1.0";box.append(credit);
+ const credit=document.createElement("a");credit.href="https://www.openligadb.de";credit.textContent="OpenLigaDB";const lic=document.createElement("a");lic.href="https://opendatacommons.org/licenses/odbl/1-0/";lic.textContent="ODbL 1.0";box.append(credit," · ",lic);
  for(const l of r.leagues){
- const el=details(box,labels[l.league]+" · "+l.known_results+"/"+l.due+" resultat · "+l.alternative_added+" kompletterade");
- line(el,l.crosschecked_xg+" korsgranskade xG-resultat · "+l.conflicts+" konflikter · "+l.recent_gaps+" luckor senaste 21 dagar.");
+ const el=details(box,labels[l.league]+" · "+l.known_results+"/"+l.due+" resultat · "+(l.alternative_added+l.official_added)+" kompletterade");
+ line(el,"OpenLigaDB: "+l.alternative_added+" nya resultat · Svenska Spel råfacit: "+l.official_added+" nya resultat.");line(el,l.crosschecked_xg+" korsgranskade xG-resultat · "+l.conflicts+" konflikter · "+l.recent_gaps+" luckor senaste 21 dagar.");
  for(const m of [...l.gaps].reverse())line(el,m.date+" · "+m.home+" – "+m.away+" · "+m.issues.map(x=>issues[x]||x).join(", "));
  }
  const cup=details(box,"Cup- och Europamatcher · "+c.observations+" observerade källposter");
