@@ -92,3 +92,16 @@ class ProfilesTests(unittest.TestCase):
         events[0]["outcomeScore"]={"home":0,"away":1}
         raw=json.dumps(data).encode();o["sha256"]=hashlib.sha256(raw).hexdigest()
         self.assertEqual(len(extract(raw,o,s,NOW)),12)
+
+    def test_previous_qualified_day_not_claimed_current(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp);names=[f"Club {i}" for i in range(20)]
+            fixtures=[{"date":"2026-12-02","home":h,"away":a,"score":None} for h in names for a in names if h!=a]
+            write_json(p/"v46_v48/en.1-schedule.json",{"schema":"v48-fixtures-v1","season":"2026-27","fetched_at":NOW.isoformat(),"fixtures":fixtures})
+            write_json(p/"form/alternatives/openligadb/2026-27/en.1.json",{"checked_at_utc":"2026-12-05T22:00:00+00:00","fetched_at_utc":"2026-12-05T22:00:00+00:00","source_url":"https://api.openligadb.de/getmatchdata/pl/2026"})
+            row={"date":"2026-12-02","home":"Club 0","away":"Club 1","home_goals":2,"away_goals":0}
+            with patch("scripts.v37_alternative.choose",side_effect=[([],{"eligible":False}),([row],{"eligible":True})]) as choose:
+                groups,_=prior_rows(p,NOW)
+            self.assertEqual(groups["en.1"]["alternative_added"],1)
+            self.assertEqual(groups["en.1"]["alternative_source"]["qualified_before_date"],"2026-12-05")
+            self.assertEqual(choose.call_args.args[4],"2026-12-05")
