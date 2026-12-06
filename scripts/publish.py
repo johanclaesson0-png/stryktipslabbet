@@ -1186,6 +1186,8 @@ def main(test_now=None):
     publish_prospective(root / "data", dest / "data", now, verified_result_draws)
     from scripts.v46_v48_depth import publish as publish_depth
     publish_depth(root / "data", dest / "data", now)
+    from scripts.v49_v51_experiment import publish as publish_combined
+    publish_combined(root / "data", dest / "data", now, verified_result_draws)
     print("Publika filer:", [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()])
 
 

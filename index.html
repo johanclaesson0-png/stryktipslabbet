@@ -30,6 +30,32 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
 </head>
 <body><main>
 <header><div class="brand">STRYKTIPS<span>LABBET</span> ⚽</div><nav class="nav"><a href="./truppkoll.html" style="color:var(--mint);font-weight:800">Startelvor &amp; skador</a><a href="./infor-spelstopp.html" style="color:var(--mint);font-weight:800">Inför spelstopp · två modeller</a><a href="./v28-experiment.html" style="color:var(--mint);font-weight:800">Expertmodell · V25–V28</a><a href="./v24-expertbarometer.html" style="color:var(--mint);font-weight:800">Expertbarometer · V24</a><a href="./v23-matchanalys.html" style="color:var(--mint);font-weight:800">Matchanalys &amp; radpott · V23</a><a href="./v22-radoptimering.html" style="color:var(--mint);font-weight:800">Radoptimering · V22</a><a href="./spelvarde-och-spelformer.html" style="color:var(--mint);font-weight:800">Spelvärde & fler spel</a><a href="./spelarpaverkan.html" style="color:var(--mint);font-weight:800">Nyckelspelare · v17</a><a href="./marknad-och-form.html" style="color:var(--mint);font-weight:800">Odds & form · v13–14</a><a href="./datadjup.html" style="color:var(--mint);font-weight:800">Fem års data</a><a href="./spikvakt.html" style="color:var(--mint);font-weight:800">Spikvakten</a><a href="./spela-sjalv.html" style="color:var(--mint);font-weight:800">Spela själv · 100 kr</a><a href="./veckans-analys.html">Alla tips</a><a href="./fordjupning.html">Fördjupning</a><a href="./status.html">Uppdateringar</a></nav></header>
+<section id="v49-v51-experiment" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
+<h2>V49–V51 · xG, ligabelastning och kombinationsexperiment</h2>
+<p id="v51-status" role="status">Läser experimentrapport…</p>
+<div id="v51-content"></div>
+<script>
+(async()=>{
+ const s=document.getElementById("v51-status"),box=document.getElementById("v51-content");
+ function line(parent,t){const p=document.createElement("p");p.textContent=t;parent.append(p)}
+ const labels={xg:"xG-form",workload:"Ligabelastning",combined:"Kombinerad modell"};
+ try{
+ const res=await fetch("./data/v51/latest.json",{cache:"no-store"});if(!res.ok)throw Error();
+ const d=await res.json();if(d.schema!=="v49-v51-experiment-v1"||d.model_effect!==0)throw Error();
+ const states={recorded:"Förhandsarkiv återläst",closed_without_archive:"Stängd utan V51-arkiv",awaiting_window:"Inväntar förhandsfönster"};
+ s.textContent="Omgång "+d.draw_number+" · "+(states[d.archive_status]||d.archive_status)+". Experimentellt, ordinarie oddsmodell oförändrad.";
+ for(const a of d.research_coverage)line(box,a.league+" · "+a.verified_results+" korsgranskade matchresultat · "+a.teams_xg+" lag med fem sammanhängande xG-matcher · "+a.teams_load+" med verifierad senaste ligabelastning");
+ line(box,"Rättade förhandsarkiv: "+d.evaluation.settled+" · väntande: "+d.evaluation.pending+" · avvisade: "+d.evaluation.rejected+". Ligabelastning är inte total matchbelastning eller verklig vila.");
+ for(const [key,v] of Object.entries(d.evaluation.variants)){
+ line(box,labels[key]+": "+(v.metrics?v.metrics.matches+" testmatcher, "+v.metrics.adjusted_matches+" justerade; Brier odds "+v.metrics.market_brier.toFixed(5)+" / experiment "+v.metrics.candidate_brier.toFixed(5):"Inga rättade experiment ännu."));
+ }
+ if(d.frozen_matches.length){const el=document.createElement("details"),sum=document.createElement("summary");sum.textContent="Frysta experimentprognoser · 13 matcher";el.append(sum);
+ for(const m of d.frozen_matches)line(el,m.number+". "+m.home+" – "+m.away+" · "+Object.entries(m.predictions).map(([k,p])=>labels[k]+": "+p.map(v=>(v*100).toFixed(1)).join("/")).join(" · ")+" · odds: "+m.market_p.map(v=>(v*100).toFixed(1)).join("/"));
+ box.append(el)}
+ }catch(e){s.textContent="Ingen verifierad experimentrapport."}
+})();
+</script>
+</section>
 <section id="v46-v48-depth" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
 <h2>V46–V48 · Historiska odds, xG och engelska ligor</h2>
 <p id="v46-v48-status" role="status">Läser forskningsunderlag…</p>
