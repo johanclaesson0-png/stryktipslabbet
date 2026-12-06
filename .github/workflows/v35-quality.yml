@@ -24,6 +24,8 @@ jobs:
         run: python -m scripts.v46_v48_depth
       - name: V53 – provkör verklig cupkatalog
         run: python -m scripts.v53_cup_load
+      - name: V55 – provhämta verklig resultatkälla
+        run: python -m scripts.v55_results
       - name: Bygg webb utan API-nycklar
         run: python -m scripts.publish
       - name: Kontrollera statusrapport och startsida
@@ -114,5 +116,14 @@ jobs:
           print('V52 summary',json.dumps([{k:v for k,v in x.items() if k!='gaps'} for x in v52['leagues']],ensure_ascii=False))
           print('V53 summary',json.dumps(v53,ensure_ascii=False))
           print('V54 summary',json.dumps({k:{'teams':len(v),'complete_recent_form':sum(t['windows']['overall']['complete'] and t['windows']['overall']['fresh_21d'] for t in v),'complete_xg':sum(t['verified_recent_xg'] for t in v),'league_load':sum(t['league_load'] is not None for t in v)} for k,v in v54['leagues'].items()},ensure_ascii=False))
+          v55=json.loads((site/'data/v55/latest.json').read_text())
+          v56=json.loads((site/'data/v56/latest.json').read_text())
+          v57=json.loads((site/'data/v57/latest.json').read_text())
+          assert v55['schema']=='v55-results-review-v1' and v56['schema']=='v56-player-review-v1' and v57['schema']=='v57-match-comparison-v1'
+          assert all(x['model_effect']==0 for x in (v55,v56,v57))
+          assert 'v55-v57-review' in (site/'index.html').read_text()
+          print('V55 summary',json.dumps(v55,ensure_ascii=False))
+          print('V56 summary',json.dumps({k:v for k,v in v56.items() if k!='matches'},ensure_ascii=False))
+          print('V57 summary',json.dumps({k:v for k,v in v57.items() if k!='matches'},ensure_ascii=False))
           print('V35 statusrapport byggd och startsidan ansluten')
           PY
