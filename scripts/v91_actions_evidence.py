@@ -1,0 +1,51 @@
+"""V91: read actual Actions run metadata; never infer collector success from CI alone."""
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.request import Request, urlopen
+import json
+import os
+from scripts.collect import write_json
+from scripts.v35_quality import timestamp
+
+URL="https://api.github.com/repos/johanclaesson0-png/stryktipslabbet/actions/workflows/stryktipslabbet.yml/runs?per_page=50"
+
+def summarize(payload, now):
+    rows=[]
+    for run in payload.get("workflow_runs", []):
+        if not isinstance(run,dict) or type(run.get("id")) is not int:
+            continue
+        created=timestamp(run.get("created_at"))
+        started=timestamp(run.get("run_started_at"))
+        if not created or created>now:
+            continue
+        rows.append({"id":run["id"],"event":run.get("event"),"status":run.get("status"),
+                     "conclusion":run.get("conclusion"),"created_at":created.isoformat(),
+                     "started_at":started.isoformat() if started and created<=started<=now else None})
+    rows=list({r["id"]:r for r in rows}.values())
+    rows.sort(key=lambda r:r["created_at"],reverse=True)
+    scheduled=sorted(timestamp(r["created_at"]) for r in rows if r["event"]=="schedule")
+    gaps=[round((b-a).total_seconds()/60,1) for a,b in zip(scheduled,scheduled[1:])]
+    return {"schema":"v91-actions-evidence-v1","generated_at":now.isoformat(),
+            "status":"observed","runs":rows,"scheduled_runs":len(scheduled),
+            "max_observed_schedule_gap_minutes":max(gaps,default=None),
+            "warning":"Creation times of returned runs, not planned cron slots. No proof of missing runs outside this sample or of collector success.","model_effect":0}
+
+def publish(public, now, fetch=False):
+    report={"schema":"v91-actions-evidence-v1","generated_at":now.isoformat(),"status":"not_checked","runs":[],"model_effect":0}
+    if fetch:
+        try:
+            headers={"Accept":"application/vnd.github+json","User-Agent":"Stryktipslabbet"}
+            token=os.getenv("V91_ACTIONS_TOKEN")
+            if token:headers["Authorization"]="Bearer "+token
+            with urlopen(Request(URL,headers=headers),timeout=15) as res:
+                raw=res.read(2_000_001)
+                if len(raw)>2_000_000:raise ValueError("oversized")
+            payload=json.loads(raw)
+            if not isinstance(payload.get("workflow_runs"),list):raise ValueError("missing runs")
+            report=summarize(payload,datetime.now(timezone.utc))
+        except (OSError,ValueError,TypeError,AttributeError):
+            report["status"]="unavailable"
+    write_json(Path(public)/"v91"/"latest.json",report)
+
+if __name__=="__main__":
+    publish(Path(".site/data"),datetime.now(timezone.utc),fetch=True)

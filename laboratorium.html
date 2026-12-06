@@ -467,6 +467,31 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px;bor
 })();
 </script>
 </section></details>
+<section class="panel" id="v93-quality"><h2>V93 · Datakvalitet och drift</h2><p class="small">Skilda bevis för körningar, observationer och källunderlag. Ingen modelländring.</p>
+<div id="v93-content" aria-live="polite"></div><script>
+(async()=>{
+ const box=document.getElementById("v93-content");
+ const line=(parent,t)=>{const p=document.createElement("p");p.textContent=t;parent.append(p)};
+ const group=(title)=>{const d=document.createElement("details"),s=document.createElement("summary");s.textContent=title;d.append(s);box.append(d);return d};
+ const load=async(v,schema)=>{try{const r=await fetch("./data/v"+v+"/latest.json",{cache:"no-store"});if(!r.ok)return null;const d=await r.json();return d.schema===schema?d:null}catch{return null}};
+ const [a,b,c,e]=await Promise.all([load(88,"v88-observation-audit-v1"),load(90,"v90-coverage-inventory-v1"),load(91,"v91-actions-evidence-v1"),load(92,"v92-source-register-v1")]);
+ const priorities=group("Prioriterade åtgärder");priorities.open=true;
+ line(priorities,"P0 · Verifiera förhandsarkiv och jämför faktiska körningar med observationer.");
+ line(priorities,"P1 · Granska källrättigheter och komplettera färskt fotbollsunderlag.");
+ const runs=group("Faktiska schemakörningar");
+ if(c&&c.status==="observed"){
+ line(runs,"Schemalagda körningar i urvalet: "+c.scheduled_runs+" · största observerade intervall: "+(c.max_observed_schedule_gap_minutes??"okänt")+" min.");
+ line(runs,"Körningens status är inte ett bevis för lyckad datainsamling.");
+ for(const r of c.runs.slice(0,12)){const p=document.createElement("p"),l=document.createElement("a");l.href="https://github.com/johanclaesson0-png/stryktipslabbet/actions/runs/"+r.id;l.textContent=r.created_at+" · "+r.event+" · "+(r.conclusion||r.status);p.append(l);runs.append(p)}
+ }else line(runs,"Körningshistorik saknas eller är ännu inte kontrollerad.");
+ const archive=group("Observationer per spelform");
+ if(a){for(const [game,rows] of Object.entries(a.games)){line(archive,game+": "+rows.length+" arkiverade omgångar");for(const r of rows.slice(0,3))line(archive,"#"+r.draw_number+" · "+(r.distinct_observations??"okänt")+" observationer · i tidsfönstret: "+(r.window_observations??"okänt"))}line(archive,"Omgångar utan arkiv syns inte. Orsaken till en lucka måste kontrolleras.")}else line(archive,"Observationsrapport saknas.");
+ const cov=group("Fotbollsdata");
+ if(b){for(const r of b.team_and_form||[])line(cov,r.name+": "+r.detail);line(cov,"xG-lag med fem registrerade matcher: "+JSON.stringify(b.xg.teams_with_five_recent_xg));for(const r of b.english_results.leagues||[])line(cov,r.league+": "+(r.primary_matches??"okänt")+" primära matcher");for(const [k,v] of Object.entries(b.cup_coverage||{}))line(cov,k+": "+v.status+" · "+v.rows+" matcher")}else line(cov,"Datatäckning ännu okänd.");
+ const rights=group("Källor och rättigheter");
+ if(e){line(rights,"Granskad "+e.reviewed_on+" · "+e.scope);for(const r of e.sources){line(rights,r.name+" · "+r.license+" · "+r.action);if(r.url){const l=document.createElement("a");l.href=r.url;l.textContent="Källvillkor / dokumentation";rights.append(l)}}}else line(rights,"Källregister saknas.");
+})();
+</script></section>
 <section class="panel" id="project-audit"><h2>V85–V87 · Projektrevision</h2><p id="audit-status" role="status">Läser revision…</p><div id="audit-items"></div><script>
 (async()=>{const s=document.getElementById("audit-status"),box=document.getElementById("audit-items");function line(t){const p=document.createElement("p");p.textContent=t;box.append(p)}
 try{const r=await fetch("./data/v85/latest.json",{cache:"no-store"});if(!r.ok)throw Error();const d=await r.json();if(d.schema!=="v85-v87-project-audit-v1")throw Error();
@@ -478,4 +503,4 @@ line("Inventering av rapportfamiljer, inte en fullständig säkerhets- eller lic
 </script></section>
 <section class="panel"><h2>Fler analysverktyg</h2><div class="tips"><div class="tip"><a href="./truppkoll.html">Startelvor och skador</a></div><div class="tip"><a href="./infor-spelstopp.html">Inför spelstopp – två modeller</a></div><div class="tip"><a href="./spikvakt.html">Spikvakten</a></div><div class="tip"><a href="./spela-sjalv.html">Individuell analys · 100 kr</a></div><div class="tip"><a href="./status.html">Uppdateringar och driftstatus</a></div><div class="tip"><a href="./datadjup.html">Fem års data</a></div><div class="tip"><a href="./v19-beslutsstudio.html">Beslutsstudio V19</a></div><div class="tip"><a href="./v20-pottanalys.html">Pottanalys V20</a></div><div class="tip"><a href="./v21-verklig-pott.html">Verklig pott V21</a></div><div class="tip"><a href="./v22-radoptimering.html">Radoptimering V22</a></div><div class="tip"><a href="./v23-matchanalys.html">Matchanalys V23</a></div><div class="tip"><a href="./v24-expertbarometer.html">Expertbarometer V24</a></div><div class="tip"><a href="./v28-experiment.html">Expertmodell V25–V28</a></div><div class="tip"><a href="./marknad-och-form.html">Odds och form</a></div><div class="tip"><a href="./spelarpaverkan.html">Spelarstatistik</a></div><div class="tip"><a href="./manuell-spelarkoll.html">Manuell spelarkoll</a></div><div class="tip"><a href="./historiskt-api.html">Historiskt API</a></div><div class="tip"><a href="./spelvarde-och-spelformer.html">Spelvärde och spelformer</a></div><div class="tip"><a href="./fordjupning.html">Fördjupning</a></div></div></section>
 <p class="footer">Historiska resultat och forskningsmodeller. Inga garantier eller automatiska spel.</p></main>
-<script>function reveal(){const id=location.hash.slice(1);const target=document.getElementById(id);if(target){const parent=target.closest('.labgroup');if(parent)parent.open=true;target.scrollIntoView({block:'start'});}}window.addEventListener('hashchange',reveal);reveal();</script></body></html>
+<script>function reveal(){const id=location.hash.slice(1);const target=document.getElementById(id);if(target){const parent=target.closest('.labgroup');if(parent)parent.open=true;target.scrollIntoView({block:'start'});}}window.addEventListener('hashchange',reveal);window.addEventListener('pageshow',reveal);window.addEventListener('load',reveal);reveal();</script></body></html>

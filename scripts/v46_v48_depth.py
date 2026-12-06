@@ -103,10 +103,10 @@ def refresh(data,now):
         if last and now-last<timedelta(days=src["days"]):continue
         write_json(state,{"attempted_at":now.isoformat(),"status":"started"})
         try:
-            raw=fetch(src["url"]);rows,counts=parse_csv(raw,kind,now)
+            raw=fetch(src["url"]);completed=max(now,datetime.now(timezone.utc));rows,counts=parse_csv(raw,kind,completed)
             # Separate research cache; the source's declared licence and raw hash are retained.
             doc={"schema":SCHEMA,"kind":kind,"source":src,"license_url":LICENSE_URL,
-                 "fetched_at":now.isoformat(),"raw_sha256":hashlib.sha256(raw).hexdigest(),
+                 "fetched_at":completed.isoformat(),"raw_sha256":hashlib.sha256(raw).hexdigest(),
                  "input_counts":counts,"rows":rows}
             # Immutable normalized source version: rolling upstream snapshots can drop older matches.
             archive=Path(data)/"v46_v48"/"archive"/kind/(doc["raw_sha256"]+".json")
@@ -172,9 +172,9 @@ def refresh_schedules(data,now):
         write_json(state,{"attempted_at":now.isoformat(),"status":"started"})
         url=f"https://raw.githubusercontent.com/openfootball/england/master/{season}/{file}"
         try:
-            raw=fetch(url,250001);rows=parse_schedule(raw.decode("utf-8"),y,league)
+            raw=fetch(url,250001);completed=max(now,datetime.now(timezone.utc));rows=parse_schedule(raw.decode("utf-8"),y,league)
             write_json(path,{"schema":"v48-fixtures-v1","league":league,"season":season,"source":url,"license":"CC0 1.0",
-                            "fetched_at":now.isoformat(),"sha256":hashlib.sha256(raw).hexdigest(),"fixtures":rows})
+                            "fetched_at":completed.isoformat(),"sha256":hashlib.sha256(raw).hexdigest(),"fixtures":rows})
             write_json(state,{"attempted_at":now.isoformat(),"status":"ok","fixtures":len(rows)})
         except (OSError,ValueError,TypeError,KeyError,AttributeError) as e:
             write_json(state,{"attempted_at":now.isoformat(),"status":"failed","error":type(e).__name__+": "+str(e)[:160]})

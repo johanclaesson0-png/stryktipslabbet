@@ -42,7 +42,11 @@ try:
             assert page.locator(".labgroup").count()==3
             assert page.locator(".labgroup section").count()==17
             page.goto(url+"/laboratorium.html#v49-v51-experiment")
-            assert page.locator("#v49-v51-experiment").is_visible()
+            page.locator("#v49-v51-experiment").wait_for(state="visible",timeout=10000)
+            assert page.locator("#v49-v51-experiment").locator("xpath=ancestor::details[contains(@class,'labgroup')]").get_attribute("open") is not None
+            page.locator("#v93-quality").scroll_into_view_if_needed()
+            page.locator("#v93-quality summary").first.wait_for(state="visible")
+            assert page.locator("#v93-quality summary").count()==5
             fit()
             assert not errors,errors
             print(f"V85 {engine.name} {width}x{height}: title geometry, navigation and width OK")
