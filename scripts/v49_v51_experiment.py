@@ -129,7 +129,7 @@ def make(snap,groups,provenance,insights,moves,previous,now,diagnostic=False):
     if not diagnostic and (snap["draw_number"]<=DESIGN_END or not timedelta(minutes=30)<=close-now<=timedelta(hours=2) or now-obs>timedelta(minutes=60)):
         raise ValueError("outside fixed window")
     base=create_analysis(snap)
-    prior=[d for d in previous if d["draw"]!=snap["draw_number"] and timestamp(d["observed"])<obs and timestamp(d["result_seen"])<obs]
+    prior=[d for d in previous if d["draw"]!=snap["draw_number"] and timestamp(d["observed"])<timestamp(d["close"])<=timestamp(d["result_seen"])<obs]
     if len({d["draw"] for d in prior})!=len(prior):raise ValueError("duplicate training draw")
     weights={v:fit(prior,v) if len(prior)>=MIN_TRAIN_DRAWS else {} for v in ("form","indicators")}
     ff={r["number"]:r for r in features(base,insights,moves,now)}
@@ -166,12 +166,14 @@ def valid(doc,snap,now):
         if doc["draw_number"]<=DESIGN_END or doc["draw_number"]!=snap["draw_number"] or doc["source_snapshot_sha256"]!=snap["sha256"] or obs!=timestamp(snap["observed_at_utc"]) or close!=timestamp(snap["reg_close_time"]):return False
         if doc["xg_source"] and not timestamp(doc["xg_source"]["fetched_at"])<=obs:return False
         if any(not timestamp(s["fetched_at"])<=obs for s in doc["schedules"].values()):return False
-        if any(t["draw"]==doc["draw_number"] or not timestamp(t["result_seen"])<obs for t in doc["training"]):return False
+        if len({t["draw"] for t in doc["training"]})!=len(doc["training"]) or any(t["draw"]==doc["draw_number"] or not timestamp(t["result_seen"])<obs for t in doc["training"]):return False
         base=create_analysis(snap)
         if len(doc["matches"])!=13:return False
         for r,m in zip(doc["matches"],base["matches"]):
             if any(r[k]!=m[k] for k in ("number","home","away")) or r["market_p"]!=m["p"]:return False
             if len(r["learned"])!=2 or not all(valid_p(q) for q in r["learned"]):return False
+            if len(doc["training"])<MIN_TRAIN_DRAWS and any(q!=m["p"] for q in r["learned"]):return False
+            if (r["xg_home"] or r["xg_away"] or r["load_home"] or r["load_away"]) and (not doc["xg_source"] or r["league"] not in doc["schedules"]):return False
             if r["predictions"]!=predictions(m["p"],r["xg_home"],r["xg_away"],r["load_home"],r["load_away"],r["learned"]):return False
             if not all(valid_p(q) for q in r["predictions"].values()):return False
         return True
@@ -184,9 +186,9 @@ def freeze(public,data,now,clock=None):
     target=data/"v51"/"archive"/f"{n}.json"
     if target.exists():return False
     draws={int(f.stem) for f in (data/"results").glob("*.json") if f.stem.isdigit()}
-    groups,prov=prior_rows(data,obs)
-    prior=settled_records(data,obs,draws)
     try:
+        groups,prov=prior_rows(data,obs)
+        prior=settled_records(data,obs,draws)
         doc=make(snap,groups,prov,read(p/"match_insights"/f"{n}.json"),read(p/"market_moves"/f"{n}.json"),prior,now)
         completed=clock() if clock else now
         if completed<now or close-completed<timedelta(minutes=30) or not valid(doc,snap,completed):return False
