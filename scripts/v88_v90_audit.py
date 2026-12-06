@@ -79,12 +79,16 @@ def audit(data, public, now):
             "warning": "Archived observations only; absent files do not establish failed cron or provider. Draws without any archive are invisible. Internal gaps exclude the unobserved edges.",
             "model_effect": 0}
 
-def coverage(public, now):
+def coverage(public, now, data=None):
     public = Path(public)
     xg = read(public/"v47"/"latest.json")
     english = read(public/"v48"/"latest.json")
     quality = read(public/"v35"/"latest.json")
     rows = quality.get("rows", [])
+    cups = {}
+    if data is not None:
+        from scripts.v53_cup_load import observations
+        _, cups = observations(Path(data), now)
     return {"schema": "v90-coverage-inventory-v1", "generated_at": now.isoformat(),
             "draw_number": quality.get("draw_number"), "draw_phase": quality.get("phase"),
             "xg": {"source_time": xg.get("fetched_at"), "reported_leagues": xg.get("leagues", {}),
@@ -92,14 +96,14 @@ def coverage(public, now):
             "english_results": {"season": english.get("season"), "leagues": english.get("leagues", [])},
             "team_and_form": [r for r in rows if isinstance(r,dict) and r.get("name") in
                 ("Matchfakta", "Formmodell", "Truppunderlag V34", "API-Football")],
-            "cup_coverage": read(public/"v53"/"latest.json"),
+            "cup_coverage": cups,
             "warning": "Inventory of existing reports, not independent source verification. Empty or stale coverage is unknown; historical xG is not preclose evidence.",
             "model_effect": 0}
 
 def publish(data, public, now):
     public = Path(public)
     write_json(public/"v88"/"latest.json", audit(data, public, now))
-    write_json(public/"v90"/"latest.json", coverage(public, now))
+    write_json(public/"v90"/"latest.json", coverage(public, now, data))
 
 if __name__ == "__main__":
     publish(Path("data"), Path(".site/data"), datetime.now(timezone.utc))
