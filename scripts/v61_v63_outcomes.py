@@ -51,7 +51,7 @@ def variants(p,e):
     if target is not None:
         delta=max(-.025,min(.025,.15*(target-p[1])))
         new=p[1]+delta
-        qd=[p[0]*(1-new)/(1-p[1]),new,p[2]*(1-new)/(1-p[1])]
+        if delta:qd=[p[0]*(1-new)/(1-p[1]),new,p[2]*(1-new)/(1-p[1])]
     if e:
         h,a=e.get("home_strength"),e.get("away_strength")
         if h and a and h["rating"] is not None and a["rating"] is not None:
@@ -61,10 +61,11 @@ def variants(p,e):
             if hr is not None and ar is not None:target+=.10*(hr-ar)
             target=max(.001,min(1-p[1]-.001,target))
             shift=max(-.03,min(.03,.15*(target-p[0])))
-            if p[0]+shift>0 and p[2]-shift>0:qs=[p[0]+shift,p[1],p[2]-shift]
+            if shift and p[0]+shift>0 and p[2]-shift>0:qs=[p[0]+shift,p[1],p[2]-shift]
     qc=bound(p,[p[i]+(qd[i]-p[i])+(qs[i]-p[i]) for i in range(3)])
     # Exact baseline if neither factor contributes.
     if qd==p and qs==p:qc=p[:]
+    if not valid_p(qc):qc=p[:]
     return {"draw":qd,"direction":qs,"combined":qc}
 
 def exact_masks(ps,cost):
