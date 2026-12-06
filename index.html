@@ -39,6 +39,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px;bor
 <div id="status" class="status" role="status">Hämtar senaste tipsförslagen …</div>
 <section class="dashboard" aria-label="Omgångsstatus"><div><small>Omgång</small><strong id="dashDraw">—</strong><span id="dashPhase">Inväntar data</span></div><div><small>Officiellt spelstopp</small><strong id="dashClose">—</strong><span id="dashObs">Observation saknas</span></div><div><small>Datakvalitet</small><strong id="dashQuality">—</strong><span id="dashQualityDetail">Inväntar kontroll</span></div><div><small>Förhandsarkiv</small><strong id="dashArchives">—</strong><span id="dashArchiveDetail">Inväntar kontroll</span></div></section>
 <section class="panel quicklinks"><h2>Gå direkt till analysen</h2><div class="tips"><a class="tip" href="./matcher.html"><b>13 matcher</b><p>Odds, streck och matchfakta i en samlad vy.</p></a><a class="tip" href="./laboratorium.html#v73-v75-readiness"><b>Datastatus och arkiv</b><p>Kontrollera förhandsprognoser och informationsluckor.</p></a><a class="tip" href="./veckans-analys.html"><b>Historik och facit</b><p>Se tidigare kuponger och faktiska resultat.</p></a><a class="tip" href="./laboratorium.html"><b>Forskningslaboratorium</b><p>Alla experiment och modelljämförelser.</p></a></div></section>
+<section class="panel" id="round-brief"><h2>Omgångens granskningsöversikt</h2><p id="brief-status" role="status">Läser granskningsöversikt…</p><div id="brief-items"></div><details><summary>Hela observerade kuponghistoriken</summary><p id="history-status" role="status">Läser historik…</p><div id="history-items"></div></details><p class="small"><a href="./matcher.html">Matchrapporter</a> · <a href="./laboratorium.html#v73-v75-readiness">Arkiv och datakvalitet</a>. Granskningsprioritet gäller datakvalitet, inte speltips.</p></section>
 <section class="panel" id="round-changes"><h2>Förändringar sedan föregående observation</h2><p id="change-status" role="status">Läser förändringsrapport…</p><div id="change-items"></div><p class="small"><a href="./matcher.html">Öppna matchöversikten</a> · Förändring i procentenheter, inte en ny prognos.</p></section>
 <section class="panel"><h2>Senast verifierade facit</h2><p id="dashResult" role="status">Läser historik…</p><div id="dashSigns" class="result-signs"></div></section>
 <section style="margin-top:26px"><h2>Ordinarie modellanalyser</h2>
@@ -152,4 +153,28 @@ async function initDashboard(){
  el('dashResult').textContent='Inget verifierat facit kunde läsas i de senaste omgångarna.';
 }
 initDashboard();
+async function initRoundBrief(){
+ const get=async path=>{try{const r=await fetch('./data/'+path,{cache:'no-store'});return r.ok?await r.json():null}catch{return null}};
+ const [s,h,q,b]=await Promise.all(['latest.json','v82/latest.json','v83/latest.json','v84/latest.json'].map(get));
+ const now=Date.now();
+ const aligned=(x,schema)=>s?.schema==='stryktipslabbet-live-snapshot-v7'&&s.matches?.length===13&&x?.schema===schema&&x.draw_number===s.draw_number&&x.source_snapshot_sha256===s.sha256&&Date.parse(x.reg_close_time)===Date.parse(s.reg_close_time)&&Date.parse(x.observed_at)===Date.parse(s.observed_at_utc)&&Date.parse(x.generated_at)<=now&&now-Date.parse(x.generated_at)<=90*60000;
+ const line=(id,t)=>{const p=document.createElement('p');p.textContent=t;el(id).append(p)};
+ const pp=xs=>Array.isArray(xs)?xs.map(x=>(x>0?'+':'')+x.toFixed(1)).join(' / ')+' pp':'saknas';
+ const closed=s&&now>=Date.parse(s.reg_close_time);
+ if(aligned(h,'v82-observation-history-v1')){
+ const span=h.span_hours??0;el('history-status').textContent=(closed?'Historiska observationer · ':'')+h.observations+' sparade observationer över '+span.toFixed(1)+' timmar · '+(h.largest_gap_hours===null?'inget jämförbart intervall':'största mellanrum '+h.largest_gap_hours.toFixed(1)+' timmar')+'. Inte kontinuerlig täckning.';
+ if(h.state==='comparable'){for(const m of h.matches){line('history-items',m.number+'. '+m.home+' – '+m.away+' · oddsmodell '+pp(m.market_delta_pp)+' · streck '+pp(m.crowd_delta_pp)+' · observerat största streckintervall '+Math.max(...m.crowd_range_pp).toFixed(1)+' pp')}}
+ }else el('history-status').textContent='Ingen aktuell matchad historikrapport.';
+ if(closed){el('brief-status').textContent='Omgången är stängd. Ingen ny förhandsgranskning skapas.';return}
+ if(!aligned(b,'v84-round-brief-v1')||b.mode!=='current_preclose'||!aligned(q,'v83-review-queue-v1')){el('brief-status').textContent='Granskningsrapport saknas eller avviker från kupongen.';return}
+ const labels={blocked:'Blockerad',reviewed_with_gaps:'Granskad med luckor',reviewed:'Granskad'};
+ el('brief-status').textContent=(b.phase==='final_window'?'Slutrapport':'Löpande kontroll')+' · '+(labels[b.status]||'Okänd')+' · '+date(b.generated_at);
+ line('brief-items','Datakvalitet: '+(b.quality?.aligned_matches??0)+'/13 matchade · '+(b.quality?.complete_matches??0)+'/13 kompletta.');
+ line('brief-items','Förhandsarkiv: '+Object.entries(b.archive_families||{}).map(([k,v])=>k.toUpperCase()+' '+v.state+(v.remote==='verified_before_close'?' (återläst före stopp)':'')).join(' · '));
+ const gaps=q.matches.filter(m=>m.priority!=='reviewed');
+ line('brief-items',gaps.length+' matcher med kvarvarande granskningsbehov.');
+ for(const m of gaps){const d=document.createElement('details'),sum=document.createElement('summary');sum.textContent=m.number+'. '+m.home+' – '+m.away+' · '+m.gaps.length+' rapporterade luckor';d.append(sum);for(const g of m.gaps){const p=document.createElement('p');p.textContent=g;d.append(p)}const x=b.matches.find(z=>z.number===m.number);if(x?.critical_source_matched){for(const v of x.counter_evidence||[]){const p=document.createElement('p');p.textContent='Motargument: '+v.code+' ('+v.value+')';d.append(p)}}el('brief-items').append(d)}
+ const other=b.matches.filter(m=>m.counter_evidence?.length&&!gaps.some(g=>g.number===m.number));for(const m of other)line('brief-items',m.home+' – '+m.away+' · kritiska motargument: '+m.counter_evidence.map(x=>x.code+' ('+x.value+')').join(', '));
+}
+initRoundBrief().catch(()=>{el('brief-status').textContent='Granskningsrapport kunde inte läsas.';el('history-status').textContent='Historik kunde inte läsas.'});
 </script></body></html>

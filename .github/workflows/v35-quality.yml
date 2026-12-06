@@ -208,6 +208,18 @@ jobs:
           if v81['state']=='comparable': assert len(v81['matches'])==13
           print('V80 summary',json.dumps({k:v for k,v in v80.items() if k!='matches'},ensure_ascii=False))
           print('V81 summary',json.dumps(v81,ensure_ascii=False))
+          v82=json.loads((site/'data/v82/latest.json').read_text())
+          v83=json.loads((site/'data/v83/latest.json').read_text())
+          v84=json.loads((site/'data/v84/latest.json').read_text())
+          assert v82['schema']=='v82-observation-history-v1'
+          assert v83['schema']=='v83-review-queue-v1'
+          assert v84['schema']=='v84-round-brief-v1'
+          assert all(x['model_effect']==0 for x in (v82,v83,v84))
+          if v82['draw_number'] is not None: assert len(v82['matches'])==13
+          if v84['mode']=='closed': assert not v83['matches'] and not v84['matches']
+          print('V82 summary',json.dumps(v82,ensure_ascii=False))
+          print('V83 summary',json.dumps({k:v for k,v in v83.items() if k!='matches'},ensure_ascii=False))
+          print('V84 summary',json.dumps({k:v for k,v in v84.items() if k!='matches'},ensure_ascii=False))
           print('V35 statusrapport byggd och startsidan ansluten')
           PY
 

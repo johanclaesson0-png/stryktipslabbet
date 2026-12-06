@@ -181,6 +181,8 @@ jobs:
           name: v73-preclose-receipt-${{ github.run_id }}-${{ github.run_attempt }}
           path: .site/data/v73/latest.json
           retention-days: 90
+      - name: V84 – uppdatera slutrapport efter verklig arkivkontroll
+        run: python -m scripts.v82_v84_brief
       - name: Ladda upp Pages-artefakt
         uses: actions/upload-pages-artifact@v4
         with:
