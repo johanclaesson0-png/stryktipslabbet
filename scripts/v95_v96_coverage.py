@@ -67,6 +67,7 @@ def squad(public,now):
                          "absence_reports":len(s.get("absences") or []),"absence_conflicts":len(s.get("absence_conflicts") or []),
                          "normal_lineup_window_after_close":m.get("lineup_window_after_cutoff") is True})
     base.update(status="aligned_historical" if now>=close else "aligned_preclose",teams=rows,
+                source_snapshot_sha256=snap.get("sha256"),observed_at=obs.isoformat(),reg_close_time=close.isoformat(),
                 confirmed_teams=sum(r["lineup"]=="confirmed" for r in rows),
                 provider_listed_teams=sum(r["lineup"]=="provider_listed" for r in rows),
                 teams_with_absence_reports=sum(r["absence_reports"]>0 for r in rows))
