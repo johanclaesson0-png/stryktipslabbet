@@ -1,4 +1,6 @@
-# Stryktipslabbet 16.1
+# Stryktipslabbet
+
+**Aktuell utvecklingsöversikt:** [V100–V102 · helhetsrevision och färdplan till V150](docs/v100-v102-review-roadmap.md). V99 godkändes med 330 kodtester och 10 arbetsflöden. Testantalet är ett daterat resultat, inte ett löfte om nuvarande CI-status. Versionstexterna längre ned är historisk dokumentation. Topptipset och Europatipset har separata automatiska insamlare sedan V16.
 
 **Stryktipslabbet** är en svensk mobilanpassad analysapp för Stryktipset, anpassad till ett tipslag med 10 deltagare och ett budgettak på **1 800 kr per omgång**. Den lämnar aldrig in spel.
 
@@ -22,7 +24,7 @@ Om webbadressen inte fungerar än: öppna repositoryts **Settings → Pages → 
 - scripts/collect.py: tidsstämplad, läsande insamling av framtida Stryktipsomgångar och officiellt facit.
 - scripts/analyze.py: räknar fram sannolikheter från observerade odds, optimerar tre matematiska system under budgettaket, arkiverar varianter före spelstopp och rättar mot officiellt facit.
 - scripts/publish.py: bygger enbart validerad publik webbinformation och de senast arkiverade omgångarna.
-- tests/test_pipeline.py, tests/test_analysis.py, tests/test_solo.py och tests/test_spikvakt.py: 47 automatiserade testfall.
+- tests/test_pipeline.py, tests/test_analysis.py, tests/test_solo.py och tests/test_spikvakt.py: tidiga automatiserade testfall (historisk lista, inte komplett).
 - .github/workflows/stryktipslabbet.yml: bygg-, insamlings- och publiceringsflöde.
 - data/2024-2026-datatackning.csv och data/2024-2026-simulerade-system.csv: äldre experimentella backtests.
 
@@ -69,7 +71,7 @@ Webbadress: https://johanclaesson0-png.github.io/stryktipslabbet/spela-sjalv.htm
 
 Den nya personliga 100-kronorsvyn bygger automatiskt tre system från den **samma frysta förhandsobservationen** som lagets 1 800-kronorsförslag, men kostar högst 100 kr per matematiskt system (normalt 96 kr). De sparas i `data/personal/` och rättas separat efter officiellt resultat i `data/personal_settlements/`. Inga riktiga spel läggs.
 
-Jämförelsen med **105 äldre omgångar** från `data/2024-2026-elo-100kr-jamforelse.csv` bygger på en förenklad historisk Elo-modell, INTE på den nya oddsmodellen. Historiken är därför en illustration av risk, systemstorlek och träffsäkerhet – inte bevis för framtida överavkastning. Andra spel (Topptipset och Europatipset) länkas som möjliga alternativ, men har **ännu ingen separat automatisk datainhämtning** i Stryktipslabbet. Slutliga beslut och insatser görs på Svenska Spels webbplats.
+Jämförelsen med **105 äldre omgångar** från `data/2024-2026-elo-100kr-jamforelse.csv` bygger på en förenklad historisk Elo-modell, INTE på den nya oddsmodellen. Historiken är därför en illustration av risk, systemstorlek och träffsäkerhet – inte bevis för framtida överavkastning. Andra spel (Topptipset och Europatipset) länkas som möjliga alternativ, (historiskt läge före V16; senare fick de separata automatiska insamlare). Slutliga beslut och insatser görs på Svenska Spels webbplats.
 
 ## Spikvakten – nytt beslutsstöd i version 11
 

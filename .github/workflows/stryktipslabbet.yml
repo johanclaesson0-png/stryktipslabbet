@@ -192,6 +192,8 @@ jobs:
         env:
           V91_ACTIONS_TOKEN: ${{ github.token }}
         run: python -m scripts.v91_actions_evidence
+      - name: V100 – uppdatera revision efter faktiska driftkontroller
+        run: python -m scripts.v100_v102_review
       - name: Ladda upp Pages-artefakt
         uses: actions/upload-pages-artifact@v4
         with:

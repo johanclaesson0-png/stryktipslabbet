@@ -1228,6 +1228,8 @@ def main(test_now=None):
     publish_football_coverage(root / "data", dest / "data", now)
     from scripts.v97_v99_evidence import publish as publish_availability
     publish_availability(root / "data", dest / "data", now)
+    from scripts.v100_v102_review import publish as publish_project_review
+    publish_project_review(root, dest / "data", now)
     print("Publika filer:", [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()])
 
 
