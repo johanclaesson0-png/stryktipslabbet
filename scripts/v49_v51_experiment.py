@@ -27,7 +27,7 @@ def prior_rows(data,obs):
     """
     data=Path(data)
     doc=cache(data,"xg",obs);t=timestamp(doc.get("fetched_at"))
-    if not t or obs-t>timedelta(days=3):return {},None
+    if not t or obs-t>timedelta(days=3):doc={};t=None
     y=obs.year if obs.month>=7 else obs.year-1;season=f"{y}-{str(y+1)[-2:]}"
     cutoff=obs.date().isoformat()
     out={}
@@ -61,7 +61,7 @@ def prior_rows(data,obs):
         out[league]={"fixtures":fixtures,"due":due,"verified":rows,"known":known,"conflicts":conflicts,
                      "teams":{x for p in pairs for x in p},"schedule_sha256":sch.get("sha256"),
                      "schedule_fetched_at":st.isoformat()}
-    return out,{"raw_sha256":doc.get("raw_sha256"),"fetched_at":t.isoformat()}
+    return out,({"raw_sha256":doc.get("raw_sha256"),"fetched_at":t.isoformat()} if t else None)
 
 def team_form(group,name,day):
     scheduled=sorted([k for k in group["due"] if name in k[1:]],reverse=True)
@@ -173,7 +173,8 @@ def valid(doc,snap,now):
             if any(r[k]!=m[k] for k in ("number","home","away")) or r["market_p"]!=m["p"]:return False
             if len(r["learned"])!=2 or not all(valid_p(q) for q in r["learned"]):return False
             if len(doc["training"])<MIN_TRAIN_DRAWS and any(q!=m["p"] for q in r["learned"]):return False
-            if (r["xg_home"] or r["xg_away"] or r["load_home"] or r["load_away"]) and (not doc["xg_source"] or r["league"] not in doc["schedules"]):return False
+            if (r["xg_home"] or r["xg_away"]) and not doc["xg_source"]:return False
+            if (r["xg_home"] or r["xg_away"] or r["load_home"] or r["load_away"]) and r["league"] not in doc["schedules"]:return False
             if r["predictions"]!=predictions(m["p"],r["xg_home"],r["xg_away"],r["load_home"],r["load_away"],r["learned"]):return False
             if not all(valid_p(q) for q in r["predictions"].values()):return False
         return True
