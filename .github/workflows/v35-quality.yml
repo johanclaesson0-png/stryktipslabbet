@@ -68,5 +68,10 @@ jobs:
               assert len(cycle['matches'])==13 and cycle['model_effect']==0
               assert len(cycle['checkpoints'])==5
               print('V41',cycle['phase'],cycle['status'],[(x['phase'],x['state']) for x in cycle['checkpoints']],cycle['tasks'][-1])
+          validation=json.loads((site/'data/v42/latest.json').read_text())
+          assert validation['schema']=='v42-validation-v1' and validation['model_effect']==0
+          assert validation['matches']==13*validation['draws']
+          assert 'v42-validation' in (site/'index.html').read_text()
+          print('V42 summary',json.dumps(validation,ensure_ascii=False))
           print('V35 statusrapport byggd och startsidan ansluten')
           PY
