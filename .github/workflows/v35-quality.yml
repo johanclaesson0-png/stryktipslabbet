@@ -151,5 +151,13 @@ jobs:
               print('V64 summary',json.dumps({'draw':r['draw'],'observed_at':r['observed_at'],'balanced':r['balanced'],'metrics':r['replay']['metrics'],'systems':r['replay']['systems'],'matches':[{'number':m['number'],'p':m['market_p'],'q':m['predictions']['combined'],'league':m['league'],'actual':m['actual'],'evidence':m['evidence']} for m in r['replay']['matches']]},ensure_ascii=False))
           print('V65 summary',json.dumps(v65,ensure_ascii=False))
           print('V66 summary',json.dumps(v66,ensure_ascii=False))
+          v67=json.loads((site/'data/v67/latest.json').read_text())
+          v68=json.loads((site/'data/v68/latest.json').read_text())
+          v69=json.loads((site/'data/v69/latest.json').read_text())
+          assert v67['schema']=='v67-sensitivity-v1' and v68['schema']=='v68-stress-v1' and v69['schema']=='v69-allocation-history-v1'
+          assert all(x['model_effect']==0 for x in (v67,v68,v69))
+          assert 'v67-v69-sensitivity' in (site/'index.html').read_text()
+          print('V67 summary',json.dumps(v67['latest'],ensure_ascii=False))
+          print('V69 summary',json.dumps({'draws':v69['draws'],'totals':v69['totals']},ensure_ascii=False))
           print('V35 statusrapport byggd och startsidan ansluten')
           PY
