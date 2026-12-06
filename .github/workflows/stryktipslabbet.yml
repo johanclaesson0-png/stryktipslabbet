@@ -183,6 +183,8 @@ jobs:
           retention-days: 90
       - name: V84 – uppdatera slutrapport efter verklig arkivkontroll
         run: python -m scripts.v82_v84_brief
+      - name: V88/V90 – rapportera arkivluckor och datatäckning efter fjärrkontroll
+        run: python -m scripts.v88_v90_audit
       - name: Ladda upp Pages-artefakt
         uses: actions/upload-pages-artifact@v4
         with:
