@@ -41,7 +41,8 @@ def refresh(data,now):
             if res.geturl()!=URL:raise ValueError("redirect")
             raw=res.read(32_000_001)
             if len(raw)>32_000_000:raise ValueError("oversized")
-        d=parse(raw,now)
+        completed=datetime.now(timezone.utc)
+        d=parse(raw,completed)
         # Only current-season score facts, not raw database or rankings.
         write_json(folder/"candidate.json",d)
         write_json(state,{"attempted_at":now.isoformat(),"status":"ok","rows":len(d["rows"])})
