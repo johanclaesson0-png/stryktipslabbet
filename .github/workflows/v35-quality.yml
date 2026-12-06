@@ -159,5 +159,15 @@ jobs:
           assert 'v67-v69-sensitivity' in (site/'index.html').read_text()
           print('V67 summary',json.dumps(v67['latest'],ensure_ascii=False))
           print('V69 summary',json.dumps({'draws':v69['draws'],'totals':v69['totals']},ensure_ascii=False))
+          v70=json.loads((site/'data/v70/latest.json').read_text())
+          v71=json.loads((site/'data/v71/latest.json').read_text())
+          v72=json.loads((site/'data/v72/latest.json').read_text())
+          assert v70['schema']=='v70-coverage-distribution-v1' and v71['schema']=='v71-information-gaps-v1' and v72['schema']=='v72-error-priorities-v1'
+          assert all(x['model_effect']==0 for x in (v70,v71,v72))
+          assert v72['matches']==13*v72['draws']
+          assert 'v70-v72-evidence' in (site/'index.html').read_text()
+          print('V70 summary',json.dumps(v70,ensure_ascii=False))
+          print('V71 summary',json.dumps(v71,ensure_ascii=False))
+          print('V72 summary',json.dumps(v72,ensure_ascii=False))
           print('V35 statusrapport byggd och startsidan ansluten')
           PY
