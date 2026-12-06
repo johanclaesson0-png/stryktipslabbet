@@ -83,5 +83,18 @@ def build(source,now,verified_draws):
 
 def publish(source,public_data,now,verified_draws):
     d=build(source,now,verified_draws)
-    write_json(Path(public_data)/"v45"/"latest.json",d)
+    p=Path(public_data)
+    write_json(p/"v45"/"latest.json",d)
+    current=read(p/"latest.json")
+    n=current.get("draw_number")
+    frozen=read(Path(source)/"v44"/"archive"/f"{n}.json") if type(n) is int else {}
+    archive=match_snapshot(source,frozen,now) if frozen else None
+    status={"schema":"v44-archive-status-v1","draw_number":n,"generated_at":now.isoformat(),
+            "status":"recorded" if archive else "awaiting_window" if not frozen else "unverified",
+            "frozen_at":frozen.get("generated_at") if archive else None,
+            "training_draws":len(frozen["training"]) if archive else None,
+            "variant_status":frozen.get("status") if archive else None,"model_effect":0}
+    close=timestamp(current.get("reg_close_time"))
+    if not archive and not frozen and close and now>=close:status["status"]="closed_without_archive"
+    write_json(p/"v44"/"latest.json",status)
     return d
