@@ -26,519 +26,19 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
 .tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.tip{background:#101c2b;padding:14px;border-radius:10px;border:1px solid #27394d}.tip b{color:var(--text)}.tip p{font-size:13px;color:var(--muted);margin:6px 0 0}
 .footer{margin-top:25px;padding-top:20px;border-top:1px solid var(--stroke);font-size:12px;color:var(--muted)}
 @media(max-width:760px){main{padding:14px 13px 48px}.cards,.steps,.stats,.tips{grid-template-columns:1fr}.panel{padding:16px}.intro{padding:22px 0 5px}.lead{font-size:17px}.card p{min-height:unset}.match{grid-template-columns:28px 1fr 107px;gap:6px}.sign{width:28px}}
+
+.brand{text-decoration:none;color:var(--text)}.nav a[aria-current]{color:var(--mint);font-weight:800}.dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.dashboard>div{border:1px solid var(--stroke);border-radius:14px;padding:14px;background:var(--surface);min-width:0}.dashboard small,.dashboard span{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.dashboard strong{display:block;font-size:clamp(17px,3vw,23px);line-height:1.3;margin:5px 0;overflow-wrap:anywhere}.quicklinks a{text-decoration:none}.quicklinks a:hover{border-color:var(--mint)}.result-signs{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px}.result-signs span{text-align:center;background:var(--surface2);border:1px solid var(--stroke);border-radius:5px;padding:4px 0}.result-signs small{display:block;font-size:10px;color:var(--muted)}@media(min-width:850px){.dashboard{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:480px){.nav{gap:12px}.dashboard>div{padding:10px}.quicklinks .tips{grid-template-columns:repeat(2,minmax(0,1fr))}.quicklinks .tip{padding:10px}}
 </style>
 </head>
 <body><main>
-<header><div class="brand">STRYKTIPS<span>LABBET</span> ⚽</div><nav class="nav"><a href="./truppkoll.html" style="color:var(--mint);font-weight:800">Startelvor &amp; skador</a><a href="./infor-spelstopp.html" style="color:var(--mint);font-weight:800">Inför spelstopp · två modeller</a><a href="./v28-experiment.html" style="color:var(--mint);font-weight:800">Expertmodell · V25–V28</a><a href="./v24-expertbarometer.html" style="color:var(--mint);font-weight:800">Expertbarometer · V24</a><a href="./v23-matchanalys.html" style="color:var(--mint);font-weight:800">Matchanalys &amp; radpott · V23</a><a href="./v22-radoptimering.html" style="color:var(--mint);font-weight:800">Radoptimering · V22</a><a href="./spelvarde-och-spelformer.html" style="color:var(--mint);font-weight:800">Spelvärde & fler spel</a><a href="./spelarpaverkan.html" style="color:var(--mint);font-weight:800">Nyckelspelare · v17</a><a href="./marknad-och-form.html" style="color:var(--mint);font-weight:800">Odds & form · v13–14</a><a href="./datadjup.html" style="color:var(--mint);font-weight:800">Fem års data</a><a href="./spikvakt.html" style="color:var(--mint);font-weight:800">Spikvakten</a><a href="./spela-sjalv.html" style="color:var(--mint);font-weight:800">Spela själv · 100 kr</a><a href="./veckans-analys.html">Alla tips</a><a href="./fordjupning.html">Fördjupning</a><a href="./status.html">Uppdateringar</a></nav></header>
-<section id="v73-v75-readiness" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
-<h2>V73–V75 · Förhandsarkiv, omgångskvalitet och veckoutvärdering</h2>
-<p id="v75-status" role="status">Läser driftstatus…</p><div id="v75-content"></div>
-<script>
-(async()=>{
- const s=document.getElementById("v75-status"),box=document.getElementById("v75-content");
- function line(p,t){const e=document.createElement("p");e.textContent=t;p.append(e)}
- function detail(p,t){const e=document.createElement("details"),x=document.createElement("summary");x.textContent=t;e.append(x);p.append(e);return e}
- const states={valid:"Giltigt arkiv",not_applicable:"Ej tillämplig, före experimentstart",not_due:"Inväntar fönster",due:"Arkivering ska ske",missed_window:"Missat tidsfönster",invalid:"Ogiltigt arkiv"};
- const remote={not_checked:"Ej fjärrkontrollerat",verified_before_close:"Återläst från GitHub före stopp",verified_after_close:"Återläst efter stopp",mismatch:"Filer avviker",not_found_or_unavailable:"Ej återläst"};
- try{
- const [a,b,c]=await Promise.all([73,74,75].map(v=>fetch("./data/v"+v+"/latest.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
- if(a.schema!=="v73-archive-integrity-v1"||b.schema!=="v74-round-readiness-v1"||c.schema!=="v75-weekly-evaluation-v1")throw Error();
- s.textContent="Omgång "+(a.draw_number||"saknas")+" · "+({closed:"Stängd",blocked:"Granskning blockerad",reviewed_with_gaps:"Granskad med luckor",reviewed:"Granskad"})[b.status]+". Ordinarie modell oförändrad.";
- const ar=detail(box,"V73 · Arkivkontroll");
- for(const [k,v] of Object.entries(a.families)){line(ar,k.toUpperCase()+" · "+(states[v.state]||v.state)+" · "+(remote[v.remote]||v.remote));if(v.frozen_at)line(ar,"Fryst "+v.frozen_at+" · justerade matcher: "+Object.entries(v.adjusted).map(([k,n])=>k+" "+n).join(", "))}
- if(a.remote_commit)line(ar,"Återläst commit "+a.remote_commit);
- if(a.run_id&&/^\d+$/.test(a.run_id)){const l=document.createElement("a");l.href="https://github.com/johanclaesson0-png/stryktipslabbet/actions/runs/"+a.run_id;l.textContent="Körning och eventuell förhandskvittens";ar.append(l)}
- const q=detail(box,"V74 · Datakvalitet");
- if(b.status!=="closed"){line(q,"Marknadsgrund "+(b.market_ready?"godkänd":"ej godkänd")+" · granskade matcher "+(b.aligned_matches||0)+"/13 · komplett "+(b.complete_matches||0)+"/13");for(const m of b.matches)line(q,m.number+". "+m.home+" – "+m.away+" · "+(m.complete?"komplett":m.gaps.join(" · ")||"ofullständig"))}else line(q,"Stängd omgång. Ingen ny förhandsgranskning.");
- const w=detail(box,"V75 · Veckoutvärdering");
- line(w,"Aktuell ISO-vecka "+c.current_week+" · väntande familjearkiv "+c.pending_family_archives+" · avvisade "+c.rejected_family_archives);
- if(!c.weeks.length)line(w,"Inga rättade, giltiga förhandsarkiv ännu.");
- for(const v of c.weeks){const d=detail(w,v.week+" · "+v.settled_draws+" omgångar · "+v.shared_snapshot_draws+" med gemensam observation för alla tre familjer");for(const [k,m] of Object.entries(v.metrics)){line(d,k+" · "+m.all.adjusted_matches+"/"+m.all.matches+" justerade · Brier "+m.all.market_brier.toFixed(5)+" / "+m.all.candidate_brier.toFixed(5));if(m.adjusted_only)line(d,"Endast justerade: "+m.adjusted_only.market_brier.toFixed(5)+" / "+m.adjusted_only.candidate_brier.toFixed(5))}}
- line(w,c.warning);
- }catch(e){s.textContent="V73–V75 saknas eller är ogiltig."}
-})();
-</script>
-</section>
-<section id="v70-v72-evidence" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
-<h2>V70–V72 · Rättfördelning, informationsluckor och felmönster</h2>
-<p id="v72-status" role="status">Läser evidensrapport…</p><div id="v72-content"></div>
-<script>
-(async()=>{
- const s=document.getElementById("v72-status"),box=document.getElementById("v72-content");
- const labels={form:"Form",movement:"Oddsrörelse",experts:"Expertunderlag",team_news:"Trupp och startelvor",h2h:"Inbördes möten",quality_review:"Tidsfryst kvalitetsgranskning",other:"Övrigt"};
- function line(p,t){const e=document.createElement("p");e.textContent=t;p.append(e)}
- function detail(p,t){const e=document.createElement("details"),x=document.createElement("summary");x.textContent=t;e.append(x);p.append(e);return e}
- try{
- const [a,b,c]=await Promise.all([70,71,72].map(v=>fetch("./data/v"+v+"/latest.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
- if(a.schema!=="v70-coverage-distribution-v1"||b.schema!=="v71-information-gaps-v1"||c.schema!=="v72-error-priorities-v1")throw Error();
- s.textContent=c.draws+" verifierade historiska omgångar · "+c.matches+" matcher · inga nya ordinarie modellvikter.";
- if(a.latest){const d=detail(box,"V70 · Omgång "+a.latest.draw);
- for(const [k,v] of Object.entries(a.latest.budgets)){
- line(d,"Budgettak "+k+" · "+v.cost+" rader · bästa rad i facit "+v.actual_best+" rätt");
- for(const n of [10,11,12,13])line(d,"Minst "+n+" rätt: "+(100*v.best_at_least[n]).toFixed(2)+" % · förväntat antal rader med exakt "+n+": "+v.expected_rows_exact[n].toFixed(3)+" · faktiska rader "+v.actual_rows[n]);
- }line(d,a.warning)}
- const g=detail(box,"V71 · Informationsluckor och känslighet");
- if(b.latest)for(const m of b.latest.matches)line(g,m.home+" – "+m.away+" · "+(m.first_grid_pp===null?"ingen strikt ändring upp till 10 pp":m.first_grid_pp+" pp")+(m.covered?" · täckt":" · ej täckt")+" · "+m.gap_categories.map(x=>labels[x]||x).join(", "));
- for(const [k,v] of Object.entries(b.groups))line(g,labels[k]+" · lucka rapporterad i "+v.reported_gap.matches+" matcher · "+v.reported_gap.uncovered+" ej täckta · "+v.reported_gap.near_boundary+" nära gräns");
- line(g,b.warning);
- const e=detail(box,"V72 · Historiska felmönster");
- for(const [k,v] of Object.entries(c.errors.outcomes))line(e,k+" · faktiskt "+v.actual+" · marknadens förväntade "+v.expected.toFixed(2)+" · Brier "+(v.binary_brier===null?"saknas":v.binary_brier.toFixed(4)));
- for(const [k,v] of Object.entries(c.errors.favorites))line(e,"Favorit "+k+" · "+v.misses+"/"+v.n+" missar · förväntat "+v.expected_misses.toFixed(2));
- for(const mode of ["prospective","retrospective"]){const d=detail(e,mode==="prospective"?"Verkliga förhandsarkiv":"Historiska replaytester");for(const m of c.models.filter(x=>x.mode===mode))line(d,m.version+" "+m.name+" · "+m.adjusted_matches+"/"+m.matches+" justerade · "+m.state);}
- line(e,c.warning);line(e,"Prioritet: verifiera faktiska förhandsarkiv, mät justeringstäckning, komplettera verifierade källluckor, granska parade utfallsfel.");
- }catch(e){s.textContent="V70–V72 saknas eller är ogiltig."}
-})();
-</script>
-</section>
-<section id="v67-v69-sensitivity" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
-<h2>V67–V69 · Systemkänslighet och historiska stresstester</h2>
-<p id="v69-status" role="status">Läser forskningsrapport…</p><div id="v69-content"></div>
-<script>
-(async()=>{
- const s=document.getElementById("v69-status"),box=document.getElementById("v69-content");
- const labels={nominal:"Ordinarie sannolikheter",uniform_3pp:"Stress ±3 pp",gap_scenario_5pp:"Stress ±5 pp vid luckor"};
- function line(p,t){const e=document.createElement("p");e.textContent=t;p.append(e)}
- function detail(p,t){const e=document.createElement("details"),x=document.createElement("summary");x.textContent=t;e.append(x);p.append(e);return e}
- try{
- const [a,b,c]=await Promise.all([67,68,69].map(v=>fetch("./data/v"+v+"/latest.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
- if(a.schema!=="v67-sensitivity-v1"||b.schema!=="v68-stress-v1"||c.schema!=="v69-allocation-history-v1")throw Error();
- s.textContent="Historiska experiment · "+c.draws+" verifierade omgångar · ingen ändring av ordinarie modell.";
- if(a.latest){const r=a.latest;
- for(const [budget,x] of Object.entries(r.budgets)){const d=detail(box,"Omgång "+r.draw+" · budgettak "+budget+" · "+x.cost+" rader");
- line(d,a.warning);
- for(const m of x.sensitivity){const f=r.matches[m.number-1];line(d,f.home+" – "+f.away+" · "+m.selected_count+" tecken · "+(m.first_grid_pp===null?"ingen strikt ändring upp till 10 pp":"första strikt ändrade matchval vid "+m.first_grid_pp+" pp"))}
- for(const [k,v] of Object.entries(x.strategies))line(d,labels[k]+" · "+v.changed_matches+" ändrade matcher · "+v.max_correct+" rätt · stressad täckning "+(100*v.stress_p13).toFixed(3)+" %");
- }}
- for(const [budget,rs] of Object.entries(c.totals)){const d=detail(box,"Historisk jämförelse · budgettak "+budget);
- for(const [k,v] of Object.entries(rs))line(d,labels[k]+" · "+v.draws_with_changed_system+" ändrade omgångar · hypotetisk kostnad "+v.cost+" · utdelning "+v.hypothetical_paid+" kr · snitt bästa rad "+(v.mean_max_correct===null?"saknas":v.mean_max_correct.toFixed(2)));
- }
- line(box,b.warning);line(box,c.warning);
- }catch(e){s.textContent="V67–V69 saknas eller är ogiltig."}
-})();
-</script>
-</section>
-<section id="v64-v66-review" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
-<h2>V64–V66 · Spikgranskning, faktorkombinationer och modellregister</h2>
-<p id="v66-status" role="status">Läser granskningsrapport…</p><div id="v66-content"></div>
-<script>
-(async()=>{
- const s=document.getElementById("v66-status"),box=document.getElementById("v66-content");
- function line(parent,t){const p=document.createElement("p");p.textContent=t;parent.append(p)}
- function detail(parent,t){const e=document.createElement("details"),x=document.createElement("summary");x.textContent=t;e.append(x);parent.append(e);return e}
- try{
- const [a,b,c]=await Promise.all([64,65,66].map(v=>fetch("./data/v"+v+"/latest.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
- if(a.schema!=="v64-spike-review-v1"||b.schema!=="v65-combination-audit-v1"||c.schema!=="v66-model-register-v1")throw Error();
- s.textContent="Oförändrad ordinarie modell · separata historiska och prospektiva experiment.";
- function spike(p,m){const d=detail(p,m.number+". "+m.home+" – "+m.away+" · valt "+m.selected+(m.actual?" · facit "+m.actual:""));
- line(d,"Marknadsrisk "+(100*m.miss_probability).toFixed(1)+" % · alternativ "+Object.entries(m.alternatives).map(([k,v])=>k+" "+(100*v).toFixed(1)+" %").join(", "));
- for(const f of [...m.market_indicators,...m.sporting_counter_indicators])line(d,f.detail);
- line(d,"Informationsluckor: "+(m.gaps.join(" · ")||"Inga identifierade inom täckningen"));}
- if(a.live_spikes.length){const d=detail(box,"Aktuella spikar – granskningsunderlag");for(const m of a.live_spikes)spike(d,m)}
- if(a.latest_settled){const r=a.latest_settled,d=detail(box,"Senast rättade omgång "+r.draw+" · "+r.balanced.max_correct+" rätt");
- line(d,"Låst observation "+r.observed_at+" · facit "+r.outcome);
- for(const m of r.spikes)spike(d,m);
- line(d,r.replay.warning);
- for(const [k,v] of Object.entries(r.replay.metrics))line(d,k+" · "+v.adjusted+" ändrade sannolikheter · Brier "+v.market_brier.toFixed(5)+" / "+v.candidate_brier.toFixed(5));
- for(const [k,v] of Object.entries(r.replay.systems))line(d,"Budgettak "+k+" · samma kostnad "+v.cost+" · rätt "+v.market_correct+" / "+v.candidate_correct+" · hypotetisk utdelning "+v.market_paid+" / "+v.candidate_paid);
- for(const m of r.replay.matches)line(d,m.number+". "+m.home+" – "+m.away+" · odds "+m.market_p.map(x=>(100*x).toFixed(1)).join("/")+" · replay "+m.predictions.combined.map(x=>(100*x).toFixed(1)).join("/")+" · facit "+m.actual);
- }
- const combos=detail(box,"V65 · faktorkombinationer ("+b.draws+" omgångar)");
- for(const [k,v] of Object.entries(b.combinations)){const m=v.positive;line(combos,k+" · "+m.matches+" matcher, "+m.misses+" missar; marknaden förväntade "+m.expected_misses.toFixed(2)+". "+v.coverage_note)}
- line(combos,b.warning);
- for(const mode of ["prospective","retrospective"]){const d=detail(box,mode==="prospective"?"V66 · faktiska förhandsarkiv":"V66 · historiska replaytester");
- for(const m of c.models.filter(x=>x.mode===mode))line(d,m.version+" "+m.name+" · "+m.matches+" testmatcher / "+m.adjusted_matches+" justerade · "+(m.market_brier===null?"inget testresultat":m.market_brier.toFixed(5)+" / "+m.candidate_brier.toFixed(5))+" · "+m.state);
- }
- line(box,c.warning);
- }catch(e){s.textContent="V64–V66 saknas eller är ogiltig."}
-})();
-</script>
-</section>
-<section id="v61-v63-outcomes" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
-<h2>V61–V63 · Kryss, riktning och likakostnadsexperiment</h2>
-<p id="v63-status" role="status">Läser experiment…</p><div id="v63-content"></div>
-<script>
-(async()=>{
- const s=document.getElementById("v63-status"),box=document.getElementById("v63-content");
- function line(t){const p=document.createElement("p");p.textContent=t;box.append(p)}
- const labels={draw:"Kryssmodell",direction:"Hemma-/bortamodell",combined:"Kombination"};
- try{
- const res=await fetch("./data/v63/latest.json",{cache:"no-store"});if(!res.ok)throw Error();
- const d=await res.json();if(d.schema!=="v61-v63-outcome-experiment-v1"||d.model_effect!==0)throw Error();
- const states={recorded:"Förhandsarkiv återläst",unverified:"Arkiv ej verifierat",closed_without_archive:"Stängd utan arkiv",awaiting_window:"Inväntar förhandsfönster"};
- s.textContent="Omgång "+d.draw_number+" · "+(states[d.archive_status]||d.archive_status)+". Oförändrad ordinarie modell.";
- for(const [k,v] of Object.entries(d.coverage))line(k+" · kvalificerad Elo: "+(v.rating_eligible?"ja":"nej")+" · kompletta hemmakryssfönster "+v.home_draw_teams+" · bortakryssfönster "+v.away_draw_teams);
- line("Rättade förhandsarkiv "+d.evaluation.settled+" · väntande "+d.evaluation.pending+" · avvisade "+d.evaluation.rejected+".");
- for(const [k,v] of Object.entries(d.evaluation.variants)){
- const m=v.metrics;line(labels[k]+": "+(m?m.matches+" testmatcher, "+m.adjusted_matches+" justerade · Brier odds "+m.market_brier.toFixed(5)+" / experiment "+m.candidate_brier.toFixed(5):"Inga rättade experiment ännu."));
- if(m)for(const [key,name] of [["draw","Kryss"],["home_upset","Hemmaskräll"],["away_upset","Bortaskräll"]]){const e=m[key];if(e&&e.n)line(name+" · "+e.n+" matcher · Brier "+e.market_brier.toFixed(5)+" / "+e.candidate_brier.toFixed(5))}
- }
- for(const [b,t] of Object.entries(d.evaluation.equal_cost))line("Budgettak "+b+" kr · identisk ackumulerad kostnad "+t.cost+" kr per alternativ · hypotetisk utdelning "+t.market_paid+" / "+t.candidate_paid+" kr.");
- line(d.warning);
- }catch(e){s.textContent="V61–V63-rapport saknas eller är ogiltig."}
-})();
-</script>
-</section>
-<section id="v58-v60-review" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
-<h2>V58–V60 · Datumavstämning, lagstyrka och kritisk matchgranskning</h2>
-<p id="v60-status" role="status">Läser evidens…</p><div id="v60-content"></div>
-<script>
-(async()=>{
- const s=document.getElementById("v60-status"),box=document.getElementById("v60-content");
- const labels={"en.1":"Premier League","en.2":"Championship"};
- const codes={elo_favorite_advantage:"Elo stöder favoriten",elo_opponent_advantage:"Elo stöder motståndaren",adjusted_form_favorite_advantage:"Motståndarjusterad form stöder favoriten",adjusted_form_opponent_advantage:"Motståndarjusterad form stöder motståndaren"};
- function line(p,t){const e=document.createElement("p");e.textContent=t;p.append(e)}
- function detail(p,t){const e=document.createElement("details"),x=document.createElement("summary");x.textContent=t;e.append(x);p.append(e);return e}
- try{
- const [a,b,c]=await Promise.all([58,59,60].map(v=>fetch("./data/v"+v+"/latest.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
- if(a.schema!=="v58-date-audit-v1"||b.schema!=="v59-strength-v1"||c.schema!=="v60-consolidated-v1"||c.model_effect!==0)throw Error();
- s.textContent="Aktuell forskningsdiagnos · "+(c.mode==="closed"?"stängd kupong, ingen förhandsanalys rekonstrueras.":c.mode==="current_preclose"?"aktuell kupong "+c.draw_number+".":"kupong saknas.");
- for(const l of a.leagues){const d=detail(box,(labels[l.league]||l.league)+" · "+l.known_results+"/"+l.due+" resultat · "+l.date_corrections.length+" datumavstämningar");
- line(d,l.crosschecked_xg+" korsgranskade xG-resultat · "+l.remaining_gaps.length+" kvarvarande matchluckor.");
- for(const m of l.date_corrections)line(d,m.home+" – "+m.away+" · "+m.scheduled_date+" → "+m.corroborated_date);
- }
- for(const [k,l] of Object.entries(b.leagues)){const d=detail(box,(labels[k]||k)+" · Elo, täckning "+(100*l.coverage).toFixed(1)+" %");
- line(d,l.warning);
- const teams=Object.entries(l.teams).sort((a,b)=>(b[1].rating??-1)-(a[1].rating??-1));
- for(const [name,v] of teams)line(d,name+" · "+(v.rating===null?"Elo ej kvalificerad":v.rating.toFixed(1))+" · "+v.played+" matcher · justerad form "+(v.recent_adjusted_form===null?"okänd":v.recent_adjusted_form.toFixed(3)));
- }
- for(const m of c.matches){const d=detail(box,m.number+". "+m.home+" – "+m.away);
- line(d,"Oddsbaserad risk att favorittecknet uteblir: "+(m.market_miss_probability*100).toFixed(1)+" % · kryss "+(m.market_draw_probability*100).toFixed(1)+" %.");
- line(d,"Stöd: "+(m.support.map(x=>(codes[x.code]||x.code)+" ("+x.value+")").join(" · ")||"Inget kvalificerat nytt stöd"));
- line(d,"Motargument: "+(m.counter_evidence.map(x=>(codes[x.code]||x.code)+" ("+x.value+")").join(" · ")||"Inga identifierade motargument i tillgängliga faktorer"));
- for(const f of m.descriptive_indicators)line(d,"Indikator: "+f.detail);
- line(d,"Luckor: "+(m.gaps.join(" · ")||"Inga identifierade inom kontrollerad täckning"));
- }
- }catch(e){s.textContent="V58–V60 saknas eller är ogiltig."}
-})();
-</script>
-</section>
-<section id="v55-v57-review" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
-<h2>V55–V57 · Resultatkällor, nyckelspelare och matchjämförelse</h2>
-<p id="v57-status" role="status">Läser matchgranskning…</p><div id="v57-content"></div>
-<script>
-(async()=>{
- const s=document.getElementById("v57-status"),box=document.getElementById("v57-content");
- const labels={"en.1":"Premier League","en.2":"Championship"};
- const gaps={exact_league_fixture_missing:"Entydig ligamatch saknas",recent_form_incomplete:"Aktuell form ofullständig",venue_form_incomplete:"Hemma/bortaform ofullständig",xg_incomplete:"xG ofullständigt",league_load_incomplete:"Ligabelastning ofullständig",player_stats_missing:"Spelarstatistik saknas",lineups_missing:"Startelvor saknas"};
- function line(p,t){const e=document.createElement("p");e.textContent=t;p.append(e)}
- function detail(p,t){const e=document.createElement("details"),x=document.createElement("summary");x.textContent=t;e.append(x);p.append(e);return e}
- try{
- const [r,p,m]=await Promise.all([55,56,57].map(v=>fetch("./data/v"+v+"/latest.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
- if(r.schema!=="v55-results-review-v1"||p.schema!=="v56-player-review-v1"||m.schema!=="v57-match-comparison-v1")throw Error();
- const a=document.createElement("a"),lic=document.createElement("a");a.href=r.source;a.textContent=r.credit;lic.href=r.license;lic.textContent="CC BY 4.0";box.append(a," · ",lic);
- for(const l of r.leagues)line(box,(labels[l.league]||l.league)+" · "+(l.added||0)+" nya resultat · "+(l.overlap||0)+" överlapp · "+(l.conflicts||0)+" konflikter · "+l.state);
- s.textContent="Omgång "+(m.draw_number||"saknas")+" · "+(m.mode==="closed"?"Stängd – inga förhandsprofiler rekonstrueras.":m.mode==="current_preclose"?"Aktuell jämförelse, ej fryst prognos.":"Ingen aktuell verifierad kupong.");
- line(box,"Spelarstatistik: "+(p.ranked_teams||0)+" lag · startelvor: "+(p.lineup_teams||0)+" lag. Okänd truppstatus är inte skadefri.");
- for(const v of m.matches){const d=detail(box,v.number+". "+v.home+" – "+v.away);
- line(d,"Marknad 1/X/2: "+v.market_p.map(x=>(100*x).toFixed(1)).join(" / ")+" %");
- for(const [label,c] of [["Total form",v.overall_comparison],["Hemma mot borta",v.venue_comparison]])line(d,label+": "+(c.differences?Object.entries(c.differences).map(([k,x])=>k+" "+(x>0?"+":"")+x).join(" · "):"otillräckligt underlag"));
- for(const side of ["home","away"]){const t=v.players[side];if(!t)continue;line(d,t.team+" · "+(t.key_players.length?t.key_players.map(p=>p.name+" ("+p.minutes+" min)").join(", "):"nyckelspelare ej verifierade"));if(t.lineup)line(d,"Startelva ("+t.lineup.status+"): "+t.lineup.players.join(", "));for(const a of t.reported_absences)line(d,a.player+" · "+a.status)}
- line(d,"Luckor: "+(v.gaps.map(k=>gaps[k]||k).join(", ")||"Inga identifierade inom kontrollerad täckning"));
- }
- }catch(e){s.textContent="V55–V57 saknas eller är ogiltig."}
-})();
-</script>
-</section>
-<section id="v52-v54-profiles" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
-<h2>V52–V54 · Resultatkomplettering, cuper och lagprofiler</h2>
-<p id="v54-status" role="status">Läser källkontroller…</p>
-<div id="v54-content"></div>
-<script>
-(async()=>{
- const s=document.getElementById("v54-status"),box=document.getElementById("v54-content");
- const labels={"en.1":"Premier League","en.2":"Championship",fa_cup:"FA-cupen",efl_cup:"Ligacupen",ucl:"Champions League",uel:"Europa League",uecl:"Conference League"};
- const issues={result_conflict:"Resultatkonflikt",result_missing:"Bekräftat resultat saknas",xg_record_missing:"xG-post saknas",xg_result_not_crosschecked:"xG-postens resultat ej korsgranskat",xg_value_missing:"xG-värde saknas"};
- function line(parent,t){const p=document.createElement("p");p.textContent=t;parent.append(p)}
- function details(parent,t){const el=document.createElement("details"),sum=document.createElement("summary");sum.textContent=t;el.append(sum);parent.append(el);return el}
- try{
- const [r,c,p]=await Promise.all([52,53,54].map(v=>fetch("./data/v"+v+"/latest.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
- if(r.schema!=="v52-result-reconciliation-v1"||c.schema!=="v53-cup-load-v1"||p.schema!=="v54-team-profiles-v1")throw Error();
- s.textContent="Aktuell forskningsdiagnos · inga ändrade modellvikter.";
- const credit=document.createElement("a");credit.href="https://www.openligadb.de";credit.textContent="OpenLigaDB";const lic=document.createElement("a");lic.href="https://opendatacommons.org/licenses/odbl/1-0/";lic.textContent="ODbL 1.0";box.append(credit," · ",lic);
- for(const l of r.leagues){
- const el=details(box,labels[l.league]+" · "+l.known_results+"/"+l.due+" resultat · "+(l.alternative_added+l.official_added)+" kompletterade");
- line(el,"OpenLigaDB: "+l.alternative_added+" nya resultat · Svenska Spel råfacit: "+l.official_added+" nya resultat.");line(el,l.crosschecked_xg+" korsgranskade xG-resultat · "+l.conflicts+" konflikter · "+l.recent_gaps+" luckor senaste 21 dagar.");
- for(const m of [...l.gaps].reverse())line(el,m.date+" · "+m.home+" – "+m.away+" · "+m.issues.map(x=>issues[x]||x).join(", "));
- }
- const cup=details(box,"Cup- och Europamatcher · "+c.observations+" observerade källposter");
- line(cup,c.warning);for(const [k,v] of Object.entries(c.coverage))line(cup,labels[k]+" · "+v.rows+" · "+(v.status==="observed_not_complete"?"Observerat, ej fullständig täckning":"Källa saknas eller för gammal"));
- for(const [k,teams] of Object.entries(p.leagues)){
- const el=details(box,labels[k]+" · "+teams.length+" lagprofiler");
- for(const t of teams){const d=details(el,t.team);for(const [key,w] of Object.entries(t.windows)){
- line(d,({overall:"Senaste fem",home:"Fem senaste hemma",away:"Fem senaste borta"})[key]+": "+w.confirmed+"/"+w.scheduled+" bekräftade · "+(w.complete?w.wins+" V / "+w.draws+" O / "+w.losses+" F · mål "+w.goals_for+"–"+w.goals_against+" · PPM "+w.points_per_match:"Otillräckligt resultatunderlag")+(w.xg!==null?" · xG "+w.xg+" / xGA "+w.xga+" · trend "+w.trend:" · xG ej komplett")+(w.fresh_21d?"":" · äldre eller okänd"));
- }
- line(d,t.league_load?"Ligamatcher 7/14 dagar: "+t.league_load.league_matches_7d+"/"+t.league_load.league_matches_14d:"Ligabelastning ej komplett");
- line(d,"Observerade cupmatcher 7/14 dagar: "+t.cup_load.observed_cup_7d+"/"+t.cup_load.observed_cup_14d+" · total belastning och verklig vila okänd");
- }}
- }catch(e){s.textContent="Ingen verifierad V52–V54-rapport."}
-})();
-</script>
-</section>
-<section id="v49-v51-experiment" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
-<h2>V49–V51 · xG, ligabelastning och kombinationsexperiment</h2>
-<p id="v51-status" role="status">Läser experimentrapport…</p>
-<div id="v51-content"></div>
-<script>
-(async()=>{
- const s=document.getElementById("v51-status"),box=document.getElementById("v51-content");
- function line(parent,t){const p=document.createElement("p");p.textContent=t;parent.append(p)}
- const labels={xg:"xG-form",workload:"Ligabelastning",combined:"Kombinerad modell"};
- try{
- const res=await fetch("./data/v51/latest.json",{cache:"no-store"});if(!res.ok)throw Error();
- const d=await res.json();if(d.schema!=="v49-v51-experiment-v1"||d.model_effect!==0)throw Error();
- const states={recorded:"Förhandsarkiv återläst",closed_without_archive:"Stängd utan V51-arkiv",awaiting_window:"Inväntar förhandsfönster"};
- s.textContent="Omgång "+d.draw_number+" · "+(states[d.archive_status]||d.archive_status)+". Experimentellt, ordinarie oddsmodell oförändrad.";
- for(const a of d.research_coverage)line(box,a.league+" · "+a.verified_results+" korsgranskade matchresultat · "+a.teams_xg+" lag med fem sammanhängande xG-matcher · "+a.teams_load+" med verifierad senaste ligabelastning");
- line(box,"Rättade förhandsarkiv: "+d.evaluation.settled+" · väntande: "+d.evaluation.pending+" · avvisade: "+d.evaluation.rejected+". Ligabelastning är inte total matchbelastning eller verklig vila.");
- for(const [key,v] of Object.entries(d.evaluation.variants)){
- line(box,labels[key]+": "+(v.metrics?v.metrics.matches+" testmatcher, "+v.metrics.adjusted_matches+" justerade; Brier odds "+v.metrics.market_brier.toFixed(5)+" / experiment "+v.metrics.candidate_brier.toFixed(5):"Inga rättade experiment ännu."));
- }
- if(d.frozen_matches.length){const el=document.createElement("details"),sum=document.createElement("summary");sum.textContent="Frysta experimentprognoser · 13 matcher";el.append(sum);
- for(const m of d.frozen_matches)line(el,m.number+". "+m.home+" – "+m.away+" · "+Object.entries(m.predictions).map(([k,p])=>labels[k]+": "+p.map(v=>(v*100).toFixed(1)).join("/")).join(" · ")+" · odds: "+m.market_p.map(v=>(v*100).toFixed(1)).join("/"));
- box.append(el)}
- }catch(e){s.textContent="Ingen verifierad experimentrapport."}
-})();
-</script>
-</section>
-<section id="v46-v48-depth" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
-<h2>V46–V48 · Historiska odds, xG och engelska ligor</h2>
-<p id="v46-v48-status" role="status">Läser forskningsunderlag…</p>
-<div id="v46-v48-sources"></div>
-<script>
-(async()=>{
- const status=document.getElementById("v46-v48-status"),box=document.getElementById("v46-v48-sources");
- const names={"en.1":"Premier League","en.2":"Championship","en.3":"League One","en.4":"League Two","en.5":"National League"};
- function line(parent,txt){const el=document.createElement("p");el.textContent=txt;parent.append(el)}
- function source(parent,d){const p=document.createElement("p"),a=document.createElement("a"),lic=document.createElement("a");a.href=d.source.reference;a.textContent=d.source.credit;lic.href=d.license_url;lic.textContent=d.source.license;p.append(a," · ",lic);parent.append(p)}
- try{
- const [o,x,e]=await Promise.all(["v46/latest.json","v47/latest.json","v48/latest.json"].map(p=>fetch("./data/"+p,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()})));
- if(o.schema!=="v46-odds-history-v1"||x.schema!=="v47-xg-history-v1"||e.schema!=="v48-english-audit-v1")throw Error();
- status.textContent=o.matches+" engelska matcher med externa odds · "+x.matches+" matcher i xG-källan. Separat forskningsdata; inte Svenska Spels frysta odds och ingen modelländring.";
- for(const [d,kind] of [[o,"odds"],[x,"xg"]]){
- const details=document.createElement("details"),s=document.createElement("summary");s.textContent=kind==="odds"?"V46 · Historiska bookmakerodds":"V47 · xG och xGA";details.append(s);source(details,d);
- line(details,d.warning);line(details,"Hämtad: "+(d.fetched_at?new Date(d.fetched_at).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm"}):"ingen verifierad hämtning"));
- for(const [k,v] of Object.entries(d.leagues)){line(details,(names[k]||k)+" · "+v.matches+" matcher · "+v.first+" – "+v.latest+" · "+(kind==="odds"?v.pre+" före avspark, "+v.closing+" stängningsodds":v.xg+" med xG, "+v.shots+" med skott"))}
- if(kind==="xg")for(const [k,teams] of Object.entries(d.research_team_form||{})){const group=document.createElement("details"),sum=document.createElement("summary");sum.textContent=(names[k]||k)+" · "+Object.keys(teams).length+" lag med fem registrerade xG-matcher";group.append(sum);for(const [t,f] of Object.entries(teams))line(group,t+" · xG "+f.xg+" / xGA "+f.xga+" · senaste "+f.latest);details.append(group)}
- box.append(details);
- }
- const d=document.createElement("details"),s=document.createElement("summary");s.textContent="V48 · Engelska ligor och resultatkonflikter";d.append(s);line(d,e.warning);
- for(const a of e.leagues){line(d,(names[a.league]||a.league)+" · primär "+a.primary_matches+" · kandidat "+a.candidate_matches+" · senaste "+(a.candidate_latest||"saknas")+" · "+a.crosschecked_results+" korsgranskade resultat · "+(a.fixture_count?a.missing_scheduled+" saknade schemamatcher":"fullständigt schema saknas")+" · "+(a.primary_conflicts+a.schedule_score_conflicts)+" källkonflikter. Ej produktionsgodkänd.");if(a.historical_primary_matches!==undefined)line(d,"Tidigare säsongers sparade ligamatcher: "+a.historical_primary_matches)}
- box.append(d);
- }catch(e){status.textContent="Forskningsdata saknas eller är ogiltig. Inga nya källor har godkänts."}
-})();
-</script>
-</section>
-<section id="v43-v45-evidence" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
-<h2>V43–V45 · Från historik till verkliga förhandstest</h2>
-<p id="v43-status" role="status">Läser evidensarkiv…</p>
-<div id="v43-leagues"></div><p id="v44-status"></p><div id="v45-results"></div>
-<script>
-(async()=>{
- const s=document.getElementById("v43-status"),l=document.getElementById("v43-leagues"),f=document.getElementById("v44-status"),r=document.getElementById("v45-results");
- try{
- const [i,a,e]=await Promise.all(["v43/latest.json","v44/latest.json","v45/latest.json"].map(p=>fetch("./data/"+p,{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
- if(i.schema!=="v43-evidence-inventory-v1"||a.schema!=="v44-archive-status-v1"||e.schema!=="v45-prospective-evaluation-v1")throw Error();
- s.textContent="Resultatarkiv: "+i.history_draws+" omgångar / "+i.history_matches+" matcher. Verkliga låsta odds: "+(i.counts.locked_odds_streck||0)+" omgångar; odds och verifierat facit: "+(i.counts.verified_settlement||0)+". xG ej integrerat.";
- for(const [name,v] of Object.entries(i.league_coverage)){
- const p=document.createElement("p");p.textContent=name+" · "+v.fresh_form_teams+"/"+v.teams+" färska lagobservationer · "+v.stale_teams+" gamla. Senaste registrerade liga, inte säker kupongtävling.";l.append(p)
- }
- const labels={recorded:"Förhandsarkiv återläst",awaiting_window:"Inväntar tidsfönster",closed_without_archive:"Stängd utan V44-arkiv",unverified:"Arkiv ej verifierat"};
- f.textContent="V44 · Omgång "+a.draw_number+": "+(labels[a.status]||a.status)+(a.frozen_at?" · "+new Date(a.frozen_at).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm"})+" · träningsomgångar "+a.training_draws+(a.variant_status==="baseline_only"?" · endast baslinje":" · experiment"):"");
- const p=document.createElement("p");p.textContent="V45 · "+e.settled_draws+" rättade förhandsarkiv, "+e.pending_draws+" inväntar facit, "+e.rejected_reports+" avvisade. "+e.warning;r.append(p);
- for(const [key,v] of Object.entries(e.variants)){
- const p=document.createElement("p");p.textContent=(key==="form"?"Form":"Indikatorer")+" · "+(v.metrics?v.metrics.matches+" testmatcher, "+v.metrics.adjusted_matches+" justerade. Brier odds "+v.metrics.market_brier.toFixed(5)+" / experiment "+v.metrics.candidate_brier.toFixed(5)+". Samma hypotetiska kostnad "+v.equal_cost_total+" kr per alternativ.":"Inga rättade verkliga förhandsprognoser ännu.")+" · "+(v.status==="manual_review_only"?"Manuell evidensgranskning krävs":"Otillräckligt evidensunderlag");r.append(p);
- }
- }catch(e){s.textContent="Evidensrapport saknas eller är ogiltig."}
-})();
-</script>
-</section>
-<section id="v42-validation" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
-<h2>V42 · Tillför våra faktorer något utöver oddsen?</h2>
-<p id="v42-status" role="status">Läser kronologisk validering…</p>
-<div id="v42-results"></div>
-<script>
-(async()=>{
- const s=document.getElementById("v42-status"),box=document.getElementById("v42-results");
- try{
- const res=await fetch("./data/v42/latest.json",{cache:"no-store"});if(!res.ok)throw Error();
- const d=await res.json();if(d.schema!=="v42-validation-v1"||d.model_effect!==0)throw Error();
- s.textContent=d.draws+" omgångar / "+d.matches+" matcher. Färsk motståndarjusterad form: "+d.coverage.adjusted_form_matches+" matcher. "+d.warning;
- for(const [key,v] of Object.entries(d.variants)){
- const title=document.createElement("h3");title.textContent=key==="form"?"Motståndarjusterad form":"Streckrörelse och inbördes historik";box.append(title);
- const p=document.createElement("p");
- if(!v.metrics){p.textContent="Otillräckligt träningsunderlag. "+v.warmup_draws+" omgångar i uppvärmning; minst "+d.min_training_draws+" tidigare rättade omgångar krävs."}
- else{p.textContent=v.metrics.matches+" testmatcher, "+v.metrics.adjusted_matches+" justerade. Brier (lägre bättre): odds "+v.metrics.market_brier.toFixed(5)+" / experiment "+v.metrics.candidate_brier.toFixed(5)+". Log loss: "+v.metrics.market_logloss.toFixed(5)+" / "+v.metrics.candidate_logloss.toFixed(5)+". Identisk systemkostnad: "+v.equal_cost_total+" kr per alternativ totalt; hypotetisk utdelning "+v.market_paid+" / "+v.candidate_paid+" kr."}
- box.append(p);
- if(v.metrics)for(const [k,l] of [["draw","Kryss"],["opponent_win","Motståndarseger"],["away_upset","Bortaskräll mot hemmafavorit"]]){
- const e=v.metrics[k];const row=document.createElement("p");row.textContent=l+" · "+e.n+" matcher · "+(e.n?"Brier odds "+e.market_brier.toFixed(5)+" / experiment "+e.candidate_brier.toFixed(5):"Inget underlag");box.append(row)
- }
- }
- }catch(e){s.textContent="Valideringsrapport saknas."}
-})();
-</script>
-</section>
-<section id="v41-cycle" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
-<h2>V41 · Veckans analysprocess</h2>
-<p id="v41-state" role="status">Läser veckostatus…</p>
-<div id="v41-steps"></div><div id="v41-tasks"></div><div id="v41-gaps"></div>
-<script>
-(async()=>{
- const s=document.getElementById("v41-state"),steps=document.getElementById("v41-steps"),tasks=document.getElementById("v41-tasks"),gaps=document.getElementById("v41-gaps");
- const labels={reviewed:"Granskad",reviewed_with_gaps:"Granskad med luckor",blocked:"Blockerad",settled:"Facit verifierat",waiting_result:"Inväntar facit",recorded:"Arkiverad",active:"Aktuell fas",missed:"Arkiv saknas",upcoming:"Kommande",ok:"Kontrollerad",incomplete:"Ofullständig",closed:"Stängd",waiting:"Inväntar",due:"Ska arkiveras",missing:"Saknas"};
- try{
- const [d,snap]=await Promise.all(["v41/latest.json","latest.json"].map(p=>fetch("./data/"+p,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()})));
- if(d.schema!=="v41-weekly-cycle-v1"||d.draw_number!==snap.draw_number||d.source_snapshot_sha256!==snap.sha256||d.matches.length!==13)throw Error();
- const generated=Date.parse(d.generated_at),close=Date.parse(d.reg_close_time),obs=Date.parse(d.observed_at),now=Date.now();
- if(![generated,close,obs].every(Number.isFinite)||generated>now+300000)throw Error();
- const stale=(now-generated)>90*60000||(now<close&&now-obs>(close-now>24*3600000?120:60)*60000);
- const changed=d.mode==="prospective"&&now>=close;
- s.textContent="Omgång "+d.draw_number+" · "+d.phase_label+" · "+(stale?"Inaktuell publicering – kontrollera drift":changed?"Spelstopp passerat – inväntar ny status":labels[d.status]||d.status)+" · "+d.complete_matches+"/13 helt granskade matcher. Byggd "+new Date(generated).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm"})+".";
- for(const k of d.checkpoints){const p=document.createElement("p");p.textContent=k.label+" · "+(labels[k.state]||k.state)+(k.recorded_status?" ("+(labels[k.recorded_status]||k.recorded_status)+")":"")+(k.recorded_at?" · "+new Date(k.recorded_at).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm"}):"");steps.append(p)}
- for(const k of d.tasks){const p=document.createElement("p");p.textContent=k.label+" · "+(labels[k.state]||k.state)+" – "+k.detail;tasks.append(p)}
- if(d.mode==="prospective"&&!changed){
- for(const m of d.matches.filter(m=>!m.complete)){const el=document.createElement("details"),sum=document.createElement("summary");sum.textContent=m.number+". "+m.home+" – "+m.away+" · "+m.gaps.length+" luckor";el.append(sum);for(const g of m.gaps){const p=document.createElement("p");p.textContent=g;el.append(p)}gaps.append(el)}
- }
- }catch(e){s.textContent="Ingen verifierad veckostatus. Granskningen är inte komplett."}
-})();
-</script>
-</section>
-<section id="v40-learning" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
-<h2>V40 · Vad lär vi oss av tidigare kuponger?</h2>
-<p id="v40-summary" role="status">Läser historisk granskning…</p>
-<div id="v40-indicators"></div><div id="v40-rounds"></div>
-<script>
-(async()=>{
- const summary=document.getElementById("v40-summary"),ind=document.getElementById("v40-indicators"),rounds=document.getElementById("v40-rounds");
- try{
- const res=await fetch("./data/v40/latest.json",{cache:"no-store"});if(!res.ok)throw Error();
- const d=await res.json();if(d.schema!=="v40-learning-v1"||d.mode!=="retrospective_exploratory")throw Error();
- summary.textContent=d.draws+" omgångar / "+d.matches+" matcher. "+d.failed_spikes.count+" missade spikar och "+d.successful_spikes.count+" lyckade. "+d.warning;
- for(const [code,m] of Object.entries(d.indicators)){
-  const p=document.createElement("p");p.textContent=code+" · "+m.misses+"/"+m.matches+" favoriter missade · marknaden väntade "+m.expected_misses.toFixed(1)+" · "+(m.sample_status==="small_sample"?"litet urval":"beskrivande");ind.append(p);
- }
- for(const r of [...d.rounds].reverse().slice(0,5)){
-  const el=document.createElement("details"),s=document.createElement("summary");
-  s.textContent="Omgång "+r.draw+" · "+r.balanced.max_correct+" rätt · "+r.balanced.cost+" kr insats · "+r.balanced.paid+" kr utdelning (hypotetisk)";el.append(s);
-  for(const m of r.rows.filter(m=>m.spike)){
-   const p=document.createElement("p");p.textContent=(m.covered?"Träff":"Miss")+" · "+m.home+" – "+m.away+" · "+m.selected+" / "+m.actual+" · "+m.flags.join(", ")+" · luckor: "+m.gaps.length;el.append(p);
-  }
-  rounds.append(el);
- }
- }catch(e){summary.textContent="Historisk granskning saknas."}
-})();
-</script>
-</section>
-<section id="v38-review" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
-<h2>V38 · Granskningsroller / V39 · Skrällradar</h2>
-<p id="v38-status" role="status">Läser granskningsrapport…</p>
-<div id="v38-list"></div><p id="v39-eval"></p>
-<script>
-(async()=>{
- const status=document.getElementById("v38-status"),list=document.getElementById("v38-list");
- try{
- const [r,s,e]=await Promise.all(["v38/latest.json","latest.json","v38/evaluation.json"].map(p=>fetch("./data/"+p,{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
- if(r.schema!=="v38-v39-review-v1"||r.draw_number!==s.draw_number||r.source_snapshot_sha256!==s.sha256||r.matches.length!==13)throw Error();
- status.textContent=(r.mode==="prospective"&&Date.now()<Date.parse(r.reg_close_time)?"Förhandsgranskning":"Stängd omgång / efterhandsdiagnos")+" · Regelbaserade roller, inte oberoende AI-agenter. Indikatorer är inte kalibrerade prognoser.";
- for(const m of r.matches){
- const d=document.createElement("details"),sum=document.createElement("summary");
- d.style.cssText="border:1px solid #536476;border-radius:8px;padding:9px;margin:6px 0";
- sum.textContent=m.number+". "+m.home+" – "+m.away+" · "+m.flags.length+" indikatorer · "+m.gaps.length+" luckor";d.append(sum);
- const p=document.createElement("p");p.textContent="Marknadens risk för att mest sannolika tecknet "+m.favorite+" uteblir: "+(m.market_miss_probability*100).toFixed(1)+" %. Kryss: "+(m.market_draw_probability*100).toFixed(1)+" %.";d.append(p);
- for(const role of m.roles){const h=document.createElement("strong"),n=document.createElement("p");h.textContent=role.role+" ("+role.source+")";n.textContent=role.observations.join(" · ");d.append(h,n)}
- list.append(d);
- }
- document.getElementById("v39-eval").textContent="Prospektivt rättade omgångar: "+e.draws+". "+(e.draws===0?"Inget validerat historiskt resultat ännu.":e.warning);
- }catch(e){status.textContent="Ingen verifierad granskningsrapport för aktuell kupong.";}
-})();
-</script>
-</section>
-<section id="v36-review" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
-<h2 style="margin:0 0 8px;font-size:1.15rem">Matchgranskning · V36/V37</h2>
-<p id="v36-meta" role="status">Kontrollerar matchinnehåll…</p>
-<div id="v36-rows"></div>
-<p style="font-size:.85rem;opacity:.85">Reservhistorik är ett urval av kupongmatcher, inte komplett ligaform. Kupongdatum är inte exakt matchdatum. En granskad fil betyder inte att prognosen är korrekt.</p>
-</section>
-<script>
-(async()=>{
- const meta=document.getElementById("v36-meta"),box=document.getElementById("v36-rows");
- try {
-  const [r,s]=await Promise.all([fetch("./data/v36/latest.json",{cache:"no-store"}),fetch("./data/latest.json",{cache:"no-store"})]);
-  if(!r.ok||!s.ok)throw Error();
-  const d=await r.json(), snap=await s.json();
-  if(d.schema!=="v36-v37-match-quality-v1"||d.draw_number!==snap.draw_number||d.source_snapshot_sha256!==snap.sha256||d.matches.length!==13)throw Error();
-  const closed=Date.now()>=Date.parse(d.reg_close_time);
-  meta.textContent="Omgång "+d.draw_number+" · "+d.league_ok_teams+"/26 lag med godkänd lagstatistik · "+d.complete_matches+"/13 helt granskade matcher · "+d.fallback_teams+" lag med reservhistorik vid lucka. "+(d.mode==="retrospective_diagnostic"?"Efterhandsdiagnos – inte förhandsprognos.":closed?"Spelstopp passerat.":"Datagrind: "+(d.complete_matches===13?"komplett":"komplettering krävs"));
-  if(Array.isArray(d.alternative_sources)){
-   const h=document.createElement("details"),s=document.createElement("summary");
-   s.textContent="Alternativ resultatkälla · kontroll per liga";h.append(s);
-   for(const a of d.alternative_sources){
-    const p=document.createElement("p");p.textContent=a.league+" · "+(a.eligible?"Godkänd ersättningskälla":"Inte godkänd")+" · "+(a.completed??"–")+"/"+(a.due??"–")+" avslutade historiska matcher · senaste "+(a.last_date||"saknas")+" · "+a.reason;h.append(p);
-   }
-   const p=document.createElement("p"),a=document.createElement("a"),lic=document.createElement("a");
-   a.href="https://www.openligadb.de";a.textContent="Data: OpenLigaDB";lic.href="https://opendatacommons.org/licenses/odbl/1-0/";lic.textContent="ODbL 1.0";p.append(a," · ",lic);h.append(p);box.append(h);
-  }
-  for(const m of d.matches){
-   const el=document.createElement("details");el.style.cssText="border:1px solid #536476;border-radius:8px;padding:9px;margin:6px 0";
-   const h=document.createElement("summary");h.textContent=m.number+". "+m.home.team+" – "+m.away.team+" · "+(m.state==="complete"?"Komplett":"Ofullständigt");
-   el.append(h);
-   for(const t of [m.home,m.away]){
-    const p=document.createElement("p");p.textContent=t.team+" · "+t.league_count+" källmatcher · senaste "+(t.league_last_date||"saknas")+" · "+t.fallback_count+" extra kupongposter";el.append(p);
-    for(const issue of t.issues){const li=document.createElement("div");li.textContent="⚠ "+issue;el.append(li)}
-    if(t.state!=="ok"&&t.fallback_last10.length){
-      const label=document.createElement("p");label.textContent="Reservkälla (kupongdatum; ej fullständig form):";el.append(label);
-      for(const row of t.fallback_last10){const line=document.createElement("div");line.textContent=row.date+" · "+row.opponent+" · "+row.gf+"–"+row.ga+" ("+row.venue+")"+(row.official_scheduled_kickoff?" · officiell planerad start "+new Date(row.official_scheduled_kickoff).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm"}):"");el.append(line);}
-    }
-   }
-   for(const issue of m.issues){const p=document.createElement("div");p.textContent="• "+issue;el.append(p);}
-   box.append(el);
-  }
- }catch(e){meta.textContent="Matchgranskning saknas eller avser fel kupong. Analysen är inte komplett.";}
-})();
-</script>
-<section id="v35-quality" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0;color:inherit" aria-labelledby="v35-heading">
-<h2 id="v35-heading" style="margin:0 0 8px;font-size:1.15rem">Datastatus · V35</h2>
-<p id="v35-meta" role="status">Kontrollerar publicerade data…</p>
-<div id="v35-rows" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px"></div>
-<p style="font-size:.85rem;opacity:.85">Täckning är inte ett mått på prognosernas kvalitet. <a href="./status.html">Mer om uppdateringar</a>.</p>
-</section>
-<script>
-(async()=>{
- const meta=document.getElementById("v35-meta"), box=document.getElementById("v35-rows");
- try {
-  const res=await fetch("./data/v35/latest.json",{cache:"no-store"});
-  if(!res.ok)throw Error("Status saknas");
-  const d=await res.json();
-  if(d.schema!=="v35-data-quality-v1"||!Array.isArray(d.rows))throw Error("Ogiltig status");
-  const now=Date.now(), built=Date.parse(d.generated_at), observed=Date.parse(d.observed_at), close=Date.parse(d.reg_close_time);
-  if(!Number.isFinite(built)||built>now+60000)throw Error("Ogiltig byggtid");
-  const closed=Number.isFinite(close)&&now>=close;
-  const stale=!closed&&Number.isFinite(observed)&&now-observed>d.stale_after_minutes*60000;
-  const oldBuild=!closed&&now-built>d.stale_after_minutes*60000;
-  const date=t=>Number.isFinite(t)?new Date(t).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm"}):"saknas";
-  meta.textContent=(d.draw_number?"Omgång "+d.draw_number:"Ingen verifierad kupong")+" · byggd "+date(built)+" · observation "+date(observed)+" · "+(closed?"spelstopp passerat":stale||oldBuild?"Varning: data eller bygge för gammalt":"Kontrollerat vid bygge");
-  const labels={ok:"OK vid bygge",partial:"Delvis",missing:"Saknas",mismatch:"Avvikelse",stale:"För gammalt",closed:"Stängd",configured:"Konfigurerad"};
-  for(const row of d.rows){
-   const tile=document.createElement("div");tile.style.cssText="border:1px solid #536476;border-radius:8px;padding:9px";
-   const h=document.createElement("strong"),detail=document.createElement("div");
-   const state=row.state==="ok"&&(stale||oldBuild)?"stale":row.state==="ok"&&closed?"closed":row.state;
-   h.textContent=row.name+" · "+(labels[state]||"Okänt");
-   detail.textContent=row.detail;detail.style.fontSize=".85rem";
-   tile.append(h,detail);box.append(tile);
-  }
- }catch(e){meta.textContent="Datastatus kunde inte verifieras. Kontrollera uppdateringar; anta inte att underlaget är aktuellt.";}
-})();
-</script>
-<section class="intro"><div class="eyebrow">För er som är 10 personer i tipslaget</div><h1>Vad ska vi tippa i helgen?</h1>
-<p class="lead">Här får ni tre färdiga förslag på hur ni kan välja tecken i Stryktipsets 13 matcher. Vi jämför dem innan ni bestämmer er.</p></section>
+<header><a class="brand" href="./index.html">STRYKTIPS<span>LABBET</span></a><nav class="nav" aria-label="Huvudnavigation"><a href="./index.html" aria-current="page">Översikt</a><a href="./matcher.html">Matcher</a><a href="./laboratorium.html">Laboratorium</a><a href="./veckans-analys.html">Historik</a></nav></header>
+<section class="intro"><div class="eyebrow">V76 · Omgångsöversikt</div><h1>Stryktipslabbet</h1><p class="lead">Veckans kupong, datakvalitet och analys på ett ställe.</p></section>
 <div id="status" class="status" role="status">Hämtar senaste tipsförslagen …</div>
-<div class="stats" id="stats"><div><small>Budget i laget</small><strong>1 800 kr</strong></div><div><small>Matcher varje omgång</small><strong>13</strong></div><div><small>Vår tur att tippa</small><strong>Ungefär var 10:e vecka</strong></div></div>
-<section class="panel"><h2>Så använder du sidan</h2><div class="steps">
-<div class="step"><b><span class="number">1</span>Välj ett förslag</b><span class="small">Vi visar tre sätt att välja tecken.</span></div>
-<div class="step"><b><span class="number">2</span>Titta på matcherna</b><span class="small">Se vilka matcher vi tror på och var vi garderar.</span></div>
-<div class="step"><b><span class="number">3</span>Kopiera till Svenska Spel</b><span class="small">Ni bestämmer själva om ni vill lämna in förslaget.</span></div>
-</div></section>
-<section style="margin-top:26px"><h2>Välj hur ni vill tippa</h2>
-<p class="muted">Alla förslag håller sig under 1 800 kr. Skillnaden ligger i vilka matcher vi garderar.</p><div class="cards" id="cards"></div>
+<section class="dashboard" aria-label="Omgångsstatus"><div><small>Omgång</small><strong id="dashDraw">—</strong><span id="dashPhase">Inväntar data</span></div><div><small>Officiellt spelstopp</small><strong id="dashClose">—</strong><span id="dashObs">Observation saknas</span></div><div><small>Datakvalitet</small><strong id="dashQuality">—</strong><span id="dashQualityDetail">Inväntar kontroll</span></div><div><small>Förhandsarkiv</small><strong id="dashArchives">—</strong><span id="dashArchiveDetail">Inväntar kontroll</span></div></section>
+<section class="panel quicklinks"><h2>Gå direkt till analysen</h2><div class="tips"><a class="tip" href="./matcher.html"><b>13 matcher</b><p>Odds, streck och matchfakta i en samlad vy.</p></a><a class="tip" href="./laboratorium.html#v73-v75-readiness"><b>Datastatus och arkiv</b><p>Kontrollera förhandsprognoser och informationsluckor.</p></a><a class="tip" href="./veckans-analys.html"><b>Historik och facit</b><p>Se tidigare kuponger och faktiska resultat.</p></a><a class="tip" href="./laboratorium.html"><b>Forskningslaboratorium</b><p>Alla experiment och modelljämförelser.</p></a></div></section>
+<section class="panel"><h2>Senast verifierade facit</h2><p id="dashResult" role="status">Läser historik…</p><div id="dashSigns" class="result-signs"></div></section>
+<section style="margin-top:26px"><h2>Ordinarie modellanalyser</h2>
+<p class="muted">Befintliga modeller inom det tidigare budgettaket 1 800 kr. Experimenten i laboratoriet ändrar inte dessa modeller.</p><div class="cards" id="cards"></div>
 </section>
 <section class="panel details" id="details"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h2 id="choiceTitle">Era tecken</h2><p id="choiceInfo" class="small"></p></div><button class="button" id="copy" type="button">Kopiera kupongen</button></div>
 <div id="matches"></div><p class="small">Grönmarkerat = ett tecken som ingår i förslaget. Flera gröna tecken i en match betyder att vi garderar den. Siffrorna är inte en garanti för ett visst resultat.</p>
@@ -610,4 +110,36 @@ async function init(){
  }catch(e){status('Det går inte att visa de senaste tipsen just nu. '+e.message+' Se Uppdateringar för status.')}
 }
 init();
+
+async function initDashboard(){
+ const get=async path=>{try{const r=await fetch('./data/'+path,{cache:'no-store'});return r.ok?await r.json():null}catch{return null}};
+ const [s,q,a]=await Promise.all([get('latest.json'),get('v74/latest.json'),get('v73/latest.json')]);
+ const good=s&&s.schema==='stryktipslabbet-live-snapshot-v7'&&Number.isInteger(s.draw_number)&&s.matches?.length===13&&Number.isFinite(Date.parse(s.reg_close_time))&&Number.isFinite(Date.parse(s.observed_at_utc))&&Date.parse(s.observed_at_utc)<Date.parse(s.reg_close_time)&&Date.parse(s.observed_at_utc)<=Date.now();
+ if(good){
+ const closed=Date.now()>=Date.parse(s.reg_close_time);
+ el('dashDraw').textContent=s.draw_number;el('dashPhase').textContent=closed?'Senast hämtade omgången är stängd':'Kupong öppen enligt spelstopp';
+ el('dashClose').textContent=date(s.reg_close_time);el('dashObs').textContent='Hämtat '+date(s.observed_at_utc);
+ const fresh=d=>d&&Number.isFinite(Date.parse(d.generated_at))&&Date.parse(d.generated_at)<=Date.now()&&Date.now()-Date.parse(d.generated_at)<=90*60000;
+ const aligned=d=>d?.draw_number===s.draw_number&&d.source_snapshot_sha256===s.sha256&&Date.parse(d.reg_close_time)===Date.parse(s.reg_close_time);
+ if(q?.schema==='v74-round-readiness-v1'&&aligned(q)&&fresh(q)){
+ const labels={blocked:'Blockerad',closed:'Stängd',reviewed_with_gaps:'Luckor',reviewed:'Granskad'};
+ el('dashQuality').textContent=closed?'Stängd':labels[q.status]||'Okänd';
+ el('dashQualityDetail').textContent=closed?'Ingen ny förhandsgranskning':(q.complete_matches??0)+'/13 kompletta · '+(q.aligned_matches??0)+'/13 matchade';
+ }else{el('dashQuality').textContent='Okänd';el('dashQualityDetail').textContent='Rapport saknas, är gammal eller avviker'}
+ if(a?.schema==='v73-archive-integrity-v1'&&aligned(a)&&fresh(a)){
+ const vals=Object.values(a.families||{});const valid=vals.filter(x=>x.state==='valid').length;const remote=vals.filter(x=>x.remote==='verified_before_close').length;
+ el('dashArchives').textContent=vals.length&&vals.every(x=>x.state==='not_applicable')?'Ej tillämpligt':valid+'/'+vals.length+' giltiga';
+ el('dashArchiveDetail').textContent=remote+' återlästa före stopp i senaste kontrollen';
+ }else{el('dashArchives').textContent='Okänt';el('dashArchiveDetail').textContent='Aktuell kontroll saknas'}
+ }
+ const manifest=await get('analysis-index.json');
+ if(manifest?.schema==='stryktipslabbet-public-analysis-index-v1'&&Array.isArray(manifest.draws)){
+ const candidates=manifest.draws.filter(x=>Number.isInteger(x.draw_number)).sort((a,b)=>b.draw_number-a.draw_number).slice(0,10);
+ for(const d of candidates){const res=await get('results/'+d.draw_number+'.json');if(res?.schema!=='stryktipslabbet-result-v7'||res.draw_number!==d.draw_number||!(/^[1X2]{13}$/).test(res.outcome)||!Number.isFinite(Date.parse(res.observed_at_utc))||Date.parse(res.observed_at_utc)>Date.now())continue;
+ el('dashResult').textContent='Omgång '+res.draw_number+' · officiellt facit · hämtat '+date(res.observed_at_utc);
+ for(const [i,t] of [...res.outcome].entries()){const e=document.createElement('span'),n=document.createElement('small');n.textContent=i+1;e.append(n,document.createTextNode(t));el('dashSigns').append(e)}return;
+ }}
+ el('dashResult').textContent='Inget verifierat facit kunde läsas i de senaste omgångarna.';
+}
+initDashboard();
 </script></body></html>
