@@ -1,0 +1,9 @@
+# V76–V78 – förenklad navigering
+
+V76 flyttar startsidans omgångsinformation först. Fyra statusfält: senast hämtade omgång, spelstopp och observationstid, V74-datakvalitet och V73-arkivstatus. Statusrapporter måste stämma mot kupongens hash, nummer och stopp samt vara högst 90 minuter gamla. Stängd kupong betecknas som historisk; senaste facit läses från de senaste tio posterna i den validerade publicerade analyslistan. Om inget facit återfinns visas det som saknat. Befintliga modellkort och kopieringskontroll behålls, utan ändrad modell eller budget.
+
+V77 matcher.html: kompakt lista över exakt 13 matcher från den publicerade snapshoten. Utfällbara odds, streck och matchad oddsmodell; källmatchning på kupongnummer, hash, observation, matchnummer och lag. Matchfakta och kritiska indikatorer endast från aktuella tidsmatchade V36/V38-rapporter före stopp. Filter för rapporterade informationsluckor. Stängd kupong visar historisk observation och officiellt facit om tillgängligt, aldrig ny förhandsanalys. Ingen ny systemoptimering.
+
+V78 laboratorium.html: samtliga 17 tidigare forskningspaneler flyttade utan ändring av deras beräkningar eller inline-script. Tre kategorier: drift/datakvalitet, modellutvärdering/felmönster, prognosmodeller/lagprofiler. Utfällbara grupper och fragmentlänkar som öppnar rätt grupp. Äldre analysverktyg finns kvar med länkar. Sidan laddar de befintliga forskningsrapporterna när laboratoriet öppnas; ingen ny datakälla eller modell.
+
+Publiceringslistan utökas explicit med två HTML-filer, inga nya rådata eller privata filer. Regressionstester kontrollerar alla panel-ID:n, unika ID:n, intern navigering och gamla modellkontroller. CI kör Node-syntaxkontroll av inline JavaScript i alla tre sidor. Visuell granskning i verklig iPhone-webbläsare ingår inte i dessa tester.
