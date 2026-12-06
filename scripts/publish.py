@@ -1213,6 +1213,8 @@ def main(test_now=None):
     publish_round(root / "data", dest / "data", now)
     from scripts.v82_v84_brief import publish as publish_brief
     publish_brief(root / "data", dest / "data", now)
+    from scripts.v85_v87_audit import publish as publish_audit
+    publish_audit(dest / "data", now)
     print("Publika filer:", [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()])
 
 
