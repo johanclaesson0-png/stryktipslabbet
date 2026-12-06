@@ -226,6 +226,6 @@ jobs:
       - name: V79 – installera webbläsartest
         run: |
           python -m pip install playwright==1.51.0
-          python -m playwright install --with-deps chromium
-      - name: V79 – testa den byggda webbplatsen i tre skärmbredder
+          python -m playwright install --with-deps chromium webkit
+      - name: V79 – testa rubriker och webbplats i Chromium och WebKit
         run: python -m scripts.v79_browser_smoke
