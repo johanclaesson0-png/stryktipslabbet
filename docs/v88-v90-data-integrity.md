@@ -1,0 +1,7 @@
+# V88–V90 – observationer och källunderlag
+
+- V88: sammanställer de tolv senaste arkiverade omgångarna per spelform, unika giltiga observationstider, interna luckor under sista dygnet och observationer inom 120–30 minuter före stopp. V73:s fjärrkvittens återges separat. Inga observationsfiler betyder inte bevis för uteblivna schemakörningar. Omgångar utan någon arkivkatalog är inte synliga. En verklig ny omgång med förhandskvittens för V44/V51/V63 behövs fortfarande.
+- V89: V46–V48 och V53 stämplar nya hämtningar tidigast när svaret är mottaget; försökstid förblir separat. Inga gamla filer eller prognoser skrivs om av ändringen. V55 hade redan sluttidsstämpling. Äldre arkiv kan ha starttid och får inte i efterhand påstås ha verifierad sluttid.
+- V90: sammanställer befintliga V35, V47, V48 och V53-mått för spelare/form, xG, engelska ligor och cupkällor. Saknad täckning är okänd, inte noll skador eller belastning. Ingen ny dataleverantör aktiveras; licens- och ursprungsgranskning av XG Mind, TipsAudit och andra tredjepartskällor kvarstår.
+- Efter V73:s fjärrkontroll publicerar huvudflödet data/v88/latest.json och data/v90/latest.json i Pages-artefakten. Detta är JSON-rapporter, ännu ingen ny mobilvy. Ingen ändring av modellvikter, insatser eller system.
+- Tester: nya regressionsfall för produkt, tidsgräns, dubbletter, observationsluckor och tomt underlag. Kör hela testsviten och verifiera faktisk Pages-publicering före godkännande.
