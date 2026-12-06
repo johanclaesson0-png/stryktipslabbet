@@ -1215,6 +1215,8 @@ def main(test_now=None):
     publish_brief(root / "data", dest / "data", now)
     from scripts.v85_v87_audit import publish as publish_audit
     publish_audit(dest / "data", now)
+    from scripts.v88_v90_audit import publish as publish_data_integrity
+    publish_data_integrity(root / "data", dest / "data", now)
     print("Publika filer:", [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()])
 
 
