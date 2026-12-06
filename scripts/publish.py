@@ -1188,18 +1188,21 @@ def main(test_now=None):
     publish_prospective(root / "data", dest / "data", now, verified_result_draws)
     from scripts.v46_v48_depth import publish as publish_depth
     publish_depth(root / "data", dest / "data", now)
+    # V86: one immutable-by-convention research input for this build only.
+    from scripts.v49_v51_experiment import prior_rows
+    research = prior_rows(root / "data", now)
     from scripts.v49_v51_experiment import publish as publish_combined
-    publish_combined(root / "data", dest / "data", now, verified_result_draws)
+    publish_combined(root / "data", dest / "data", now, verified_result_draws, research=research)
     from scripts.v52_v54_profiles import publish as publish_profiles
-    publish_profiles(root / "data", dest / "data", now)
+    publish_profiles(root / "data", dest / "data", now, research=research)
     from scripts.v56_v57_match_review import publish as publish_match_review
-    publish_match_review(root / "data", dest / "data", now)
+    publish_match_review(root / "data", dest / "data", now, research=research)
     from scripts.v58_v60_review import publish as publish_strength
-    publish_strength(root / "data", dest / "data", now)
+    publish_strength(root / "data", dest / "data", now, research=research)
     from scripts.v61_v63_outcomes import publish as publish_outcomes
-    publish_outcomes(root / "data", dest / "data", now, verified_result_draws)
+    publish_outcomes(root / "data", dest / "data", now, verified_result_draws, research=research)
     from scripts.v64_v66_review import publish as publish_register
-    publish_register(root / "data", dest / "data", now, verified_result_draws)
+    publish_register(root / "data", dest / "data", now, verified_result_draws, research=research)
     from scripts.v67_v69_sensitivity import publish as publish_sensitivity
     publish_sensitivity(root / "data", dest / "data", now, verified_result_draws)
     from scripts.v70_v72_evidence import publish as publish_evidence
