@@ -30,6 +30,35 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
 </head>
 <body><main>
 <header><div class="brand">STRYKTIPS<span>LABBET</span> ⚽</div><nav class="nav"><a href="./truppkoll.html" style="color:var(--mint);font-weight:800">Startelvor &amp; skador</a><a href="./infor-spelstopp.html" style="color:var(--mint);font-weight:800">Inför spelstopp · två modeller</a><a href="./v28-experiment.html" style="color:var(--mint);font-weight:800">Expertmodell · V25–V28</a><a href="./v24-expertbarometer.html" style="color:var(--mint);font-weight:800">Expertbarometer · V24</a><a href="./v23-matchanalys.html" style="color:var(--mint);font-weight:800">Matchanalys &amp; radpott · V23</a><a href="./v22-radoptimering.html" style="color:var(--mint);font-weight:800">Radoptimering · V22</a><a href="./spelvarde-och-spelformer.html" style="color:var(--mint);font-weight:800">Spelvärde & fler spel</a><a href="./spelarpaverkan.html" style="color:var(--mint);font-weight:800">Nyckelspelare · v17</a><a href="./marknad-och-form.html" style="color:var(--mint);font-weight:800">Odds & form · v13–14</a><a href="./datadjup.html" style="color:var(--mint);font-weight:800">Fem års data</a><a href="./spikvakt.html" style="color:var(--mint);font-weight:800">Spikvakten</a><a href="./spela-sjalv.html" style="color:var(--mint);font-weight:800">Spela själv · 100 kr</a><a href="./veckans-analys.html">Alla tips</a><a href="./fordjupning.html">Fördjupning</a><a href="./status.html">Uppdateringar</a></nav></header>
+<section id="v73-v75-readiness" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
+<h2>V73–V75 · Förhandsarkiv, omgångskvalitet och veckoutvärdering</h2>
+<p id="v75-status" role="status">Läser driftstatus…</p><div id="v75-content"></div>
+<script>
+(async()=>{
+ const s=document.getElementById("v75-status"),box=document.getElementById("v75-content");
+ function line(p,t){const e=document.createElement("p");e.textContent=t;p.append(e)}
+ function detail(p,t){const e=document.createElement("details"),x=document.createElement("summary");x.textContent=t;e.append(x);p.append(e);return e}
+ const states={valid:"Giltigt arkiv",not_applicable:"Ej tillämplig, före experimentstart",not_due:"Inväntar fönster",due:"Arkivering ska ske",missed_window:"Missat tidsfönster",invalid:"Ogiltigt arkiv"};
+ const remote={not_checked:"Ej fjärrkontrollerat",verified_before_close:"Återläst från GitHub före stopp",verified_after_close:"Återläst efter stopp",mismatch:"Filer avviker",not_found_or_unavailable:"Ej återläst"};
+ try{
+ const [a,b,c]=await Promise.all([73,74,75].map(v=>fetch("./data/v"+v+"/latest.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
+ if(a.schema!=="v73-archive-integrity-v1"||b.schema!=="v74-round-readiness-v1"||c.schema!=="v75-weekly-evaluation-v1")throw Error();
+ s.textContent="Omgång "+(a.draw_number||"saknas")+" · "+({closed:"Stängd",blocked:"Granskning blockerad",reviewed_with_gaps:"Granskad med luckor",reviewed:"Granskad"})[b.status]+". Ordinarie modell oförändrad.";
+ const ar=detail(box,"V73 · Arkivkontroll");
+ for(const [k,v] of Object.entries(a.families)){line(ar,k.toUpperCase()+" · "+(states[v.state]||v.state)+" · "+(remote[v.remote]||v.remote));if(v.frozen_at)line(ar,"Fryst "+v.frozen_at+" · justerade matcher: "+Object.entries(v.adjusted).map(([k,n])=>k+" "+n).join(", "))}
+ if(a.remote_commit)line(ar,"Återläst commit "+a.remote_commit);
+ if(a.run_id&&/^\d+$/.test(a.run_id)){const l=document.createElement("a");l.href="https://github.com/johanclaesson0-png/stryktipslabbet/actions/runs/"+a.run_id;l.textContent="Körning och eventuell förhandskvittens";ar.append(l)}
+ const q=detail(box,"V74 · Datakvalitet");
+ if(b.status!=="closed"){line(q,"Marknadsgrund "+(b.market_ready?"godkänd":"ej godkänd")+" · granskade matcher "+(b.aligned_matches||0)+"/13 · komplett "+(b.complete_matches||0)+"/13");for(const m of b.matches)line(q,m.number+". "+m.home+" – "+m.away+" · "+(m.complete?"komplett":m.gaps.join(" · ")||"ofullständig"))}else line(q,"Stängd omgång. Ingen ny förhandsgranskning.");
+ const w=detail(box,"V75 · Veckoutvärdering");
+ line(w,"Aktuell ISO-vecka "+c.current_week+" · väntande familjearkiv "+c.pending_family_archives+" · avvisade "+c.rejected_family_archives);
+ if(!c.weeks.length)line(w,"Inga rättade, giltiga förhandsarkiv ännu.");
+ for(const v of c.weeks){const d=detail(w,v.week+" · "+v.settled_draws+" omgångar · "+v.shared_snapshot_draws+" med gemensam observation för alla tre familjer");for(const [k,m] of Object.entries(v.metrics)){line(d,k+" · "+m.all.adjusted_matches+"/"+m.all.matches+" justerade · Brier "+m.all.market_brier.toFixed(5)+" / "+m.all.candidate_brier.toFixed(5));if(m.adjusted_only)line(d,"Endast justerade: "+m.adjusted_only.market_brier.toFixed(5)+" / "+m.adjusted_only.candidate_brier.toFixed(5))}}
+ line(w,c.warning);
+ }catch(e){s.textContent="V73–V75 saknas eller är ogiltig."}
+})();
+</script>
+</section>
 <section id="v70-v72-evidence" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
 <h2>V70–V72 · Rättfördelning, informationsluckor och felmönster</h2>
 <p id="v72-status" role="status">Läser evidensrapport…</p><div id="v72-content"></div>
