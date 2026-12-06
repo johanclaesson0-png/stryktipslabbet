@@ -520,6 +520,16 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px;bor
  line(past,"Lokala tidsfrysta rapporter, inte oberoende publiceringsbevis. Saknade uppgifter bevisar inte orsakssamband.");
 })();
 </script></section>
+<section class="panel" id="v100-review"><h2>V100–V102 · Helhetsrevision</h2><p><a href="https://github.com/johanclaesson0-png/stryktipslabbet/blob/main/docs/v100-v102-review-roadmap.md">Granskningsrapport och färdplan till V150</a></p><div id="v100-content" aria-live="polite"></div><script>
+(async()=>{const box=document.getElementById("v100-content"),line=(t)=>{const p=document.createElement("p");p.textContent=t;box.append(p)};
+try{const r=await fetch("./data/v100/latest.json",{cache:"no-store"});if(!r.ok)throw Error();const d=await r.json();if(d.schema!=="v100-v102-review-v1")throw Error();
+const e=d.evidence;line("Historiska resultatomgångar: "+(e.historical_result_draws??"okänt")+" · tidslåsta odds: "+(e.locked_odds_draws??"okänt")+" · verifierat rättade: "+(e.verified_settled_draws??"okänt"));
+line("Förhandsvarianter med rättade testmatcher: "+(e.variants_with_test_matches??"okänt")+" av "+(e.prospective_variants??"okänt")+" · med faktiskt justerade matcher: "+(e.variants_with_adjusted_matches??"okänt"));
+line("Inventerade filer: "+Object.entries(d.files).map(([k,v])=>k+" "+v).join(" · "));
+for(const p of d.priorities)line(p);
+line("Rapportförekomst är inte validering. Inga nya modellvikter.");
+}catch{line("Revisionens data ännu inte tillgängliga.")}})();
+</script></section>
 <section class="panel" id="project-audit"><h2>V85–V87 · Projektrevision</h2><p id="audit-status" role="status">Läser revision…</p><div id="audit-items"></div><script>
 (async()=>{const s=document.getElementById("audit-status"),box=document.getElementById("audit-items");function line(t){const p=document.createElement("p");p.textContent=t;box.append(p)}
 try{const r=await fetch("./data/v85/latest.json",{cache:"no-store"});if(!r.ok)throw Error();const d=await r.json();if(d.schema!=="v85-v87-project-audit-v1")throw Error();
