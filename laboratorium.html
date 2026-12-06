@@ -492,6 +492,20 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px;bor
  if(e){line(rights,"Granskad "+e.reviewed_on+" · "+e.scope);for(const r of e.sources){line(rights,r.name+" · "+r.license+" · "+r.action);if(r.url){const l=document.createElement("a");l.href=r.url;l.textContent="Källvillkor / dokumentation";rights.append(l)}}}else line(rights,"Källregister saknas.");
 })();
 </script></section>
+<section class="panel" id="v94-v96-coverage"><h2>V94–V96 · Fotbollsunderlag</h2><p class="small">Forskningsdata och dataluckor, inte nya prognoser.</p><p><a href="https://github.com/johanclaesson0-png/stryktipslabbet/blob/main/docs/v94-xg-provider-review.md">Granskning av alternativa xG-källor</a></p><div id="v96-content" aria-live="polite"></div><script>
+(async()=>{
+ const box=document.getElementById("v96-content");
+ const line=(parent,t)=>{const p=document.createElement("p");p.textContent=t;parent.append(p)};
+ const group=(title)=>{const d=document.createElement("details"),s=document.createElement("summary");s.textContent=title;d.append(s);box.append(d);return d};
+ const load=async(v,schema)=>{try{const r=await fetch("./data/v"+v+"/latest.json",{cache:"no-store"});if(!r.ok)return null;const d=await r.json();return d.schema===schema?d:null}catch{return null}};
+ const [a,b]=await Promise.all([load(95,"v95-championship-coverage-v1"),load(96,"v96-squad-evidence-v1")]);
+ const league=group("Championship · lagvis täckning");
+ if(a){line(league,a.season+" · "+(a.scheduled_teams??"okänt")+" lag i verifierat aktuellt schema.");for(const r of a.teams)line(league,r.team+" · "+r.primary_results+" resultat · "+r.candidate_xg_matches+" xG-matcher · senaste xG: "+(r.xg_latest_date??"saknas")+" · "+(r.xg_age_days??"okänt")+" dagar.");line(league,"En schemalagd match kan vara uppskjuten. xG-täckning är inte ett bevis för komplett eller tidsfryst data.")}else line(league,"Datatäckning ännu okänd.");
+ const squad=group("Spelarunderlag · verifierade tidpunkter");
+ if(b&&b.status!=="unknown"){line(squad,"Omgång "+b.draw_number+" · "+b.confirmed_teams+" bekräftade elvor · "+b.provider_listed_teams+" leverantörslistade · "+b.teams_with_absence_reports+" lag med frånvarorapport.");for(const r of b.teams)line(squad,r.team+" · elva: "+({confirmed:"bekräftad",provider_listed:"leverantörslistad",conflict:"konflikt",unknown:"okänd"}[r.lineup]||"okänd")+" · frånvarorapporter "+r.absence_reports+" · konflikter "+r.absence_conflicts+(r.normal_lineup_window_after_close?" · normalt elvfönster efter stopp":""))}else line(squad,"Ingen verifierad rapport för samma förhandsobservation.");
+ line(squad,"Saknad rapport betyder inte skadefritt lag.");
+})();
+</script></section>
 <section class="panel" id="project-audit"><h2>V85–V87 · Projektrevision</h2><p id="audit-status" role="status">Läser revision…</p><div id="audit-items"></div><script>
 (async()=>{const s=document.getElementById("audit-status"),box=document.getElementById("audit-items");function line(t){const p=document.createElement("p");p.textContent=t;box.append(p)}
 try{const r=await fetch("./data/v85/latest.json",{cache:"no-store"});if(!r.ok)throw Error();const d=await r.json();if(d.schema!=="v85-v87-project-audit-v1")throw Error();

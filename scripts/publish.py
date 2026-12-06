@@ -1224,6 +1224,8 @@ def main(test_now=None):
         target = dest / "data" / "v92" / "latest.json"
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(register, target)
+    from scripts.v95_v96_coverage import publish as publish_football_coverage
+    publish_football_coverage(root / "data", dest / "data", now)
     print("Publika filer:", [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()])
 
 
