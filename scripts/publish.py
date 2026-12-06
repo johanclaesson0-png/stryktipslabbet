@@ -1202,6 +1202,8 @@ def main(test_now=None):
     publish_sensitivity(root / "data", dest / "data", now, verified_result_draws)
     from scripts.v70_v72_evidence import publish as publish_evidence
     publish_evidence(root / "data", dest / "data", now, verified_result_draws)
+    from scripts.v73_v75_readiness import publish as publish_readiness
+    publish_readiness(root / "data", dest / "data", now, verified_result_draws)
     print("Publika filer:", [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()])
 
 

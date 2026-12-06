@@ -161,6 +161,26 @@ jobs:
               echo "::warning::Nya data kunde inte sparas i repositoryt i denna körning, men finns kvar i webbpubliceringen."
             fi
           fi
+      - name: V73 – kontrollera arkiv på faktiska GitHub main efter data-push
+        id: archive_receipt
+        run: |
+          python -m scripts.v73_v75_readiness
+          python - <<'PY'
+          import json,os
+          d=json.load(open('.site/data/v73/latest.json'))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('receipt='+str(any(x['remote']=='verified_before_close' for x in d['families'].values())).lower()+'\n')
+          for k,v in d['families'].items():
+              if v['state'] in ('invalid','missed_window') or v['state']=='valid' and v['remote'] not in ('verified_before_close','verified_after_close'):
+                  print('::warning::V73 '+k+' '+v['state']+' / '+v['remote'])
+          PY
+      - name: Bevara förhandskvittens från denna körning
+        if: steps.archive_receipt.outputs.receipt == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: v73-preclose-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .site/data/v73/latest.json
+          retention-days: 90
       - name: Ladda upp Pages-artefakt
         uses: actions/upload-pages-artifact@v4
         with:

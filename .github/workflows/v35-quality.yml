@@ -169,5 +169,14 @@ jobs:
           print('V70 summary',json.dumps(v70,ensure_ascii=False))
           print('V71 summary',json.dumps(v71,ensure_ascii=False))
           print('V72 summary',json.dumps(v72,ensure_ascii=False))
+          v73=json.loads((site/'data/v73/latest.json').read_text())
+          v74=json.loads((site/'data/v74/latest.json').read_text())
+          v75=json.loads((site/'data/v75/latest.json').read_text())
+          assert v73['schema']=='v73-archive-integrity-v1' and v74['schema']=='v74-round-readiness-v1' and v75['schema']=='v75-weekly-evaluation-v1'
+          assert all(x['model_effect']==0 for x in (v73,v74,v75))
+          assert 'v73-v75-readiness' in (site/'index.html').read_text()
+          print('V73 summary',json.dumps(v73,ensure_ascii=False))
+          print('V74 summary',json.dumps({k:v for k,v in v74.items() if k!='matches'},ensure_ascii=False))
+          print('V75 summary',json.dumps(v75,ensure_ascii=False))
           print('V35 statusrapport byggd och startsidan ansluten')
           PY
