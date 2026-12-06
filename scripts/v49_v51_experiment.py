@@ -55,9 +55,19 @@ def prior_rows(data,obs):
         # V52: the V37 alternative was selected for league form, but not
         # read here. Reuse its exact coverage/overlap gate, never its raw rows.
         from scripts.v37_alternative import choose,cache_path
-        selected,decision=choose(data,old.get("matches",[]) if ot and ot<=obs else [],season,league,cutoff,obs)
+        primary=old.get("matches",[]) if ot and ot<=obs else []
+        selected,decision=choose(data,primary,season,league,cutoff,obs)
+        alt=read(cache_path(data,season,league))
+        checked=timestamp(alt.get("checked_at_utc"))
+        qualification_cutoff=cutoff
+        # A previous complete source day may still supply individually
+        # matched results even when yesterday's new fixtures are not updated.
+        # This is NOT a current-day whole-league replacement.
+        if not decision.get("eligible") and checked and checked<=obs and checked.date().isoformat()<cutoff:
+            qualification_cutoff=checked.date().isoformat()
+            selected,decision=choose(data,primary,season,league,qualification_cutoff,obs)
         added=0
-        alt=read(cache_path(data,season,league)) if decision.get("eligible") else {}
+        if not decision.get("eligible"):alt={}
         for m in selected if decision.get("eligible") else []:
             k=(m["date"],team(m["home"]),team(m["away"]))
             if k not in due:continue
@@ -84,7 +94,8 @@ def prior_rows(data,obs):
                      "teams":{x for p in pairs for x in p},"schedule_sha256":sch.get("sha256"),
                      "schedule_fetched_at":st.isoformat(),"alternative_added":added,"official_added":official_added,"official_evidence":official_evidence,
                      "alternative_source":({"source":"OpenLigaDB","license":"ODbL-1.0",
-                       "url":alt.get("source_url"),"fetched_at":alt.get("fetched_at_utc"),"checked_at":alt.get("checked_at_utc")} if alt else None)}
+                       "url":alt.get("source_url"),"fetched_at":alt.get("fetched_at_utc"),"checked_at":alt.get("checked_at_utc"),
+                       "qualified_before_date":qualification_cutoff} if alt else None)}
     return out,({"raw_sha256":doc.get("raw_sha256"),"fetched_at":t.isoformat()} if t else None)
 
 def team_form(group,name,day):
