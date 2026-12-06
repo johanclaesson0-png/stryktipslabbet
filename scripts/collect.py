@@ -145,6 +145,11 @@ def choose_draw(doc, now):
     return min(options)[1]
 
 
+def collection_interval_minutes(close, now):
+    hours=(close-now).total_seconds()/3600
+    return 360 if hours>48 else 120 if hours>24 else 60 if hours>6 else 30
+
+
 def should_collect(latest, now):
     if not isinstance(latest, dict) or latest.get("schema") != LIVE_SCHEMA:
         return True
@@ -153,9 +158,7 @@ def should_collect(latest, now):
         observed = utc(latest["observed_at_utc"])
         if close <= now or observed > now:
             return True
-        hours = (close - now).total_seconds() / 3600
-        interval_h = 6 if hours > 48 else 2 if hours > 24 else 1 if hours > 6 else .5
-        return (now - observed).total_seconds() >= interval_h * 3600
+        return (now - observed).total_seconds() >= collection_interval_minutes(close,now) * 60
     except (ValueError, KeyError, TypeError):
         return True
 
@@ -168,13 +171,25 @@ def collect_draw(out, now):
         latest = None
     if not should_collect(latest, now):
         print("Aktuell observation är tillräckligt ny, hoppar över")
-        return
-    listing, _ = fetch("/draws")
-    n = choose_draw(listing, now)
+        return "throttled"
+    try:
+        listing, _ = fetch("/draws")
+    except (OSError,ValueError):
+        return "fetch_error"
+    try:
+        n = choose_draw(listing, now)
+    except ValueError as exc:
+        return "no_open_draw" if str(exc)=="Ingen öppen/kommande Stryktipsomgång" else "rejected"
     time.sleep(1)
-    rawdoc, original = fetch("/draws/" + str(n))
+    try:
+        rawdoc, original = fetch("/draws/" + str(n))
+    except (OSError,ValueError):
+        return "fetch_error"
     fetched = datetime.now(timezone.utc)
-    snap = parse_draw(rawdoc, n, fetched)
+    try:
+        snap = parse_draw(rawdoc, n, fetched)
+    except (ValueError,TypeError,KeyError,ArithmeticError):
+        return "rejected"
     h = sha256(original).hexdigest()
     snap["sha256"] = h
     name = fetched.strftime("%Y%m%dT%H%M%SZ") + "-" + h[:12] + ".json"
@@ -187,6 +202,7 @@ def collect_draw(out, now):
     write_json(sn, snap)
     write_json(path, snap)
     print("Sparade förhandsobservation för", n)
+    return "saved"
 
 
 def parse_result(doc, draw, observed):
@@ -265,13 +281,21 @@ def main():
     out = Path(opts.outdir)
     now = datetime.now(timezone.utc)
     try:
-        collect_draw(out, now)
+        state=collect_draw(out, now)
+        print("V106:",state)
     except Exception as exc:
+        state="error"
         print("Ingen ny godkänd kupongobservation:", type(exc).__name__, str(exc), file=sys.stderr)
     try:
-        collect_results(out, datetime.now(timezone.utc))
+        result_count=collect_results(out, datetime.now(timezone.utc))
     except Exception as exc:
+        result_count=None
         print("Ingen ny resultatobservation:", type(exc).__name__, str(exc), file=sys.stderr)
+    if __package__:
+        from scripts.v106_collection_log import record
+    else:
+        from v106_collection_log import record
+    record("stryktipset",now,state,results_saved=result_count,saved=int(state=="saved"))
 
 
 if __name__ == "__main__":
