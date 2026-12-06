@@ -82,6 +82,7 @@ def queue(snap,quality,report,now):
         gaps=list(a.get("gaps",[])) if a else ["quality_report_missing"]
         gaps+=list(b.get("gaps",[])) if b else ["match_report_missing"]
         if a and not (a.get("quality_aligned") and a.get("review_aligned")):gaps.append("source_alignment_incomplete")
+        if a and not a.get("complete") and not gaps:gaps.append("quality_coverage_incomplete")
         gaps=list(dict.fromkeys(gaps))
         # Operational triage only: missing reports before other source gaps.
         priority="source_check" if not a or not b or "source_alignment_incomplete" in gaps else "data_gap" if gaps or not a.get("complete") else "reviewed"
@@ -106,7 +107,7 @@ def brief(snap,hist,q,quality,match,archive,now):
     q_ok=same(q,snap,now,SCHEMA83) and len(index(q))==13 and q.get("mode")=="current_preclose"
     quality_ok=same(quality,snap,now,"v74-round-readiness-v1") and quality.get("status") in ("reviewed","reviewed_with_gaps") and quality.get("market_ready") is True
     hist_ok=same(hist,snap,now,SCHEMA82)
-    match_ok=aligned(match,snap,now,"v80-match-report-v1")
+    match_ok=aligned(match,snap,now,"v80-match-report-v1") and len(index(match))==13
     ar_ok=same(archive,snap,now,"v73-archive-integrity-v1",False)
     d["archive_families"]=archive.get("families",{}) if ar_ok else {}
     d["archive_remote_check"]=archive.get("remote_check") if ar_ok else "not_verified"
@@ -121,10 +122,14 @@ def brief(snap,hist,q,quality,match,archive,now):
                              "review_priority":a.get("priority","source_check"),"gaps":a.get("gaps",["review_queue_missing"]),
                              "counter_evidence":b.get("counter_evidence",[]),"critical_source_matched":bool(b)})
     local_ok=ar_ok and all(archive.get("families",{}).get(k,{}).get("state") in ("valid","not_due","due") for k in ("v44","v51","v63"))
-    receipt=ar_ok and all(archive.get("families",{}).get(k,{}).get("remote")=="verified_before_close" for k in ("v44","v51","v63"))
+    def verified_receipt(k):
+        row=archive.get("families",{}).get(k,{})
+        t=timestamp(row.get("remote_checked_at"))
+        return row.get("state")=="valid" and row.get("remote")=="verified_before_close" and t is not None and t<=now and t<close
+    receipt=ar_ok and all(verified_receipt(k) for k in ("v44","v51","v63"))
     d["all_archive_receipts_before_close"]=bool(receipt)
     limit=120 if remain>1440 else 60
-    d["status"]="blocked" if not quality_ok or not q_ok or not match_ok or age>limit else "reviewed_with_gaps" if q.get("status")!="reviewed" or not local_ok or not receipt else "reviewed"
+    d["status"]="blocked" if not quality_ok or not q_ok or not match_ok or not hist_ok or age>limit else "reviewed_with_gaps" if q.get("status")!="reviewed" or not local_ok or not receipt else "reviewed"
     d["warning"]="Current operational brief, not an immutable forecast. Remote receipts reflect only this check. No automatic model or system change."
     return d
 
