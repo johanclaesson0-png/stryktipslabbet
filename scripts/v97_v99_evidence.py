@@ -26,7 +26,8 @@ def build(public,now):
     qm={m.get("number"):m for m in q.get("matches",[]) if isinstance(m,dict)} if aligned else {}
     s=read(public/"v96"/"latest.json");st=timestamp(s.get("generated_at"))
     aligned_s=(s.get("schema")=="v96-squad-evidence-v1" and s.get("status")=="aligned_preclose"
-               and s.get("draw_number")==n and st and obs<=st<=now and now-st<=timedelta(minutes=90))
+               and s.get("draw_number")==n and s.get("source_snapshot_sha256")==snap["sha256"]
+               and timestamp(s.get("observed_at"))==obs and timestamp(s.get("reg_close_time"))==close and st and obs<=st<=now and now-st<=timedelta(minutes=90))
     sm={(m.get("number"),m.get("team")):m for m in s.get("teams",[]) if isinstance(m,dict)} if aligned_s else {}
     for m in snap["matches"]:
         i=m["number"];r=qm.get(i,{})
