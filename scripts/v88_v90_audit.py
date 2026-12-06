@@ -8,7 +8,7 @@ from scripts.v35_quality import read, timestamp
 
 GAMES = {"stryktipset": 13, "europatipset": 13, "topptipset": 8}
 
-def valid_other(d, game, now):
+def valid_other(d, game, now, allow_partial=False):
     t, close = timestamp(d.get("observed_at_utc")), timestamp(d.get("reg_close_time"))
     if (d.get("schema") != "stryktipslabbet-other-game-v16" or d.get("game") != game
         or type(d.get("draw_number")) is not int or d["draw_number"] <= 0
@@ -23,8 +23,12 @@ def valid_other(d, game, now):
     for m in ms:
         if not all(isinstance(m.get(k), str) and m[k].strip() for k in ("home", "away")):
             return False
+        if m["home"].strip()==m["away"].strip():return False
+        start=timestamp(m.get("match_start"))
+        if m.get("match_start") and (not start or start<=t):return False
         for key in ("odds", "streck"):
             v = m.get(key)
+            if key=="odds" and v is None and allow_partial:continue
             if not isinstance(v, list) or len(v) != 3 or not all(type(x) in (float,int) and math.isfinite(x) for x in v):
                 return False
             if key == "odds" and not all(1 < x < 10000 for x in v):
@@ -38,13 +42,17 @@ def minutes(delta):
 
 def summarize_draw(files, game, now):
     valid, invalid = [], 0
+    complete_times=set();partial_times=set()
     for path in files:
         d = read(path)
-        ok = valid_snapshot(d, now) if game == "stryktipset" else valid_other(d, game, now)
+        ok = valid_snapshot(d, now) if game == "stryktipset" else valid_other(d, game, now, allow_partial=True)
         if not ok or str(d.get("draw_number")) != path.parent.name:
             invalid += 1
             continue
-        valid.append((timestamp(d["observed_at_utc"]), timestamp(d["reg_close_time"])))
+        observed=timestamp(d["observed_at_utc"])
+        valid.append((observed, timestamp(d["reg_close_time"])))
+        if game=="stryktipset" or valid_other(d,game,now):complete_times.add(observed)
+        else:partial_times.add(observed)
     if not valid:
         return {"status": "no_valid_observations", "invalid_files": invalid}
     closes = {c for _, c in valid}
@@ -61,6 +69,9 @@ def summarize_draw(files, game, now):
             "close": close.isoformat(), "first": times[0].isoformat(),
             "last": times[-1].isoformat(), "distinct_observations": len(times),
             "invalid_files": invalid, "window_observations": len(window),
+            "complete_odds_observations":len(complete_times),
+            "fixture_only_observations":len(partial_times-complete_times),
+            "complete_odds_window_observations":sum(start<=t<=end for t in complete_times),
             "window_state": "observed" if window else "not_due" if now < start else "in_progress" if now <= end else "no_archived_observation",
             "last_24h_max_internal_gap_minutes": max(gaps, default=None),
             "minutes_last_to_close": minutes(close-times[-1]) if now >= close else None,
