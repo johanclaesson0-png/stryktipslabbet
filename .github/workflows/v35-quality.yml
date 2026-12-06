@@ -37,10 +37,10 @@ jobs:
           d=json.loads((site/'data/v35/latest.json').read_text())
           assert d['schema']=='v35-data-quality-v1'
           assert len(d['rows'])==11
-          assert 'v35-quality' in (site/'index.html').read_text()
+          assert 'v35-quality' in (site/'laboratorium.html').read_text()
           v36=json.loads((site/'data/v36/latest.json').read_text())
           assert v36['schema']=='v36-v37-match-quality-v1'
-          assert 'v36-review' in (site/'index.html').read_text()
+          assert 'v36-review' in (site/'laboratorium.html').read_text()
           print('V37.1 final source checks:',json.dumps(v36.get('alternative_sources',[]),ensure_ascii=False))
           print('V37.1 official fixture links:',v36.get('official_fixture_links',0))
           if v36['mode']!='unavailable':
@@ -53,7 +53,7 @@ jobs:
 
           review=json.loads((site/'data/v38/latest.json').read_text())
           assert review['schema']=='v38-v39-review-v1'
-          assert 'v38-review' in (site/'index.html').read_text()
+          assert 'v38-review' in (site/'laboratorium.html').read_text()
           if review['mode']!='unavailable':
               assert len(review['matches'])==13 and review['model_effect']==0
               assert all(len(m['roles'])==9 for m in review['matches'])
@@ -64,12 +64,12 @@ jobs:
           learn=json.loads((site/'data/v40/latest.json').read_text())
           assert learn['schema']=='v40-learning-v1' and learn['mode']=='retrospective_exploratory'
           assert learn['model_effect']==0 and learn['matches']==13*learn['draws']
-          assert 'v40-learning' in (site/'index.html').read_text()
+          assert 'v40-learning' in (site/'laboratorium.html').read_text()
           assert not (site/'private').exists() and not (site/'data/private').exists()
           print('V40 summary',json.dumps({k:v for k,v in learn.items() if k!='rounds'},ensure_ascii=False))
           cycle=json.loads((site/'data/v41/latest.json').read_text())
           assert cycle['schema']=='v41-weekly-cycle-v1'
-          assert 'v41-cycle' in (site/'index.html').read_text()
+          assert 'v41-cycle' in (site/'laboratorium.html').read_text()
           if cycle['mode']!='unavailable':
               assert len(cycle['matches'])==13 and cycle['model_effect']==0
               assert len(cycle['checkpoints'])==5
@@ -77,7 +77,7 @@ jobs:
           validation=json.loads((site/'data/v42/latest.json').read_text())
           assert validation['schema']=='v42-validation-v1' and validation['model_effect']==0
           assert validation['matches']==13*validation['draws']
-          assert 'v42-validation' in (site/'index.html').read_text()
+          assert 'v42-validation' in (site/'laboratorium.html').read_text()
           print('V42 summary',json.dumps(validation,ensure_ascii=False))
           inventory=json.loads((site/'data/v43/latest.json').read_text())
           frozen=json.loads((site/'data/v44/latest.json').read_text())
@@ -85,7 +85,7 @@ jobs:
           assert inventory['schema']=='v43-evidence-inventory-v1' and inventory['model_effect']==0
           assert frozen['schema']=='v44-archive-status-v1'
           assert future['schema']=='v45-prospective-evaluation-v1' and future['model_effect']==0
-          assert 'v43-v45-evidence' in (site/'index.html').read_text()
+          assert 'v43-v45-evidence' in (site/'laboratorium.html').read_text()
           print('V43 summary',json.dumps({k:v for k,v in inventory.items() if k!='draws'},ensure_ascii=False))
           print('V44 status',json.dumps(frozen,ensure_ascii=False))
           print('V45 summary',json.dumps(future,ensure_ascii=False))
@@ -96,14 +96,14 @@ jobs:
           assert xg['schema']=='v47-xg-history-v1' and xg['model_effect']==0
           assert english['schema']=='v48-english-audit-v1' and len(english['leagues'])==4
           assert all(not x['production_eligible'] for x in english['leagues'])
-          assert 'v46-v48-depth' in (site/'index.html').read_text()
+          assert 'v46-v48-depth' in (site/'laboratorium.html').read_text()
           print('V46 summary',json.dumps(odds,ensure_ascii=False))
           print('V47 summary',json.dumps({k:v for k,v in xg.items() if k!='research_team_form'},ensure_ascii=False))
           print('V48 summary',json.dumps(english,ensure_ascii=False))
           combined=json.loads((site/'data/v51/latest.json').read_text())
           assert combined['schema']=='v49-v51-experiment-v1' and combined['model_effect']==0
           assert set(combined['evaluation']['variants'])=={'xg','workload','combined'}
-          assert 'v49-v51-experiment' in (site/'index.html').read_text()
+          assert 'v49-v51-experiment' in (site/'laboratorium.html').read_text()
           print('V51 summary',json.dumps({k:v for k,v in combined.items() if k!='frozen_matches'},ensure_ascii=False))
           v52=json.loads((site/'data/v52/latest.json').read_text())
           v53=json.loads((site/'data/v53/latest.json').read_text())
@@ -112,7 +112,7 @@ jobs:
           assert v53['schema']=='v53-cup-load-v1'
           assert v54['schema']=='v54-team-profiles-v1'
           assert all(x['model_effect']==0 for x in (v52,v53,v54))
-          assert 'v52-v54-profiles' in (site/'index.html').read_text()
+          assert 'v52-v54-profiles' in (site/'laboratorium.html').read_text()
           print('V52 summary',json.dumps([{k:v for k,v in x.items() if k!='gaps'} for x in v52['leagues']],ensure_ascii=False))
           print('V53 summary',json.dumps(v53,ensure_ascii=False))
           print('V54 summary',json.dumps({k:{'teams':len(v),'complete_recent_form':sum(t['windows']['overall']['complete'] and t['windows']['overall']['fresh_21d'] for t in v),'complete_xg':sum(t['verified_recent_xg'] for t in v),'league_load':sum(t['league_load'] is not None for t in v)} for k,v in v54['leagues'].items()},ensure_ascii=False))
@@ -121,7 +121,7 @@ jobs:
           v57=json.loads((site/'data/v57/latest.json').read_text())
           assert v55['schema']=='v55-results-review-v1' and v56['schema']=='v56-player-review-v1' and v57['schema']=='v57-match-comparison-v1'
           assert all(x['model_effect']==0 for x in (v55,v56,v57))
-          assert 'v55-v57-review' in (site/'index.html').read_text()
+          assert 'v55-v57-review' in (site/'laboratorium.html').read_text()
           print('V55 summary',json.dumps(v55,ensure_ascii=False))
           print('V56 summary',json.dumps({k:v for k,v in v56.items() if k!='matches'},ensure_ascii=False))
           print('V57 summary',json.dumps({k:v for k,v in v57.items() if k!='matches'},ensure_ascii=False))
@@ -130,7 +130,7 @@ jobs:
           v60=json.loads((site/'data/v60/latest.json').read_text())
           assert v58['schema']=='v58-date-audit-v1' and v59['schema']=='v59-strength-v1' and v60['schema']=='v60-consolidated-v1'
           assert all(x['model_effect']==0 for x in (v58,v59,v60))
-          assert 'v58-v60-review' in (site/'index.html').read_text()
+          assert 'v58-v60-review' in (site/'laboratorium.html').read_text()
           print('V58 summary',json.dumps([{'league':x['league'],'due':x['due'],'known_results':x['known_results'],'crosschecked_xg':x['crosschecked_xg'],'date_corrections':len(x['date_corrections']),'gaps':len(x['remaining_gaps'])} for x in v58['leagues']],ensure_ascii=False))
           print('V59 summary',json.dumps({k:{'coverage':v['coverage'],'eligible':v['rating_eligible'],'rated_teams':sum(t['rating'] is not None for t in v['teams'].values()),'adjusted_form_teams':sum(t['recent_adjusted_form'] is not None for t in v['teams'].values())} for k,v in v59['leagues'].items()},ensure_ascii=False))
           print('V60 summary',json.dumps({k:v for k,v in v60.items() if k!='matches'},ensure_ascii=False))
@@ -138,14 +138,14 @@ jobs:
           assert v63['schema']=='v61-v63-outcome-experiment-v1' and v63['model_effect']==0
           assert set(v63['evaluation']['variants'])=={'draw','direction','combined'}
           assert set(v63['evaluation']['equal_cost'])=={'100','1800'}
-          assert 'v61-v63-outcomes' in (site/'index.html').read_text()
+          assert 'v61-v63-outcomes' in (site/'laboratorium.html').read_text()
           print('V63 summary',json.dumps(v63,ensure_ascii=False))
           v64=json.loads((site/'data/v64/latest.json').read_text())
           v65=json.loads((site/'data/v65/latest.json').read_text())
           v66=json.loads((site/'data/v66/latest.json').read_text())
           assert v64['schema']=='v64-spike-review-v1' and v65['schema']=='v65-combination-audit-v1' and v66['schema']=='v66-model-register-v1'
           assert all(x['model_effect']==0 for x in (v64,v65,v66))
-          assert 'v64-v66-review' in (site/'index.html').read_text()
+          assert 'v64-v66-review' in (site/'laboratorium.html').read_text()
           if v64['latest_settled']:
               r=v64['latest_settled']
               print('V64 summary',json.dumps({'draw':r['draw'],'observed_at':r['observed_at'],'balanced':r['balanced'],'metrics':r['replay']['metrics'],'systems':r['replay']['systems'],'matches':[{'number':m['number'],'p':m['market_p'],'q':m['predictions']['combined'],'league':m['league'],'actual':m['actual'],'evidence':m['evidence']} for m in r['replay']['matches']]},ensure_ascii=False))
@@ -156,7 +156,7 @@ jobs:
           v69=json.loads((site/'data/v69/latest.json').read_text())
           assert v67['schema']=='v67-sensitivity-v1' and v68['schema']=='v68-stress-v1' and v69['schema']=='v69-allocation-history-v1'
           assert all(x['model_effect']==0 for x in (v67,v68,v69))
-          assert 'v67-v69-sensitivity' in (site/'index.html').read_text()
+          assert 'v67-v69-sensitivity' in (site/'laboratorium.html').read_text()
           print('V67 summary',json.dumps(v67['latest'],ensure_ascii=False))
           print('V69 summary',json.dumps({'draws':v69['draws'],'totals':v69['totals']},ensure_ascii=False))
           v70=json.loads((site/'data/v70/latest.json').read_text())
@@ -165,7 +165,7 @@ jobs:
           assert v70['schema']=='v70-coverage-distribution-v1' and v71['schema']=='v71-information-gaps-v1' and v72['schema']=='v72-error-priorities-v1'
           assert all(x['model_effect']==0 for x in (v70,v71,v72))
           assert v72['matches']==13*v72['draws']
-          assert 'v70-v72-evidence' in (site/'index.html').read_text()
+          assert 'v70-v72-evidence' in (site/'laboratorium.html').read_text()
           print('V70 summary',json.dumps(v70,ensure_ascii=False))
           print('V71 summary',json.dumps(v71,ensure_ascii=False))
           print('V72 summary',json.dumps(v72,ensure_ascii=False))
@@ -174,9 +174,31 @@ jobs:
           v75=json.loads((site/'data/v75/latest.json').read_text())
           assert v73['schema']=='v73-archive-integrity-v1' and v74['schema']=='v74-round-readiness-v1' and v75['schema']=='v75-weekly-evaluation-v1'
           assert all(x['model_effect']==0 for x in (v73,v74,v75))
-          assert 'v73-v75-readiness' in (site/'index.html').read_text()
+          assert 'v73-v75-readiness' in (site/'laboratorium.html').read_text()
           print('V73 summary',json.dumps(v73,ensure_ascii=False))
           print('V74 summary',json.dumps({k:v for k,v in v74.items() if k!='matches'},ensure_ascii=False))
           print('V75 summary',json.dumps(v75,ensure_ascii=False))
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess,tempfile
+          class InlineScripts(HTMLParser):
+              def __init__(self):
+                  super().__init__();self.active=False;self.scripts=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=='script': self.active=True;self.scripts.append('')
+              def handle_endtag(self,tag):
+                  if tag=='script': self.active=False
+              def handle_data(self,data):
+                  if self.active:self.scripts[-1]+=data
+          for name in ('index.html','matcher.html','laboratorium.html'):
+              parser=InlineScripts();parser.feed((site/name).read_text())
+              for js in parser.scripts:
+                  with tempfile.TemporaryDirectory() as tmp:
+                      path=Path(tmp)/'script.js';path.write_text(js)
+                      subprocess.run(['node','--check',str(path)],check=True)
+          assert 'dashDraw' in (site/'index.html').read_text()
+          assert 'match-list' in (site/'matcher.html').read_text()
+          assert 'v73-v75-readiness' not in (site/'index.html').read_text().split('<script>')[0] or 'id="v73-v75-readiness"' not in (site/'index.html').read_text()
+          print('V76–V78 navigation and inline JavaScript syntax verified')
           print('V35 statusrapport byggd och startsidan ansluten')
           PY
