@@ -220,6 +220,10 @@ jobs:
           print('V82 summary',json.dumps(v82,ensure_ascii=False))
           print('V83 summary',json.dumps({k:v for k,v in v83.items() if k!='matches'},ensure_ascii=False))
           print('V84 summary',json.dumps({k:v for k,v in v84.items() if k!='matches'},ensure_ascii=False))
+          v85=json.loads((site/'data/v85/latest.json').read_text())
+          assert v85['schema']=='v85-v87-project-audit-v1' and v85['model_effect']==0
+          assert v85['present_reports']==v85['listed_reports']
+          print('V85 audit',json.dumps({k:v85[k] for k in ('present_reports','listed_reports','evidence','league_coverage','observations')},ensure_ascii=False))
           print('V35 statusrapport byggd och startsidan ansluten')
           PY
 
