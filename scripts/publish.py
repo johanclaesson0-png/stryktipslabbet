@@ -1234,6 +1234,8 @@ def main(test_now=None):
     publish_receipt(root, dest / "data", now)
     from scripts.v108_v112_operations import publish as publish_operations
     publish_operations(root, dest / "data", now)
+    from scripts.v113_v122_quality import publish as publish_source_quality
+    publish_source_quality(root / "data", dest / "data", now)
     print("Publika filer:", [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()])
 
 
