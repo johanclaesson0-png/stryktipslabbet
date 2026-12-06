@@ -78,6 +78,8 @@ def main(test_now=None):
         shutil.rmtree(dest)
     (dest / "data").mkdir(parents=True)
     shutil.copy2(root / "index.html", dest / "index.html")
+    shutil.copy2(root / "matcher.html", dest / "matcher.html")
+    shutil.copy2(root / "laboratorium.html", dest / "laboratorium.html")
     shutil.copy2(root / "status.html", dest / "status.html")
     shutil.copy2(root / "veckans-analys.html", dest / "veckans-analys.html")
     shutil.copy2(root / "fordjupning.html", dest / "fordjupning.html")
