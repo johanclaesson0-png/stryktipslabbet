@@ -1194,6 +1194,8 @@ def main(test_now=None):
     publish_match_review(root / "data", dest / "data", now)
     from scripts.v58_v60_review import publish as publish_strength
     publish_strength(root / "data", dest / "data", now)
+    from scripts.v61_v63_outcomes import publish as publish_outcomes
+    publish_outcomes(root / "data", dest / "data", now, verified_result_draws)
     print("Publika filer:", [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()])
 
 
