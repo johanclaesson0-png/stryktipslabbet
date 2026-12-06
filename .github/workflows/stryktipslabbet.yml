@@ -206,6 +206,8 @@ jobs:
             .site/data/v103/latest.json
             .site/data/v112/latest.json
           retention-days: 90
+      - name: V113–V122 – sammanställ källkontroll efter driftbevis
+        run: python -m scripts.v113_v122_quality
       - name: V100 – uppdatera revision efter faktiska driftkontroller
         run: python -m scripts.v100_v102_review
       - name: Ladda upp Pages-artefakt
@@ -228,3 +230,24 @@ jobs:
       - name: Publicera Stryktipslabbet
         id: deployment
         uses: actions/deploy-pages@v4
+
+  verify_publication:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: V114 – verifiera publicerade rapporter för denna körning
+        run: python -m scripts.v114_publication_check
+      - name: Spara oberoende HTTP-kvittens
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v114-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: publication-receipt.json
+          retention-days: 90
