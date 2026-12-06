@@ -1,0 +1,56 @@
+{
+  "schema": "v92-source-register-v1",
+  "reviewed_on": "2026-12-06",
+  "scope": "Preliminär granskning av publicerade villkor, inte juridiskt godkännande.",
+  "sources": [
+    {
+      "name": "OpenFootball",
+      "url": "https://github.com/openfootball/football.json",
+      "license": "CC0-1.0",
+      "status": "declared",
+      "action": "Kontrollera aktualitet och ursprung."
+    },
+    {
+      "name": "OpenLigaDB",
+      "url": "https://www.openligadb.de/en/license",
+      "license": "ODbL-1.0",
+      "status": "review_required",
+      "action": "Synlig attribution; kontrollera share-alike för offentligt distribuerade bearbetade databaser. Inga logorättigheter."
+    },
+    {
+      "name": "XG Mind",
+      "url": "https://github.com/ddzyx/xgmind-football-xg-dataset",
+      "license": "CC BY 4.0 (deklarerad)",
+      "status": "review_required",
+      "action": "Öppen xG-fil har 30 dagars eftersläpning enligt leverantören. Kontrollera ursprung och xG-metod; inte aktuell matchform."
+    },
+    {
+      "name": "TipsAudit",
+      "url": "https://github.com/tipsaudit/track-record-public",
+      "license": "CC BY 4.0 (deklarerad)",
+      "status": "review_required",
+      "action": "Kontrollera tredjepartsrättigheter för bookmakerodds och selektivt urval."
+    },
+    {
+      "name": "Sean Elvidge",
+      "url": "https://github.com/seanelvidge/England-football-results",
+      "license": "CC BY (deklarerad i projektet)",
+      "status": "review_required",
+      "action": "Kontrollera uppströmskällor och attribution."
+    },
+    {
+      "name": "Svenska Spel",
+      "url": "https://www.svenskaspel.se/",
+      "license": "Ej verifierad återpubliceringsrätt",
+      "status": "review_required",
+      "action": "Granska villkor för offentligt råarkiv och automatisk API-hämtning."
+    },
+    {
+      "name": "API-Football / ForecastRecord",
+      "license": "Avtalsberoende",
+      "status": "gated",
+      "action": "Behåll befintliga behörighetsgrindar; aktivera inte nya källor utan tillstånd."
+    }
+  ],
+  "model_effect": 0
+}
