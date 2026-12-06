@@ -47,6 +47,9 @@ try:
             page.locator("#v93-quality").scroll_into_view_if_needed()
             page.locator("#v93-quality summary").first.wait_for(state="visible")
             assert page.locator("#v93-quality summary").count()==5
+            page.locator("#v112-operations").scroll_into_view_if_needed()
+            page.locator("#v112-operations summary").first.wait_for(state="visible")
+            assert page.locator("#v112-operations summary").count()==4
             fit()
             assert not errors,errors
             print(f"V85 {engine.name} {width}x{height}: title geometry, navigation and width OK")
