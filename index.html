@@ -30,6 +30,40 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
 </head>
 <body><main>
 <header><div class="brand">STRYKTIPS<span>LABBET</span> ⚽</div><nav class="nav"><a href="./truppkoll.html" style="color:var(--mint);font-weight:800">Startelvor &amp; skador</a><a href="./infor-spelstopp.html" style="color:var(--mint);font-weight:800">Inför spelstopp · två modeller</a><a href="./v28-experiment.html" style="color:var(--mint);font-weight:800">Expertmodell · V25–V28</a><a href="./v24-expertbarometer.html" style="color:var(--mint);font-weight:800">Expertbarometer · V24</a><a href="./v23-matchanalys.html" style="color:var(--mint);font-weight:800">Matchanalys &amp; radpott · V23</a><a href="./v22-radoptimering.html" style="color:var(--mint);font-weight:800">Radoptimering · V22</a><a href="./spelvarde-och-spelformer.html" style="color:var(--mint);font-weight:800">Spelvärde & fler spel</a><a href="./spelarpaverkan.html" style="color:var(--mint);font-weight:800">Nyckelspelare · v17</a><a href="./marknad-och-form.html" style="color:var(--mint);font-weight:800">Odds & form · v13–14</a><a href="./datadjup.html" style="color:var(--mint);font-weight:800">Fem års data</a><a href="./spikvakt.html" style="color:var(--mint);font-weight:800">Spikvakten</a><a href="./spela-sjalv.html" style="color:var(--mint);font-weight:800">Spela själv · 100 kr</a><a href="./veckans-analys.html">Alla tips</a><a href="./fordjupning.html">Fördjupning</a><a href="./status.html">Uppdateringar</a></nav></header>
+<section id="v58-v60-review" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
+<h2>V58–V60 · Datumavstämning, lagstyrka och kritisk matchgranskning</h2>
+<p id="v60-status" role="status">Läser evidens…</p><div id="v60-content"></div>
+<script>
+(async()=>{
+ const s=document.getElementById("v60-status"),box=document.getElementById("v60-content");
+ const labels={"en.1":"Premier League","en.2":"Championship"};
+ const codes={elo_favorite_advantage:"Elo stöder favoriten",elo_opponent_advantage:"Elo stöder motståndaren",adjusted_form_favorite_advantage:"Motståndarjusterad form stöder favoriten",adjusted_form_opponent_advantage:"Motståndarjusterad form stöder motståndaren"};
+ function line(p,t){const e=document.createElement("p");e.textContent=t;p.append(e)}
+ function detail(p,t){const e=document.createElement("details"),x=document.createElement("summary");x.textContent=t;e.append(x);p.append(e);return e}
+ try{
+ const [a,b,c]=await Promise.all([58,59,60].map(v=>fetch("./data/v"+v+"/latest.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
+ if(a.schema!=="v58-date-audit-v1"||b.schema!=="v59-strength-v1"||c.schema!=="v60-consolidated-v1"||c.model_effect!==0)throw Error();
+ s.textContent="Aktuell forskningsdiagnos · "+(c.mode==="closed"?"stängd kupong, ingen förhandsanalys rekonstrueras.":c.mode==="current_preclose"?"aktuell kupong "+c.draw_number+".":"kupong saknas.");
+ for(const l of a.leagues){const d=detail(box,(labels[l.league]||l.league)+" · "+l.known_results+"/"+l.due+" resultat · "+l.date_corrections.length+" datumavstämningar");
+ line(d,l.crosschecked_xg+" korsgranskade xG-resultat · "+l.remaining_gaps.length+" kvarvarande matchluckor.");
+ for(const m of l.date_corrections)line(d,m.home+" – "+m.away+" · "+m.scheduled_date+" → "+m.corroborated_date);
+ }
+ for(const [k,l] of Object.entries(b.leagues)){const d=detail(box,(labels[k]||k)+" · Elo, täckning "+(100*l.coverage).toFixed(1)+" %");
+ line(d,l.warning);
+ const teams=Object.entries(l.teams).sort((a,b)=>(b[1].rating??-1)-(a[1].rating??-1));
+ for(const [name,v] of teams)line(d,name+" · "+(v.rating===null?"Elo ej kvalificerad":v.rating.toFixed(1))+" · "+v.played+" matcher · justerad form "+(v.recent_adjusted_form===null?"okänd":v.recent_adjusted_form.toFixed(3)));
+ }
+ for(const m of c.matches){const d=detail(box,m.number+". "+m.home+" – "+m.away);
+ line(d,"Oddsbaserad risk att favorittecknet uteblir: "+(m.market_miss_probability*100).toFixed(1)+" % · kryss "+(m.market_draw_probability*100).toFixed(1)+" %.");
+ line(d,"Stöd: "+(m.support.map(x=>(codes[x.code]||x.code)+" ("+x.value+")").join(" · ")||"Inget kvalificerat nytt stöd"));
+ line(d,"Motargument: "+(m.counter_evidence.map(x=>(codes[x.code]||x.code)+" ("+x.value+")").join(" · ")||"Inga identifierade motargument i tillgängliga faktorer"));
+ for(const f of m.descriptive_indicators)line(d,"Indikator: "+f.detail);
+ line(d,"Luckor: "+(m.gaps.join(" · ")||"Inga identifierade inom kontrollerad täckning"));
+ }
+ }catch(e){s.textContent="V58–V60 saknas eller är ogiltig."}
+})();
+</script>
+</section>
 <section id="v55-v57-review" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
 <h2>V55–V57 · Resultatkällor, nyckelspelare och matchjämförelse</h2>
 <p id="v57-status" role="status">Läser matchgranskning…</p><div id="v57-content"></div>
