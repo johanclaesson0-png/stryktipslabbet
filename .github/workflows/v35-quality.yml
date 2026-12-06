@@ -96,5 +96,10 @@ jobs:
           print('V46 summary',json.dumps(odds,ensure_ascii=False))
           print('V47 summary',json.dumps({k:v for k,v in xg.items() if k!='research_team_form'},ensure_ascii=False))
           print('V48 summary',json.dumps(english,ensure_ascii=False))
+          combined=json.loads((site/'data/v51/latest.json').read_text())
+          assert combined['schema']=='v49-v51-experiment-v1' and combined['model_effect']==0
+          assert set(combined['evaluation']['variants'])=={'xg','workload','combined'}
+          assert 'v49-v51-experiment' in (site/'index.html').read_text()
+          print('V51 summary',json.dumps({k:v for k,v in combined.items() if k!='frozen_matches'},ensure_ascii=False))
           print('V35 statusrapport byggd och startsidan ansluten')
           PY
