@@ -28,8 +28,9 @@ def correct_dates(data,obs,season,league,fixtures,primary,official):
     ar=unique(alt.get("matches",[]));cr=unique(m for m in cand.get("rows",[]) if m["league"]==league)
     prior={}
     for m in [*primary,*official]:
-        score=m.get("score") if "score" in m else [m["home_goals"],m["away_goals"]]
-        prior.setdefault(pair(m),[]).append((m["date"],tuple(score)))
+        score=[m["home_goals"],m["away_goals"]] if "home_goals" in m and "away_goals" in m else m.get("score")
+        # An invalid previously stored score also blocks a correction.
+        prior.setdefault(pair(m),[]).append((m["date"],tuple(score) if isinstance(score,(list,tuple)) else None))
     out=[];audit=[]
     for f in fixtures:
         k=pair(f);a=ar.get(k);c=cr.get(k);z=af[k]
