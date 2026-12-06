@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      actions: read
     steps:
       - name: Hämta projektet
         uses: actions/checkout@v4
@@ -185,6 +186,10 @@ jobs:
         run: python -m scripts.v82_v84_brief
       - name: V88/V90 – rapportera arkivluckor och datatäckning efter fjärrkontroll
         run: python -m scripts.v88_v90_audit
+      - name: V91 – verifiera faktiska Actions-körningar
+        env:
+          V91_ACTIONS_TOKEN: ${{ github.token }}
+        run: python -m scripts.v91_actions_evidence
       - name: Ladda upp Pages-artefakt
         uses: actions/upload-pages-artifact@v4
         with:
