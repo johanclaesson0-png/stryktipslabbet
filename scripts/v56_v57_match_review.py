@@ -84,7 +84,7 @@ def cards(snap,base,groups,cups,players,now):
                     "venue_comparison":venue,"players":side,"gaps":missing})
     return out
 
-def publish(data,public,now):
+def publish(data,public,now,research=None):
     data=Path(data);public=Path(public);snap=read(public/"latest.json")
     coverage=read(public/"v52"/"latest.json")
     sources=[{"league":r["league"],**r.get("v55_result_source",{})} for r in coverage.get("leagues",[])]
@@ -99,7 +99,7 @@ def publish(data,public,now):
         # Closed coupon: current form is NOT a historical prediction. Do not mix it with preclose market probabilities as advice.
         live=now<close
         pr=player_report(base,read(public/"player_impact"/"latest.json"),read(public/"v34"/"latest.json"),now) if live else []
-        groups,_=prior_rows(data,now);cups,_=observations(data,now)
+        groups,_=prior_rows(data,now) if research is None else research;cups,_=observations(data,now)
         # Compare actual upcoming matches only. Current team stats remain available separately in V54.
         ms=cards(snap,base,groups,cups,pr,now) if live else []
         v56.update(draw_number=n,mode="current_preclose" if live else "closed",matches=pr,
