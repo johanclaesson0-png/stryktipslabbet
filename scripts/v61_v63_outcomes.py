@@ -191,9 +191,9 @@ def evaluate(data,now,verified):
         summary[v]={"metrics":m,"adjusted_only":pair_metrics(active),"brier_gain_ci95":interval(rs),"model_effect":0}
     return {"settled":settled,"pending":pending,"rejected":rejected,"variants":summary,"equal_cost":totals}
 
-def publish(data,public,now,verified):
+def publish(data,public,now,verified,research=None):
     data=Path(data);public=Path(public);snap=read(public/"latest.json")
-    groups,_=prior_rows(data,now)
+    groups,_=prior_rows(data,now) if research is None else research
     coverage={}
     for k,g in groups.items():
         e=league_evidence(g,now.date())

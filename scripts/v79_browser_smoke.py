@@ -13,8 +13,8 @@ url=f"http://127.0.0.1:{server.server_port}"
 snap=json.loads((root/"data/latest.json").read_text()) if (root/"data/latest.json").is_file() else {}
 try:
     with sync_playwright() as pw:
-        browser=pw.chromium.launch()
-        for width,height in ((320,700),(390,844),(1280,900)):
+        for engine,width,height in ((pw.chromium,320,700),(pw.chromium,390,844),(pw.chromium,1280,900),(pw.webkit,390,844)):
+            browser=engine.launch()
             page=browser.new_page(viewport={"width":width,"height":height},is_mobile=width<500,has_touch=width<500)
             page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(url+"/") else route.abort())
             errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
@@ -25,7 +25,15 @@ try:
             page.get_by_role("navigation").get_by_role("link",name="Matcher",exact=True).click()
             page.wait_for_function("document.getElementById('round-status').textContent !== 'Läser senaste verifierade kupong…'")
             if len(snap.get("matches",[]))==13:
+                page.locator(".matchcard").nth(12).wait_for(state="visible")
                 assert page.locator(".matchcard").count()==13
+                # The previous overflow-only check missed the iPhone screenshot bug.
+                measures=page.locator(".matchhead").evaluate_all("""heads=>heads.map(h=>{const t=h.querySelector(".match-title"),n=h.querySelector(".match-number"),s=h.querySelector(".match-status");const a=h.getBoundingClientRect(),b=t.getBoundingClientRect(),c=n.getBoundingClientRect(),d=s.getBoundingClientRect();return {width:a.width,title:b.width,height:b.height,line:parseFloat(getComputedStyle(t).lineHeight),numberLeft:c.left,titleLeft:b.left,statusTop:d.top,titleBottom:b.bottom}})""")
+                for m in measures:
+                    assert m["title"]>=m["width"]*(.65 if width<600 else .45),m
+                    assert m["height"]<=m["line"]*4+1,m
+                    assert m["numberLeft"]<m["titleLeft"],m
+                    if width<600:assert m["statusTop"]>=m["titleBottom"]-1,m
                 page.locator(".matchcard summary").first.click()
                 assert page.locator(".matchcard").first.get_attribute("open") is not None
                 assert page.locator(".matchcard .matrix").first.is_visible()
@@ -37,8 +45,8 @@ try:
             assert page.locator("#v49-v51-experiment").is_visible()
             fit()
             assert not errors,errors
-            print(f"V79 browser {width}x{height}: navigation, match cards, research fragment and width OK")
+            print(f"V85 {engine.name} {width}x{height}: title geometry, navigation and width OK")
             page.close()
-        browser.close()
+            browser.close()
 finally:
     server.shutdown()

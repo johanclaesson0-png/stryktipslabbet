@@ -265,11 +265,11 @@ def evaluate(data,now,verified):
             "variants":{v:{"metrics":pair_metrics(rs),"adjusted_only":pair_metrics([r for r in rs if r["changed"]]),
                             "brier_gain_ci95":interval(rs),"model_effect":0} for v,rs in rows.items()}}
 
-def publish(data,public,now,verified):
+def publish(data,public,now,verified,research=None):
     data=Path(data);p=Path(public);snap=read(p/"latest.json")
     n=snap.get("draw_number");obs=timestamp(snap.get("observed_at_utc"));close=timestamp(snap.get("reg_close_time"))
     # Diagnostics on current research cache, never label them as past forecasts.
-    groups,prov=prior_rows(data,now)
+    groups,prov=prior_rows(data,now) if research is None else research
     coverage=[]
     for league,g in groups.items():
         coverage.append({"league":league,"verified_results":len(g["verified"]),

@@ -52,9 +52,9 @@ def consolidated(base,comparison,review,strength,now):
                     "warning":"Descriptive, correlated evidence; no new probability or betting action."})
     return out
 
-def publish(data,public,now):
+def publish(data,public,now,research=None):
     data=Path(data);public=Path(public)
-    groups,prov=prior_rows(data,now);x=cache(data,"xg",now)
+    groups,prov=prior_rows(data,now) if research is None else research;x=cache(data,"xg",now)
     audit=[];strength={}
     for league,g in groups.items():
         missing=gaps(g,x.get("rows",[]),league,now.date())

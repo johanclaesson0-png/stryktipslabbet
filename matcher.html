@@ -5,6 +5,18 @@
 
 /* V79: compact touch-friendly navigation and safe narrow layouts. */
 nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px;border-radius:8px;white-space:nowrap}nav a[aria-current=page]{background:#203247;text-decoration:none}summary{min-height:44px;cursor:pointer;overflow-wrap:anywhere}button{min-height:44px}a,button,summary{-webkit-tap-highlight-color:transparent}summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}main{overflow-wrap:anywhere}details{min-width:0}pre{white-space:pre-wrap;overflow-wrap:anywhere} @media(max-width:500px){header{display:block;padding-bottom:12px}nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px!important;margin-top:8px}nav a{justify-content:center;white-space:normal;text-align:center;padding:4px;font-size:12px} .result-signs{gap:2px}.result-signs span{font-size:13px}.labgroup{padding:9px!important}.labgroup section{padding:10px!important}.matrix{grid-template-columns:1.35fr repeat(3,minmax(0,1fr));font-size:13px}.matrix .rowname{font-size:11px}} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* V85: explicit grid areas prevent both metadata spans occupying the title column. */
+.matchcard summary{display:block;position:relative;list-style:none;margin:0;padding:3px 22px 3px 0;min-height:44px;width:100%;overflow-wrap:normal;word-break:normal}
+.matchcard summary::-webkit-details-marker{display:none}
+.matchcard summary::marker{content:""}
+.matchcard summary::after{content:"⌄";position:absolute;right:2px;top:6px;color:var(--muted);font-size:20px;line-height:1}
+.matchcard[open] summary::after{transform:rotate(180deg)}
+.matchhead{display:grid;width:100%;min-width:0;grid-template-columns:26px minmax(0,1fr) max-content;grid-template-areas:"number title status";gap:6px 10px;align-items:start;overflow-wrap:normal}
+.matchhead .match-number{grid-area:number;font-size:13px;color:var(--muted);padding-top:2px}
+.matchhead .match-title{grid-area:title;min-width:0;line-height:1.35;white-space:normal;word-break:normal;overflow-wrap:break-word}
+.matchhead .match-status{grid-area:status;font-size:12px;color:var(--muted);white-space:normal;overflow-wrap:normal;padding-top:3px}
+@media(max-width:600px){.matchhead{grid-template-columns:24px minmax(0,1fr);grid-template-areas:"number title" ". status";gap:3px 8px}.matchhead .match-status{padding-top:0}}
 </style></head><body><main>
 <header><a class="brand" href="./index.html">STRYKTIPS<span>LABBET</span></a><nav aria-label="Huvudnavigation"><a href="./index.html">Översikt</a><a href="./matcher.html" aria-current="page">Matcher</a><a href="./laboratorium.html">Laboratorium</a><a href="./veckans-analys.html">Historik</a></nav></header>
 <h1>Matchöversikt</h1><p class="muted">Odds, streck och verifierad matchinformation. Öppna en match för detaljer. Ingen ny modelljustering.</p>
@@ -48,7 +60,7 @@ async function init(){
  const ev=vm.get(m.number);const evidence=same(ev,m)&&p&&JSON.stringify(ev.market_p)===JSON.stringify(p)?ev:null;
  if(!closed)gaps.push(...(evidence?evidence.gaps||[]:["Samlad matchrapport saknas"]));
  const unique=[...new Set(gaps)];const d=document.createElement("details");d.className="matchcard";const sum=document.createElement("summary");d.append(sum);const h=document.createElement("span");h.className="matchhead";sum.append(h);
- add(h,"span",m.number+".","meta");add(h,"b",m.home+" – "+m.away);add(h,"span",outcome?"Facit "+outcome[m.number-1]:closed?"Historik":unique.length?"Luckor "+unique.length:quality?.state==="complete"?"Granskad":"Ofullständig","meta");
+ add(h,"span",m.number+".","match-number");add(h,"b",m.home+" – "+m.away,"match-title");add(h,"span",outcome?"Facit "+outcome[m.number-1]:closed?"Historik":unique.length?"Luckor "+unique.length:quality?.state==="complete"?"Granskad":"Ofullständig","match-status");
  if(m.match_start&&Number.isFinite(Date.parse(m.match_start)))add(d,"p","Planerad avspark: "+fmt(m.match_start),"muted");
  const matrix=document.createElement("div");matrix.className="matrix";d.append(matrix);
  for(const row of [["","1","X","2"],["Odds",...m.odds.map(v=>v.toLocaleString("sv-SE",{minimumFractionDigits:2,maximumFractionDigits:2}))],["Folkets streck",...m.streck.map(v=>v+" %")],["Oddsmodell",...(p?p.map(pct):["—","—","—"])]]){
