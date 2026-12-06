@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      V106_LOG_DIR: ${{ runner.temp }}/v106-${{ github.run_id }}-${{ github.run_attempt }}
+      V106_LOG_DIR: .v106-run-${{ github.run_id }}-${{ github.run_attempt }}
     permissions:
       contents: write
       actions: read
