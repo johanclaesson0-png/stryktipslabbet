@@ -9,7 +9,7 @@ from time import perf_counter
 import os,json
 from scripts.collect import write_json
 from scripts.v35_quality import timestamp
-from scripts.v114_publication_check import match
+from scripts.v114_publication_check import match,ASSETS
 
 # Canonical reporting ownership: preserve old outputs for consumers.
 REPORTS={
@@ -29,8 +29,7 @@ GROUPS={
  "history":[40,64,67,70,71,75],
  "operations":[73,88,91,103,112,114,150],
 }
-PUBLIC_FILES=("index.html","matcher.html","laboratorium.html","veckans-analys.html",
-              "data/v112/latest.json","data/v122/latest.json")
+PUBLIC_FILES=ASSETS
 
 def integer(v):
     return v if type(v) is int and v>=0 else None
