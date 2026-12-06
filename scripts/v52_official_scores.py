@@ -2,6 +2,7 @@
 from pathlib import Path
 from hashlib import sha256
 import json,re
+from datetime import date
 from scripts.v35_quality import timestamp,read
 from scripts.v46_v48_depth import team
 from scripts.collect import parse_result
@@ -43,7 +44,7 @@ def official_scores(data,now):
         if type(n) is not int or f.stem!=str(n) or not re.fullmatch(r"[a-f0-9]{64}",h) or not seen or seen>now:continue
         # Current-season and recent results only. Bound archive traversal.
         y=now.year if now.month>=7 else now.year-1
-        if seen.year<y or seen.date()<now.date().replace(year=now.year,month=7,day=1) and now.month>=7:continue
+        if seen.date()<date(y,7,1):continue
         snapshots=[s for p in (data/"snapshots"/str(n)).glob("*.json") if valid_snapshot(s:=read(p),now)]
         if not snapshots:continue
         s=max(snapshots,key=lambda d:timestamp(d["observed_at_utc"]))
