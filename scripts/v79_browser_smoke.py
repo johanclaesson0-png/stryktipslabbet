@@ -50,6 +50,9 @@ try:
             page.locator("#v112-operations").scroll_into_view_if_needed()
             page.locator("#v112-operations summary").first.wait_for(state="visible")
             assert page.locator("#v112-operations summary").count()==4
+            page.locator("#v122-source-quality").scroll_into_view_if_needed()
+            page.locator("#v122-source-quality summary").first.wait_for(state="visible")
+            assert page.locator("#v122-source-quality > div > details").count()==3
             fit()
             assert not errors,errors
             print(f"V85 {engine.name} {width}x{height}: title geometry, navigation and width OK")
