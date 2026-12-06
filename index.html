@@ -30,6 +30,33 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
 </head>
 <body><main>
 <header><div class="brand">STRYKTIPS<span>LABBET</span> ⚽</div><nav class="nav"><a href="./truppkoll.html" style="color:var(--mint);font-weight:800">Startelvor &amp; skador</a><a href="./infor-spelstopp.html" style="color:var(--mint);font-weight:800">Inför spelstopp · två modeller</a><a href="./v28-experiment.html" style="color:var(--mint);font-weight:800">Expertmodell · V25–V28</a><a href="./v24-expertbarometer.html" style="color:var(--mint);font-weight:800">Expertbarometer · V24</a><a href="./v23-matchanalys.html" style="color:var(--mint);font-weight:800">Matchanalys &amp; radpott · V23</a><a href="./v22-radoptimering.html" style="color:var(--mint);font-weight:800">Radoptimering · V22</a><a href="./spelvarde-och-spelformer.html" style="color:var(--mint);font-weight:800">Spelvärde & fler spel</a><a href="./spelarpaverkan.html" style="color:var(--mint);font-weight:800">Nyckelspelare · v17</a><a href="./marknad-och-form.html" style="color:var(--mint);font-weight:800">Odds & form · v13–14</a><a href="./datadjup.html" style="color:var(--mint);font-weight:800">Fem års data</a><a href="./spikvakt.html" style="color:var(--mint);font-weight:800">Spikvakten</a><a href="./spela-sjalv.html" style="color:var(--mint);font-weight:800">Spela själv · 100 kr</a><a href="./veckans-analys.html">Alla tips</a><a href="./fordjupning.html">Fördjupning</a><a href="./status.html">Uppdateringar</a></nav></header>
+<section id="v55-v57-review" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
+<h2>V55–V57 · Resultatkällor, nyckelspelare och matchjämförelse</h2>
+<p id="v57-status" role="status">Läser matchgranskning…</p><div id="v57-content"></div>
+<script>
+(async()=>{
+ const s=document.getElementById("v57-status"),box=document.getElementById("v57-content");
+ const labels={"en.1":"Premier League","en.2":"Championship"};
+ const gaps={exact_league_fixture_missing:"Entydig ligamatch saknas",recent_form_incomplete:"Aktuell form ofullständig",venue_form_incomplete:"Hemma/bortaform ofullständig",xg_incomplete:"xG ofullständigt",league_load_incomplete:"Ligabelastning ofullständig",player_stats_missing:"Spelarstatistik saknas",lineups_missing:"Startelvor saknas"};
+ function line(p,t){const e=document.createElement("p");e.textContent=t;p.append(e)}
+ function detail(p,t){const e=document.createElement("details"),x=document.createElement("summary");x.textContent=t;e.append(x);p.append(e);return e}
+ try{
+ const [r,p,m]=await Promise.all([55,56,57].map(v=>fetch("./data/v"+v+"/latest.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
+ if(r.schema!=="v55-results-review-v1"||p.schema!=="v56-player-review-v1"||m.schema!=="v57-match-comparison-v1")throw Error();
+ const a=document.createElement("a"),lic=document.createElement("a");a.href=r.source;a.textContent=r.credit;lic.href=r.license;lic.textContent="CC BY 4.0";box.append(a," · ",lic);
+ for(const l of r.leagues)line(box,(labels[l.league]||l.league)+" · "+(l.added||0)+" nya resultat · "+(l.overlap||0)+" överlapp · "+(l.conflicts||0)+" konflikter · "+l.state);
+ s.textContent="Omgång "+(m.draw_number||"saknas")+" · "+(m.mode==="closed"?"Stängd – inga förhandsprofiler rekonstrueras.":m.mode==="current_preclose"?"Aktuell jämförelse, ej fryst prognos.":"Ingen aktuell verifierad kupong.");
+ line(box,"Spelarstatistik: "+(p.ranked_teams||0)+" lag · startelvor: "+(p.lineup_teams||0)+" lag. Okänd truppstatus är inte skadefri.");
+ for(const v of m.matches){const d=detail(box,v.number+". "+v.home+" – "+v.away);
+ line(d,"Marknad 1/X/2: "+v.market_p.map(x=>(100*x).toFixed(1)).join(" / ")+" %");
+ for(const [label,c] of [["Total form",v.overall_comparison],["Hemma mot borta",v.venue_comparison]])line(d,label+": "+(c.differences?Object.entries(c.differences).map(([k,x])=>k+" "+(x>0?"+":"")+x).join(" · "):"otillräckligt underlag"));
+ for(const side of ["home","away"]){const t=v.players[side];if(!t)continue;line(d,t.team+" · "+(t.key_players.length?t.key_players.map(p=>p.name+" ("+p.minutes+" min)").join(", "):"nyckelspelare ej verifierade"));if(t.lineup)line(d,"Startelva ("+t.lineup.status+"): "+t.lineup.players.join(", "));for(const a of t.reported_absences)line(d,a.player+" · "+a.status)}
+ line(d,"Luckor: "+(v.gaps.map(k=>gaps[k]||k).join(", ")||"Inga identifierade inom kontrollerad täckning"));
+ }
+ }catch(e){s.textContent="V55–V57 saknas eller är ogiltig."}
+})();
+</script>
+</section>
 <section id="v52-v54-profiles" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
 <h2>V52–V54 · Resultatkomplettering, cuper och lagprofiler</h2>
 <p id="v54-status" role="status">Läser källkontroller…</p>
