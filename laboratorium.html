@@ -485,7 +485,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px;bor
  for(const r of c.runs.slice(0,12)){const p=document.createElement("p"),l=document.createElement("a");l.href="https://github.com/johanclaesson0-png/stryktipslabbet/actions/runs/"+r.id;l.textContent=r.created_at+" · "+r.event+" · "+(r.conclusion||r.status);p.append(l);runs.append(p)}
  }else line(runs,"Körningshistorik saknas eller är ännu inte kontrollerad.");
  const archive=group("Observationer per spelform");
- if(a){for(const [game,rows] of Object.entries(a.games)){line(archive,game+": "+rows.length+" arkiverade omgångar");for(const r of rows.slice(0,3))line(archive,"#"+r.draw_number+" · "+(r.distinct_observations??"okänt")+" observationer · i tidsfönstret: "+(r.window_observations??"okänt"))}line(archive,"Omgångar utan arkiv syns inte. Orsaken till en lucka måste kontrolleras.")}else line(archive,"Observationsrapport saknas.");
+ if(a){for(const [game,rows] of Object.entries(a.games)){line(archive,game+": "+rows.length+" arkiverade omgångar");for(const r of rows.slice(0,3))line(archive,"#"+r.draw_number+" · "+(r.distinct_observations??"okänt")+" observationer · fullständiga odds: "+(r.complete_odds_observations??"okänt")+" · endast kupong: "+(r.fixture_only_observations??"okänt")+" · i tidsfönstret: "+(r.window_observations??"okänt"))}line(archive,"Omgångar utan arkiv syns inte. Orsaken till en lucka måste kontrolleras.")}else line(archive,"Observationsrapport saknas.");
  const cov=group("Fotbollsdata");
  if(b){for(const r of b.team_and_form||[])line(cov,r.name+": "+r.detail);line(cov,"xG-lag med fem registrerade matcher: "+JSON.stringify(b.xg.teams_with_five_recent_xg));for(const r of b.english_results.leagues||[])line(cov,r.league+": "+(r.primary_matches??"okänt")+" primära matcher");for(const [k,v] of Object.entries(b.cup_coverage||{}))line(cov,k+": "+v.status+" · "+v.rows+" matcher")}else line(cov,"Datatäckning ännu okänd.");
  const rights=group("Källor och rättigheter");
@@ -529,6 +529,18 @@ line("Inventerade filer: "+Object.entries(d.files).map(([k,v])=>k+" "+v).join(" 
 for(const p of d.priorities)line(p);
 line("Rapportförekomst är inte validering. Inga nya modellvikter.");
 }catch{line("Revisionens data ännu inte tillgängliga.")}})();
+</script></section>
+<section class="panel" id="v112-operations"><h2>V103–V112 · Driftbevis</h2><p class="small">Insamlarnas egna kvittenser, inte en tolkning av gröna byggtester.</p><div id="v112-content" aria-live="polite"></div><script>
+(async()=>{const box=document.getElementById("v112-content"),line=(p,t)=>{const e=document.createElement("p");e.textContent=t;p.append(e)},group=(t)=>{const d=document.createElement("details"),s=document.createElement("summary");s.textContent=t;d.append(s);box.append(d);return d};
+const state={saved:"sparad observation",saved_without_complete_odds:"sparad, ofullständiga odds",throttled:"planerad paus",no_open_draw:"ingen identifierad öppen omgång",rejected:"avvisat underlag",fetch_error:"hämtfel",error:"fel",mixed:"blandade resultat",not_reported:"ingen kvittens",verified_before_close:"återläst före stopp",verified_after_close:"återläst efter stopp",mismatch:"avvikelse",no_local_archive:"lokalt arkiv saknas",not_checked:"ej kontrollerat",remote_unavailable:"fjärrkontroll ej tillgänglig",unavailable:"okänt",invalid_local_archive:"ogiltigt lokalt arkiv"};
+try{const r=await fetch("./data/v112/latest.json",{cache:"no-store"});if(!r.ok)throw Error();const d=await r.json();if(d.schema!=="v108-v112-operational-integrity-v1")throw Error();
+const a=group("Insamlingsresultat");a.open=true;line(a,"Rapporttid "+new Date(d.generated_at).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm"}));
+for(const [k,v] of Object.entries(d.collectors))line(a,k+" · "+(state[v.status]||v.status)+(v.counts?" · "+Object.entries(v.counts).map(([k,n])=>k+" "+n).join(", "):""));
+if(d.run_id&&/^\d+$/.test(d.run_id)){const l=document.createElement("a");l.href="https://github.com/johanclaesson0-png/stryktipslabbet/actions/runs/"+d.run_id;l.textContent="Öppna körning och kvittens";a.append(l)}
+const b=group("Arkivkontroll V98");line(b,state[d.archive_receipt_status]||d.archive_receipt_status);line(b,"Återläsning efter stopp är inte bevis för publicering före stopp.");
+const c=group("Insamlingsintervall och färskhetskrav");if(d.cadence.age_minutes!=null)line(c,"Ålder "+d.cadence.age_minutes+" min · planerat intervall "+d.cadence.planned_interval_minutes+" min · kvalitetsgräns "+d.cadence.quality_limit_minutes+" min. "+(d.cadence.quality_stale?"Underlag gammalt.":"Inom kvalitetsgräns."));else line(c,"Ingen aktuell observation.");
+const f=group("Källtider och lagringsinventering");for(const v of d.source_clocks)line(f,v.source+" · "+(v.recorded_fetch_time||"okänd hämtningstid"));for(const v of d.storage)line(f,v.source+" · "+v.file_count+" filer i valda sökvägar · rättigheter behöver granskas");line(f,"Inventering, inte juridiskt godkännande eller fullständig säkerhetsskanning.");
+}catch{line(box,"Driftbevis saknas eller är ogiltigt.")}})();
 </script></section>
 <section class="panel" id="project-audit"><h2>V85–V87 · Projektrevision</h2><p id="audit-status" role="status">Läser revision…</p><div id="audit-items"></div><script>
 (async()=>{const s=document.getElementById("audit-status"),box=document.getElementById("audit-items");function line(t){const p=document.createElement("p");p.textContent=t;box.append(p)}

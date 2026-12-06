@@ -62,6 +62,11 @@ def valid_archive(d,snap,now):
     if not isinstance(rows,list) or len(rows)!=13:return False
     for a,b in zip(rows,snap["matches"]):
         if not isinstance(a,dict) or any(a.get(k)!=b.get(k) for k in ("number","home","away")):return False
+        sides=a.get("sides")
+        if not isinstance(sides,list) or len(sides)!=2:return False
+        for side,v in zip(("home","away"),sides):
+            if not isinstance(v,dict) or v.get("side")!=side or v.get("team")!=b[side] or v.get("lineup") not in ("unknown","confirmed","provider_listed","conflict"):return False
+            if any(v.get(k) is not None and type(v[k]) is not bool for k in ("absence_report_available","normal_lineup_window_after_close")):return False
         if type(a.get("quality_reviewed")) is not bool or type(a.get("complete")) is not bool or not isinstance(a.get("gaps"),list) or not all(isinstance(g,str) for g in a["gaps"]):return False
     return True
 
@@ -93,7 +98,7 @@ def evaluate(data,now):
         rows.append({"draw_number":n,"frozen_at":d["frozen_at"],
                      "matches":[{"number":m["number"],"home":m["home"],"away":m["away"],
                                  "quality_reviewed":m["quality_reviewed"],"complete":m["complete"],
-                                 "gaps":m["gaps"],"official_outcome":result["outcome"][m["number"]-1]} for m in d["matches"]]})
+                                 "gaps":m["gaps"],"sides":m["sides"],"official_outcome":result["outcome"][m["number"]-1]} for m in d["matches"]]})
     return {"schema":"v99-availability-evaluation-v1","generated_at":now.isoformat(),
             "settled_draws":len(rows),"pending":pending,"rejected":rejected,"draws":rows,
             "model_effect":0,"warning":"Local timestamped archives only; no independent publication proof or causal inference. No retrospective fill."}

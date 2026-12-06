@@ -15,6 +15,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      V106_LOG_DIR: .v106-run-${{ github.run_id }}-${{ github.run_attempt }}
     permissions:
       contents: write
       actions: read
@@ -192,6 +194,18 @@ jobs:
         env:
           V91_ACTIONS_TOKEN: ${{ github.token }}
         run: python -m scripts.v91_actions_evidence
+      - name: V103 – återläs informationsarkiv på remote main
+        run: python -m scripts.v103_archive_receipt
+      - name: V112 – sammanställ faktiska insamlingskvittenser
+        run: python -m scripts.v108_v112_operations
+      - name: Bevara driftkvittenser från denna körning
+        uses: actions/upload-artifact@v4
+        with:
+          name: v112-receipts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .site/data/v103/latest.json
+            .site/data/v112/latest.json
+          retention-days: 90
       - name: V100 – uppdatera revision efter faktiska driftkontroller
         run: python -m scripts.v100_v102_review
       - name: Ladda upp Pages-artefakt

@@ -1230,6 +1230,10 @@ def main(test_now=None):
     publish_availability(root / "data", dest / "data", now)
     from scripts.v100_v102_review import publish as publish_project_review
     publish_project_review(root, dest / "data", now)
+    from scripts.v103_archive_receipt import publish as publish_receipt
+    publish_receipt(root, dest / "data", now)
+    from scripts.v108_v112_operations import publish as publish_operations
+    publish_operations(root, dest / "data", now)
     print("Publika filer:", [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()])
 
 
