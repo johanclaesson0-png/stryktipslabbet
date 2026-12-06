@@ -9,7 +9,7 @@ from pathlib import Path
 import math
 from scripts.v19_evaluation import choose_report, score, valid_p
 from scripts.v40_learning import pick_source
-from scripts.v38_v39_review import review
+from scripts.v38_v39_review import review, aligned
 from scripts.match_insights import validate as validate_insights
 from scripts.analyze import optimize,selected_signs,correct_rows
 from scripts.v35_quality import timestamp
@@ -40,15 +40,13 @@ def fresh_adjusted(facts,cutoff):
         return sum(g["points"]+.5*(g["opponent_pre_form_ppg"]-1.5) for g in eligible)/len(eligible)
     except (KeyError,TypeError,ValueError,AttributeError):return None
 
-def records(base,official,insights,moves,now):
-    if not validate_insights(insights,base):insights={}
+def features(base,insights,moves,now):
+    obs=timestamp(base["observed_at_utc"]);close=timestamp(base["reg_close_time"])
+    if not validate_insights(insights,base) or not aligned(insights,base,obs,close,now,("source_observed_at_utc",)):insights={}
     rr=review(base,{},insights,moves,{},{},now)
     ix={m["number"]:m for m in insights.get("matches",[])}
     by={m["number"]:m for m in rr["matches"]}
-    obs=timestamp(base["observed_at_utc"]);close=timestamp(base["reg_close_time"]);seen=timestamp(official["observed_at_utc"])
-    if not obs or not close or not seen or not obs<close<=seen<=now or official["draw_number"]!=base["draw_number"]:raise ValueError("invalid result timing")
-    outcome=official["outcome"]
-    if len(outcome)!=13 or any(x not in SIGNS for x in outcome):raise ValueError("invalid outcome")
+    obs=timestamp(base["observed_at_utc"])
     rows=[]
     for m in base["matches"]:
         n=m["number"];p=m["p"];r=by[n];i=ix.get(n,{})
@@ -65,8 +63,16 @@ def records(base,official,insights,moves,now):
         if hp is not None and ap is not None and same_league:
             gap=hp-ap
             form="home" if gap>=.5 else "away" if gap<=-.5 else "even"
-        rows.append({"number":n,"p":p,"actual":outcome[n-1],"favorite":r["favorite"],
+        rows.append({"number":n,"p":p,"favorite":r["favorite"],
                      "group":group,"form":form,"flags":sorted(flags)})
+    return rows
+
+def records(base,official,insights,moves,now):
+    obs=timestamp(base["observed_at_utc"]);close=timestamp(base["reg_close_time"]);seen=timestamp(official["observed_at_utc"])
+    if not obs or not close or not seen or not obs<close<=seen<=now or official["draw_number"]!=base["draw_number"]:raise ValueError("invalid result timing")
+    outcome=official["outcome"]
+    if len(outcome)!=13 or any(x not in SIGNS for x in outcome):raise ValueError("invalid outcome")
+    rows=[{**m,"actual":outcome[m["number"]-1]} for m in features(base,insights,moves,now)]
     return {"draw":base["draw_number"],"observed":obs.isoformat(),"close":close.isoformat(),
             "result_seen":seen.isoformat(),"rows":rows,"payouts":official["payouts"]}
 
@@ -127,7 +133,7 @@ def compare_systems(p,q,outcome,payouts,budget=1800):
                 value=s+math.log(sum(v[j] for j in range(3) if mask&(1<<j)))
                 if new not in nxt or value>nxt[new][0]:nxt[new]=(value,ms+(mask,))
         dp=nxt
-    qm=dp[cost][1]
+    qm=masks if p==q else dp[cost][1]
     a=[selected_signs(m) for m in masks];b=[selected_signs(m) for m in qm]
     assert math.prod(map(len,a))==math.prod(map(len,b))==cost
     def settle(choices):

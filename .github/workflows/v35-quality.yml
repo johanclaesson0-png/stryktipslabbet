@@ -73,5 +73,15 @@ jobs:
           assert validation['matches']==13*validation['draws']
           assert 'v42-validation' in (site/'index.html').read_text()
           print('V42 summary',json.dumps(validation,ensure_ascii=False))
+          inventory=json.loads((site/'data/v43/latest.json').read_text())
+          frozen=json.loads((site/'data/v44/latest.json').read_text())
+          future=json.loads((site/'data/v45/latest.json').read_text())
+          assert inventory['schema']=='v43-evidence-inventory-v1' and inventory['model_effect']==0
+          assert frozen['schema']=='v44-archive-status-v1'
+          assert future['schema']=='v45-prospective-evaluation-v1' and future['model_effect']==0
+          assert 'v43-v45-evidence' in (site/'index.html').read_text()
+          print('V43 summary',json.dumps({k:v for k,v in inventory.items() if k!='draws'},ensure_ascii=False))
+          print('V44 status',json.dumps(frozen,ensure_ascii=False))
+          print('V45 summary',json.dumps(future,ensure_ascii=False))
           print('V35 statusrapport byggd och startsidan ansluten')
           PY

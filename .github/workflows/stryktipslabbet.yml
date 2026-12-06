@@ -121,6 +121,8 @@ jobs:
         run: python -m scripts.v38_v39_review
       - name: V41 – arkivera veckofas före spelstopp
         run: python -m scripts.v41_cycle
+      - name: V44 – frys experiment i förregistrerat tidsfönster
+        run: python -m scripts.v44_experiment
       - name: Spara endast offentliga källobservationer
         run: |
           git config user.name 'github-actions[bot]'
