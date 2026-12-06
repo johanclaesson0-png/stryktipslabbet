@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101924"><title>Matchöversikt – Stryktipslabbet</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1420;--surface:#162436;--stroke:#2b4258;--text:#f4f8fc;--muted:#b4c6d8;--mint:#76e5b2;--blue:#aed1ff}*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial}main{max-width:1024px;margin:auto;padding:20px 16px 48px}header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}.brand{font-size:23px;font-weight:850;color:var(--text);text-decoration:none}.brand span,a[aria-current]{color:var(--mint)}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}a{color:var(--blue)}h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:8px 0}h2{font-size:18px;margin:0 0 8px}p{margin:8px 0}.muted,small{color:var(--muted)}.status{background:var(--surface);border:1px solid var(--stroke);border-radius:12px;padding:12px;margin:16px 0}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}button{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--stroke);border-radius:8px;padding:8px 12px;cursor:pointer}button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.matchcard{background:var(--surface);border:1px solid var(--stroke);border-radius:14px;margin:10px 0;padding:14px}.matchcard summary{cursor:pointer;list-style-position:outside;margin-left:12px}.matchhead{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center}.matchhead b{overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted)}.matrix{display:grid;grid-template-columns:1.2fr repeat(3,minmax(0,1fr));gap:4px;text-align:center;margin:14px 0;font-variant-numeric:tabular-nums}.matrix span{padding:5px 2px;background:#101c2b;border-radius:4px}.matrix .rowname{text-align:left;color:var(--muted);font-size:13px}.gap{color:#ffcf88}.footer{margin-top:24px;font-size:13px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:500px){main{padding:14px 12px 40px}.matchcard{padding:11px}.matchhead{grid-template-columns:22px minmax(0,1fr);gap:5px}.matchhead .meta{grid-column:2}.matrix{font-size:14px}nav{gap:12px}}
+</style></head><body><main>
+<header><a class="brand" href="./index.html">STRYKTIPS<span>LABBET</span></a><nav aria-label="Huvudnavigation"><a href="./index.html">Översikt</a><a href="./matcher.html" aria-current="page">Matcher</a><a href="./laboratorium.html">Laboratorium</a><a href="./veckans-analys.html">Historik</a></nav></header>
+<h1>Matchöversikt</h1><p class="muted">Odds, streck och verifierad matchinformation. Öppna en match för detaljer. Ingen ny modelljustering.</p>
+<p id="round-status" class="status" role="status">Läser senaste verifierade kupong…</p>
+<div class="controls" id="filters" hidden><button type="button" aria-pressed="true" id="all">Alla matcher</button><button type="button" aria-pressed="false" id="gaps">Informationsluckor</button><span class="muted" id="count" aria-live="polite"></span></div>
+<div id="match-list"></div><p class="footer"><a href="./truppkoll.html">Startelvor och skador</a> · <a href="./laboratorium.html#v38-review">Granskningsroller</a> · <a href="./laboratorium.html#v58-v60-review">Lagstyrka</a> · <a href="./v23-matchanalys.html">Fördjupad matchanalys</a></p>
+<p class="footer">Historiska odds är inte aktuella erbjudanden. Okänd truppstatus är inte skadefri. Inga garantier eller automatiska spel.</p></main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const fmt=s=>new Date(s).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm",dateStyle:"medium",timeStyle:"short"});
+const pct=n=>(100*n).toLocaleString("sv-SE",{maximumFractionDigits:1})+" %";
+async function get(path){try{const r=await fetch("./data/"+path,{cache:"no-store"});return r.ok?await r.json():null}catch{return null}}
+function add(parent,tag,text,cls){const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;parent.append(node);return node}
+function index(d){const m=d?.matches;if(!Array.isArray(m)||m.length!==13||new Set(m.map(x=>x.number)).size!==13||m.some(x=>!Number.isInteger(x.number)||x.number<1||x.number>13))return new Map();return new Map(m.map(x=>[x.number,x]))}
+function same(row,m){return row?.home===m.home&&row?.away===m.away}
+function fresh(d,now){const t=Date.parse(d?.generated_at);return Number.isFinite(t)&&t<=now&&now-t<=90*60000}
+function aligned(d,s,now,schema){return d?.schema===schema&&d.draw_number===s.draw_number&&d.source_snapshot_sha256===s.sha256&&Date.parse(d.observed_at)===Date.parse(s.observed_at_utc)&&Date.parse(d.reg_close_time)===Date.parse(s.reg_close_time)&&fresh(d,now)&&d.mode==="prospective"}
+function validVector(a,min,max){return Array.isArray(a)&&a.length===3&&a.every(x=>Number.isFinite(x)&&x>=min&&x<=max)}
+function validSnapshot(s,now){return s?.schema==="stryktipslabbet-live-snapshot-v7"&&Number.isInteger(s.draw_number)&&s.draw_number>0&&typeof s.sha256==="string"&&Date.parse(s.observed_at_utc)<=now&&Date.parse(s.observed_at_utc)<Date.parse(s.reg_close_time)&&index(s).size===13&&s.matches.every(m=>typeof m.home==="string"&&typeof m.away==="string"&&validVector(m.odds,1.00001,10000)&&validVector(m.streck,0,100))}
+function marketAligned(a,s){return a?.schema==="stryktipslabbet-frozen-analysis-v1"&&a.draw_number===s.draw_number&&a.source_snapshot_sha256===s.sha256&&Date.parse(a.observed_at_utc)===Date.parse(s.observed_at_utc)&&Date.parse(a.reg_close_time)===Date.parse(s.reg_close_time)&&index(a).size===13}
+async function init(){
+ const now=Date.now(),s=await get("latest.json");
+ if(!validSnapshot(s,now)){el("round-status").textContent="Ingen verifierad kupong kunde läsas.";return}
+ const closed=now>=Date.parse(s.reg_close_time),age=(now-Date.parse(s.observed_at_utc))/60000,limit=Date.parse(s.reg_close_time)-now>86400000?120:60;
+ const [a,q,r,z]=await Promise.all([get("analysis/"+s.draw_number+".json"),closed?null:get("v36/latest.json"),closed?null:get("v38/latest.json"),closed?get("results/"+s.draw_number+".json"):null]);
+ const am=marketAligned(a,s)?index(a):new Map();
+ const qm=!closed&&aligned(q,s,now,"v36-v37-match-quality-v1")?index(q):new Map(),rm=!closed&&aligned(r,s,now,"v38-v39-review-v1")?index(r):new Map();
+ const outcome=z?.schema==="stryktipslabbet-result-v7"&&z.draw_number===s.draw_number&&/^[1X2]{13}$/.test(z.outcome)&&Date.parse(z.observed_at_utc)>=Date.parse(s.reg_close_time)&&Date.parse(z.observed_at_utc)<=now?z.outcome:null;
+ el("round-status").textContent="Omgång "+s.draw_number+" · "+(closed?"Stängd – historisk oddsobservation":age>limit?"Öppen enligt spelstopp, observation för gammal":"Öppen enligt spelstopp")+" · Hämtad "+fmt(s.observed_at_utc)+" · Stopp "+fmt(s.reg_close_time)+(closed?(outcome?" · Officiellt facit tillgängligt":" · Facit saknas"):"");
+ const cards=[];
+ for(const m of [...s.matches].sort((a,b)=>a.number-b.number)){
+ const x=am.get(m.number),y=qm.get(m.number),v=rm.get(m.number);
+ const p=same(x,m)&&validVector(x.p,0,1)&&Math.abs(x.p.reduce((a,b)=>a+b,0)-1)<1e-6?x.p:null;
+ const quality=y?.home?.team===m.home&&y?.away?.team===m.away?y:null;
+ const rev=same(v,m)?v:null;
+ const gaps=closed?[]:[...(quality?quality.issues||[]:["Matchfakta saknas eller avviker"]),...(rev?rev.gaps||[]:["Granskningsrapport saknas eller avviker"])];
+ if(!closed&&age>limit)gaps.push("Oddsobservation äldre än gränsvärdet");
+ if(!p)gaps.push("Matchad sannolikhetsvektor saknas");
+ const unique=[...new Set(gaps)];const d=document.createElement("details");d.className="matchcard";const sum=document.createElement("summary");d.append(sum);const h=document.createElement("span");h.className="matchhead";sum.append(h);
+ add(h,"span",m.number+".","meta");add(h,"b",m.home+" – "+m.away);add(h,"span",outcome?"Facit "+outcome[m.number-1]:closed?"Historik":unique.length?"Luckor "+unique.length:quality?.state==="complete"?"Granskad":"Ofullständig","meta");
+ if(m.match_start&&Number.isFinite(Date.parse(m.match_start)))add(d,"p","Planerad avspark: "+fmt(m.match_start),"muted");
+ const matrix=document.createElement("div");matrix.className="matrix";d.append(matrix);
+ for(const row of [["","1","X","2"],["Odds",...m.odds.map(v=>v.toLocaleString("sv-SE",{minimumFractionDigits:2,maximumFractionDigits:2}))],["Folkets streck",...m.streck.map(v=>v+" %")],["Oddsmodell",...(p?p.map(pct):["—","—","—"])]]){
+ row.forEach((v,i)=>add(matrix,"span",v,i===0?"rowname":""));
+ }
+ if(closed)add(d,"p","Historisk observation; dagens lagprofiler används inte för att rekonstruera en förhandsanalys.","muted");
+ else{
+ add(d,"h2","Datakvalitet");
+ if(unique.length)for(const g of unique)add(d,"p",g,"gap");else add(d,"p","Inga rapporterade luckor i det kontrollerade underlaget. Inte en garanti för komplett data.","muted");
+ if(rev?.flags?.length){add(d,"h2","Beskrivande indikatorer");for(const f of rev.flags)if(typeof f.detail==="string")add(d,"p",f.detail)}
+ }
+ el("match-list").append(d);cards.push({d,gap:unique.length>0||(!closed&&quality?.state!=="complete")});
+ }
+ const filter=only=>{let count=0;for(const c of cards){c.d.hidden=only&&!c.gap;if(!c.d.hidden)count++}el("all").setAttribute("aria-pressed",String(!only));el("gaps").setAttribute("aria-pressed",String(only));el("count").textContent=count+" av 13 matcher"};
+ el("filters").hidden=false;el("gaps").hidden=closed;el("all").onclick=()=>filter(false);el("gaps").onclick=()=>filter(true);filter(false);
+}
+init().catch(()=>{el("round-status").textContent="Matchöversikten kunde inte läsas.";el("match-list").replaceChildren()});
+</script></body></html>
