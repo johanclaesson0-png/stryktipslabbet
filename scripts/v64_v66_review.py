@@ -108,7 +108,7 @@ def register(public):
                             "state":"no_test_data" if not n else "baseline_only" if not changed else "manual_review_only" if mode=="prospective" and changed>=300 and (active or {}).get("draws",0)>=30 else "insufficient_evidence"})
     return entries
 
-def publish(data,public,now,verified):
+def publish(data,public,now,verified,research=None):
     data=Path(data);public=Path(public)
     hist=read(public/"v40"/"latest.json");rounds=hist.get("rounds",[]) if hist.get("schema")=="v40-learning-v1" else []
     latest=None
@@ -121,7 +121,7 @@ def publish(data,public,now,verified):
             m=pick_source(data,"market_moves",base,now,("observed_at_utc",))
             rr=review(base,{},i,m,{},{},now)
             audit=audit_draw(base,official,i,m,now)
-            groups,_=prior_rows(data,now)
+            groups,_=prior_rows(data,now) if research is None else research
             latest={"draw":n,"observed_at":base["observed_at_utc"],"outcome":official["outcome"],
                     "balanced":audit["balanced"],"spikes":spike_review(base,rr),
                     "replay":replay(snap,base,official,groups)}
