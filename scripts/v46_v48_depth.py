@@ -108,6 +108,9 @@ def refresh(data,now):
             doc={"schema":SCHEMA,"kind":kind,"source":src,"license_url":LICENSE_URL,
                  "fetched_at":now.isoformat(),"raw_sha256":hashlib.sha256(raw).hexdigest(),
                  "input_counts":counts,"rows":rows}
+            # Immutable normalized source version: rolling upstream snapshots can drop older matches.
+            archive=Path(data)/"v46_v48"/"archive"/kind/(doc["raw_sha256"]+".json")
+            if not archive.exists():write_json(archive,doc)
             write_json(path,doc);write_json(state,{"attempted_at":now.isoformat(),"status":"ok","rows":len(rows)})
             print("V46–V48",kind,len(rows),"accepted English rows",flush=True)
         except (OSError,ValueError,TypeError,KeyError,AttributeError) as e:
@@ -212,6 +215,9 @@ def rolling_xg(rows,league,name,cutoff):
 def publish(data,public_data,now):
     data=Path(data);p=Path(public_data);odds=cache(data,"odds",now);xg=cache(data,"xg",now)
     od=summary(odds,"odds");x=summary(xg,"xg")
+    for kind,d in (("odds",od),("xg",x)):
+        d["refresh_status"]=read(cache_path(data,kind).with_suffix(".status.json"))
+        d["archive_versions"]=sum(1 for _ in (data/"v46_v48"/"archive"/kind).glob("*.json"))
     od.update(schema="v46-odds-history-v1",generated_at=now.isoformat(),model_effect=0,
               warning="Selected provider sample; pre-kickoff / closing odds are NOT timed Svenska Spel observations. No folkstreck. Not a coupon backtest.")
     x.update(schema="v47-xg-history-v1",generated_at=now.isoformat(),model_effect=0,
@@ -225,6 +231,7 @@ def publish(data,public_data,now):
         t=timestamp(schedule.get("fetched_at"))
         fixtures=schedule.get("fixtures",[]) if schedule.get("schema")=="v48-fixtures-v1" and schedule.get("season")==season and t and t<=now and now-t<=timedelta(days=3) else []
         report=audit_league(league,primary.get("matches",[]),current,fixtures,cutoff)
+        report["historical_primary_matches"]=sum(len(read(path).get("matches",[])) for path in (data/"form"/"leagues").glob("*/"+league+".json") if path.parent.name!=season)
         audits.append(report)
         names={name for r in current if r["league"]==league for name in (r["home"],r["away"])}
         form[league]={name:v for name in sorted(names) if (v:=rolling_xg(current,league,name,cutoff)) is not None}
