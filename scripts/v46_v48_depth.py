@@ -186,7 +186,7 @@ def audit_league(league,primary,candidate,schedule,cutoff):
     missing=[k for k in old if k not in new]
     conflicts=[k for k,v in old.items() if k in new and (new[k]["home_goals"],new[k]["away_goals"])!=v]
     score_conflicts=[k for k,v in known.items() if k in new and (new[k]["home_goals"],new[k]["away_goals"])!=v]
-    verified=[r for k,r in new.items() if k in old and (r["home_goals"],r["away_goals"])==old[k] or k in known and (r["home_goals"],r["away_goals"])==known[k]]
+    verified=[r for k,r in new.items() if k not in conflicts and k not in score_conflicts and (k in old or k in known)]
     fresh={t for r in new.values() if (date.fromisoformat(cutoff)-date.fromisoformat(r["date"])).days<=21 for t in (r["home"],r["away"])}
     expected=20 if league=="en.1" else 24
     full=(len(schedule)==expected*(expected-1) and len(due)>0 and set(new)==set(due)
@@ -228,8 +228,11 @@ def publish(data,public_data,now):
         audits.append(report)
         names={name for r in current if r["league"]==league for name in (r["home"],r["away"])}
         form[league]={name:v for name in sorted(names) if (v:=rolling_xg(current,league,name,cutoff)) is not None}
-    # Public only aggregate numbers; research rows remain separate, not ordinary forecast inputs.
+    # Public aggregates and attributed research team summaries, not ordinary forecast inputs.
     x["teams_with_five_recent_xg"]={k:len(v) for k,v in form.items()}
+    x["research_team_form"]=form
+    x["research_cutoff_date_exclusive"]=cutoff
+    x["research_form_warning"]="Descriptive provider-reported xG/xGA from five latest recorded matches; not independently verified or a frozen coupon input."
     for n,d in ((46,od),(47,x),(48,{"schema":"v48-english-audit-v1","generated_at":now.isoformat(),"season":season,
                 "leagues":audits,"model_effect":0,"warning":"No automatic production import. Result coverage and xG provenance are separate."})):
         write_json(p/f"v{n}"/"latest.json",d)
