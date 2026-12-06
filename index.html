@@ -30,6 +30,30 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1px;margin:10
 </head>
 <body><main>
 <header><div class="brand">STRYKTIPS<span>LABBET</span> ⚽</div><nav class="nav"><a href="./truppkoll.html" style="color:var(--mint);font-weight:800">Startelvor &amp; skador</a><a href="./infor-spelstopp.html" style="color:var(--mint);font-weight:800">Inför spelstopp · två modeller</a><a href="./v28-experiment.html" style="color:var(--mint);font-weight:800">Expertmodell · V25–V28</a><a href="./v24-expertbarometer.html" style="color:var(--mint);font-weight:800">Expertbarometer · V24</a><a href="./v23-matchanalys.html" style="color:var(--mint);font-weight:800">Matchanalys &amp; radpott · V23</a><a href="./v22-radoptimering.html" style="color:var(--mint);font-weight:800">Radoptimering · V22</a><a href="./spelvarde-och-spelformer.html" style="color:var(--mint);font-weight:800">Spelvärde & fler spel</a><a href="./spelarpaverkan.html" style="color:var(--mint);font-weight:800">Nyckelspelare · v17</a><a href="./marknad-och-form.html" style="color:var(--mint);font-weight:800">Odds & form · v13–14</a><a href="./datadjup.html" style="color:var(--mint);font-weight:800">Fem års data</a><a href="./spikvakt.html" style="color:var(--mint);font-weight:800">Spikvakten</a><a href="./spela-sjalv.html" style="color:var(--mint);font-weight:800">Spela själv · 100 kr</a><a href="./veckans-analys.html">Alla tips</a><a href="./fordjupning.html">Fördjupning</a><a href="./status.html">Uppdateringar</a></nav></header>
+<section id="v43-v45-evidence" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
+<h2>V43–V45 · Från historik till verkliga förhandstest</h2>
+<p id="v43-status" role="status">Läser evidensarkiv…</p>
+<div id="v43-leagues"></div><p id="v44-status"></p><div id="v45-results"></div>
+<script>
+(async()=>{
+ const s=document.getElementById("v43-status"),l=document.getElementById("v43-leagues"),f=document.getElementById("v44-status"),r=document.getElementById("v45-results");
+ try{
+ const [i,a,e]=await Promise.all(["v43/latest.json","v44/latest.json","v45/latest.json"].map(p=>fetch("./data/"+p,{cache:"no-store"}).then(x=>{if(!x.ok)throw Error();return x.json()})));
+ if(i.schema!=="v43-evidence-inventory-v1"||a.schema!=="v44-archive-status-v1"||e.schema!=="v45-prospective-evaluation-v1")throw Error();
+ s.textContent="Resultatarkiv: "+i.history_draws+" omgångar / "+i.history_matches+" matcher. Verkliga låsta odds: "+(i.counts.locked_odds_streck||0)+" omgångar; odds och verifierat facit: "+(i.counts.verified_settlement||0)+". xG ej integrerat.";
+ for(const [name,v] of Object.entries(i.league_coverage)){
+ const p=document.createElement("p");p.textContent=name+" · "+v.fresh_form_teams+"/"+v.teams+" färska lagobservationer · "+v.stale_teams+" gamla. Senaste registrerade liga, inte säker kupongtävling.";l.append(p)
+ }
+ const labels={recorded:"Förhandsarkiv återläst",awaiting_window:"Inväntar tidsfönster",closed_without_archive:"Stängd utan V44-arkiv",unverified:"Arkiv ej verifierat"};
+ f.textContent="V44 · Omgång "+a.draw_number+": "+(labels[a.status]||a.status)+(a.frozen_at?" · "+new Date(a.frozen_at).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm"})+" · träningsomgångar "+a.training_draws+(a.variant_status==="baseline_only"?" · endast baslinje":" · experiment"):"");
+ const p=document.createElement("p");p.textContent="V45 · "+e.settled_draws+" rättade förhandsarkiv, "+e.pending_draws+" inväntar facit, "+e.rejected_reports+" avvisade. "+e.warning;r.append(p);
+ for(const [key,v] of Object.entries(e.variants)){
+ const p=document.createElement("p");p.textContent=(key==="form"?"Form":"Indikatorer")+" · "+(v.metrics?v.metrics.matches+" testmatcher, "+v.metrics.adjusted_matches+" justerade. Brier odds "+v.metrics.market_brier.toFixed(5)+" / experiment "+v.metrics.candidate_brier.toFixed(5)+". Samma hypotetiska kostnad "+v.equal_cost_total+" kr per alternativ.":"Inga rättade verkliga förhandsprognoser ännu.")+" · "+(v.status==="manual_review_only"?"Manuell evidensgranskning krävs":"Otillräckligt evidensunderlag");r.append(p);
+ }
+ }catch(e){s.textContent="Evidensrapport saknas eller är ogiltig."}
+})();
+</script>
+</section>
 <section id="v42-validation" style="border:1px solid #536476;border-radius:12px;padding:14px;margin:12px 0">
 <h2>V42 · Tillför våra faktorer något utöver oddsen?</h2>
 <p id="v42-status" role="status">Läser kronologisk validering…</p>
