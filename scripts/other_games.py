@@ -240,10 +240,11 @@ def settlement(analysis,result):
             "hypothetical":True,"systems":statuses}
 
 
-def collect_product(data,game,now):
+def collect_product(data,game,now,telemetry=None):
     config=CATEGORIES[game];folder=data/"other_games"/game
     doc,raw,url=fetch(config["list_path"]+"/draws")
     found=draw_list(doc,game,now)
+    if telemetry is not None:telemetry.update(listed=len(found),saved=0,partial=0,throttled=0,rejected=0)
     if not found:
         print("V16:",game,"ingen identifierad öppen omgång")
         return 0
@@ -255,6 +256,7 @@ def collect_product(data,game,now):
         except (ValueError,OSError):pass
         if (current and current.get("draw_number")==num and
             (now-utc(current["observed_at_utc"])).total_seconds()<1800):
+            if telemetry is not None:telemetry["throttled"]+=1
             continue
         attempts=[(dict(entry),raw,url)]
         for detail in config["detail_paths"]:
@@ -272,6 +274,7 @@ def collect_product(data,game,now):
             except (ValueError,KeyError,TypeError) as exc:
                 print("V16 ogiltig kupong:",game,num,str(exc)[:120],file=sys.stderr)
         if snapshot is None:
+            if telemetry is not None:telemetry["rejected"]+=1
             continue
         hashpart=snapshot["source_snapshot_sha256"][:12]
         observed=instant(snapshot["observed_at_utc"])
@@ -283,6 +286,9 @@ def collect_product(data,game,now):
         derived=analyze(snapshot,datetime.now(timezone.utc))
         write_json(folder/"analysis"/(str(num)+".json"),derived)
         imported+=1
+        if telemetry is not None:
+            telemetry["saved"]+=1
+            telemetry["partial"]+=int(snapshot["with_valid_odds"]!=config["matches"])
         time.sleep(.1)
     # "latest" must mean the nearest upcoming draw, not whichever family draw
     # happened to be processed last.
@@ -309,12 +315,21 @@ def main():
     ap.add_argument("--outdir",default="data")
     args=ap.parse_args();root=Path(args.outdir)
     for game in CATEGORIES:
+        from scripts.v106_collection_log import record
+        started=datetime.now(timezone.utc);counts={}
         try:
-            count=collect_product(root,game,datetime.now(timezone.utc))
+            count=collect_product(root,game,started,counts)
+            if not counts.get("listed"):state="no_open_draw"
+            elif counts["rejected"] and (count or counts["throttled"]):state="mixed"
+            elif counts["rejected"]:state="rejected"
+            elif count:state="saved_without_complete_odds" if counts["partial"] else "saved"
+            else:state="throttled"
             print("V16:",game,"nya kuponger",count)
         except Exception as exc:
+            state="fetch_error" if isinstance(exc,OSError) and not counts else "error"
             print("V16:",game,"källa ej tillgänglig:",type(exc).__name__,str(exc)[:130],file=sys.stderr)
         folder=root/"other_games"/game
+        results_saved=0;results_unverified=0
         for f in sorted((folder/"analysis").glob("*.json"))[-5:]:
             try:
                 n=int(f.stem)
@@ -333,8 +348,12 @@ def main():
                 if result:
                     write_json(folder/"results"/f.name,result)
                     write_json(folder/"settlements"/f.name,settlement(analysis_doc,result))
+                    results_saved+=1
+                else:results_unverified+=1
             except (ValueError,OSError,TypeError,KeyError,json.JSONDecodeError) as exc:
+                results_unverified+=1
                 print("V16 rättning hoppades över:",game,str(exc)[:110],file=sys.stderr)
+        record(game,started,state,**counts,results_saved=results_saved,results_unverified=results_unverified)
 
 
 if __name__=="__main__":
