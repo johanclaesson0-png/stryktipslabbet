@@ -50,6 +50,18 @@ def prior_rows(data,obs):
                 v=(m["home_goals"],m["away_goals"])
                 if k in known and known[k]!=v:conflicts.add(k)
                 else:known[k]=v
+        # V52: the V37 alternative was selected for league form, but not
+        # read here. Reuse its exact coverage/overlap gate, never its raw rows.
+        from scripts.v37_alternative import choose,cache_path
+        selected,decision=choose(data,old.get("matches",[]) if ot and ot<=obs else [],season,league,cutoff,obs)
+        added=0
+        alt=read(cache_path(data,season,league)) if decision.get("eligible") else {}
+        for m in selected if decision.get("eligible") else []:
+            k=(m["date"],team(m["home"]),team(m["away"]))
+            if k not in due:continue
+            v=(m["home_goals"],m["away_goals"])
+            if k in known and known[k]!=v:conflicts.add(k)
+            elif k not in known:known[k]=v;added+=1
         rows={}
         for m in doc.get("rows",[]):
             if m["league"]!=league or not f"{y}-07-01"<=m["date"]<cutoff:continue
@@ -60,7 +72,9 @@ def prior_rows(data,obs):
         # that every scheduled match actually took place.
         out[league]={"fixtures":fixtures,"due":due,"verified":rows,"known":known,"conflicts":conflicts,
                      "teams":{x for p in pairs for x in p},"schedule_sha256":sch.get("sha256"),
-                     "schedule_fetched_at":st.isoformat()}
+                     "schedule_fetched_at":st.isoformat(),"alternative_added":added,
+                     "alternative_source":({"source":"OpenLigaDB","license":"ODbL-1.0",
+                       "url":alt.get("source_url"),"fetched_at":alt.get("fetched_at_utc"),"checked_at":alt.get("checked_at_utc")} if alt else None)}
     return out,({"raw_sha256":doc.get("raw_sha256"),"fetched_at":t.isoformat()} if t else None)
 
 def team_form(group,name,day):
@@ -152,7 +166,7 @@ def make(snap,groups,provenance,insights,moves,previous,now,diagnostic=False):
     doc={"schema":SCHEMA,"rules":RULES,"mode":"retrospective_diagnostic" if diagnostic else "prospective",
          "draw_number":snap["draw_number"],"observed_at":obs.isoformat(),"reg_close_time":close.isoformat(),"generated_at":now.isoformat(),
          "source_snapshot_sha256":snap["sha256"],"xg_source":provenance,
-         "schedules":{k:{"sha256":v["schedule_sha256"],"fetched_at":v["schedule_fetched_at"]} for k,v in groups.items()},
+         "schedules":{k:{"sha256":v["schedule_sha256"],"fetched_at":v["schedule_fetched_at"],"alternative_source":v.get("alternative_source")} for k,v in groups.items()},
          "training":[{"draw":d["draw"],"result_seen":d["result_seen"],"sha256":digest(d)} for d in prior],
          "matches":rows,"model_effect":0,"warning":"Research only. Fixed heuristic, league-only workload, no actual rest inference or verified xG methodology."}
     return {**doc,"report_sha256":digest(doc)}
@@ -166,6 +180,7 @@ def valid(doc,snap,now):
         if doc["draw_number"]<=DESIGN_END or doc["draw_number"]!=snap["draw_number"] or doc["source_snapshot_sha256"]!=snap["sha256"] or obs!=timestamp(snap["observed_at_utc"]) or close!=timestamp(snap["reg_close_time"]):return False
         if doc["xg_source"] and not timestamp(doc["xg_source"]["fetched_at"])<=obs:return False
         if any(not timestamp(s["fetched_at"])<=obs for s in doc["schedules"].values()):return False
+        if any(s.get("alternative_source") and (not timestamp(s["alternative_source"]["fetched_at"])<=timestamp(s["alternative_source"]["checked_at"])<=obs) for s in doc["schedules"].values()):return False
         if len({t["draw"] for t in doc["training"]})!=len(doc["training"]) or any(t["draw"]==doc["draw_number"] or not timestamp(t["result_seen"])<obs for t in doc["training"]):return False
         base=create_analysis(snap)
         if len(doc["matches"])!=13:return False
