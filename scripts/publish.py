@@ -1226,6 +1226,8 @@ def main(test_now=None):
         shutil.copy2(register, target)
     from scripts.v95_v96_coverage import publish as publish_football_coverage
     publish_football_coverage(root / "data", dest / "data", now)
+    from scripts.v97_v99_evidence import publish as publish_availability
+    publish_availability(root / "data", dest / "data", now)
     print("Publika filer:", [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()])
 
 
