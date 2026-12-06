@@ -125,5 +125,14 @@ jobs:
           print('V55 summary',json.dumps(v55,ensure_ascii=False))
           print('V56 summary',json.dumps({k:v for k,v in v56.items() if k!='matches'},ensure_ascii=False))
           print('V57 summary',json.dumps({k:v for k,v in v57.items() if k!='matches'},ensure_ascii=False))
+          v58=json.loads((site/'data/v58/latest.json').read_text())
+          v59=json.loads((site/'data/v59/latest.json').read_text())
+          v60=json.loads((site/'data/v60/latest.json').read_text())
+          assert v58['schema']=='v58-date-audit-v1' and v59['schema']=='v59-strength-v1' and v60['schema']=='v60-consolidated-v1'
+          assert all(x['model_effect']==0 for x in (v58,v59,v60))
+          assert 'v58-v60-review' in (site/'index.html').read_text()
+          print('V58 summary',json.dumps([{'league':x['league'],'due':x['due'],'known_results':x['known_results'],'crosschecked_xg':x['crosschecked_xg'],'date_corrections':len(x['date_corrections']),'gaps':len(x['remaining_gaps'])} for x in v58['leagues']],ensure_ascii=False))
+          print('V59 summary',json.dumps({k:{'coverage':v['coverage'],'eligible':v['rating_eligible'],'rated_teams':sum(t['rating'] is not None for t in v['teams'].values()),'adjusted_form_teams':sum(t['recent_adjusted_form'] is not None for t in v['teams'].values())} for k,v in v59['leagues'].items()},ensure_ascii=False))
+          print('V60 summary',json.dumps({k:v for k,v in v60.items() if k!='matches'},ensure_ascii=False))
           print('V35 statusrapport byggd och startsidan ansluten')
           PY
