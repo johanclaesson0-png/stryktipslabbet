@@ -118,6 +118,9 @@ jobs:
       - name: V53 – kontrollera cuptävlingar i öppen katalog
         continue-on-error: true
         run: python -m scripts.v53_cup_load
+      - name: V55 – uppdatera aktuell engelsk resultatkandidat
+        continue-on-error: true
+        run: python -m scripts.v55_results
       - name: Bygg säker publiceringsmapp
         env:
           APIFOOTBALL_KEY_CONFIGURED: ${{ secrets.APIFOOTBALL_KEY != '' }}
