@@ -2,10 +2,10 @@
   "schema": "stryktipslabbet-spikvakt-v1",
   "version": "spikvakt-fixed-2026-11-13-v1",
   "draw_number": 4983,
-  "source_observed_at_utc": "2026-12-08T10:55:12.940006+00:00",
+  "source_observed_at_utc": "2026-12-08T22:24:08.552966+00:00",
   "reg_close_time": "2026-12-12T14:59:00+00:00",
-  "source_snapshot_sha256": "ada84f8272c29ab638d3a33957a8863b60a8419908d9f9c4413ce5c0c54bb725",
-  "created_at_utc": "2026-12-08T10:55:13.268169+00:00",
+  "source_snapshot_sha256": "7747a23c5891945343ef4cbe616d8d6b168253886bcfae9fa810a09ce78ef8c0",
+  "created_at_utc": "2026-12-08T22:24:08.800292+00:00",
   "spike_threshold": 0.55,
   "x_threshold": 0.27,
   "safe_penalty": 0.85,
@@ -19,8 +19,8 @@
         "1",
         "1X2",
         "1X2",
-        "1X",
         "1X2",
+        "12",
         "1X2",
         "1X2",
         "1",
@@ -29,9 +29,9 @@
         "1",
         "1X2"
       ],
-      "baseline_p13": 0.024887043,
+      "baseline_p13": 0.024790064,
       "baseline_miss_risk_spikes": 3,
-      "baseline_x_included": 7,
+      "baseline_x_included": 6,
       "risk_report": {
         "spikes": [
           {
@@ -50,10 +50,10 @@
             "home": "Sheffield U",
             "away": "Burnley",
             "chosen": "1",
-            "estimated_miss_probability": 0.507416,
+            "estimated_miss_probability": 0.509217,
             "high_risk": true,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.255366,
+            "extra_outcome_probability": 0.261309,
             "cost_if_added_without_rebalancing": 2916
           },
           {
@@ -113,8 +113,8 @@
             "1",
             "1X2",
             "1X2",
-            "1X",
             "1X2",
+            "12",
             "1X2",
             "1X2",
             "1",
@@ -123,9 +123,9 @@
             "1",
             "1X2"
           ],
-          "estimated_p13": 0.024887043,
+          "estimated_p13": 0.024790064,
           "miss_risk_spikes": 3,
-          "x_included": 7
+          "x_included": 6
         },
         {
           "key": "draw",
@@ -136,8 +136,8 @@
             "1",
             "1X2",
             "1X2",
-            "1X",
             "1X2",
+            "12",
             "1X2",
             "1X2",
             "1",
@@ -146,9 +146,9 @@
             "1",
             "1X2"
           ],
-          "estimated_p13": 0.024887043,
+          "estimated_p13": 0.024790064,
           "miss_risk_spikes": 3,
-          "x_included": 7
+          "x_included": 6
         }
       ]
     },
@@ -170,7 +170,7 @@
         "1",
         "12"
       ],
-      "baseline_p13": 0.003478916,
+      "baseline_p13": 0.00342765,
       "baseline_miss_risk_spikes": 4,
       "baseline_x_included": 1,
       "risk_report": {
@@ -180,10 +180,10 @@
             "home": "Blackburn",
             "away": "Derby",
             "chosen": "1",
-            "estimated_miss_probability": 0.525151,
+            "estimated_miss_probability": 0.530432,
             "high_risk": true,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.276769,
+            "extra_outcome_probability": 0.272482,
             "cost_if_added_without_rebalancing": 192
           },
           {
@@ -202,10 +202,10 @@
             "home": "Sheffield U",
             "away": "Burnley",
             "chosen": "1",
-            "estimated_miss_probability": 0.507416,
+            "estimated_miss_probability": 0.509217,
             "high_risk": true,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.255366,
+            "extra_outcome_probability": 0.261309,
             "cost_if_added_without_rebalancing": 192
           },
           {
@@ -259,8 +259,8 @@
             "home": "Charlton",
             "away": "Swansea",
             "x_probability": 0.277861,
-            "crowd_x_percentage": 26.0,
-            "x_minus_crowd_percentage_points": 1.786,
+            "crowd_x_percentage": 27.0,
+            "x_minus_crowd_percentage_points": 0.786,
             "extra_row_cost_to_include_x_alone": 144,
             "requires_rebalancing": true
           },
@@ -268,9 +268,9 @@
             "number": 5,
             "home": "Blackburn",
             "away": "Derby",
-            "x_probability": 0.276769,
-            "crowd_x_percentage": 25.0,
-            "x_minus_crowd_percentage_points": 2.677,
+            "x_probability": 0.272482,
+            "crowd_x_percentage": 23.0,
+            "x_minus_crowd_percentage_points": 4.248,
             "extra_row_cost_to_include_x_alone": 192,
             "requires_rebalancing": true
           }
@@ -296,7 +296,7 @@
             "1",
             "12"
           ],
-          "estimated_p13": 0.003478916,
+          "estimated_p13": 0.00342765,
           "miss_risk_spikes": 4,
           "x_included": 1
         },
@@ -319,7 +319,7 @@
             "1",
             "12"
           ],
-          "estimated_p13": 0.003478916,
+          "estimated_p13": 0.00342765,
           "miss_risk_spikes": 4,
           "x_included": 1
         }
