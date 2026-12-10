@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime, timedelta, timezone
-from scripts.collect import choose_draw, parse_draw, parse_result, should_collect
+from scripts.collect import choose_draw, parse_draw, parse_result, should_collect, collection_interval_minutes
 from scripts.publish import valid_snapshot, valid_result
 
 NOW = datetime(2026, 11, 12, 18, 0, tzinfo=timezone.utc)
@@ -67,7 +67,17 @@ class TestDataIntegrity(unittest.TestCase):
 
     def test_skip_fresh_snapshot(self):
         snap = parse_draw(sample(), 9999, NOW)
-        self.assertFalse(should_collect(snap, NOW + timedelta(minutes=30)))
+        self.assertFalse(should_collect(snap, NOW + timedelta(minutes=29)))
+        self.assertTrue(should_collect(snap, NOW + timedelta(minutes=30)))
+
+    def test_collection_cadence_leaves_freshness_headroom(self):
+        for hours,expected in [(72,60),(25,60),(24,30),(6,30),(1,30)]:
+            with self.subTest(hours=hours):
+                self.assertEqual(collection_interval_minutes(NOW + timedelta(hours=hours), NOW), expected)
+        snap = parse_draw(sample(), 9999, NOW)
+        snap['reg_close_time']=(NOW+timedelta(days=3)).isoformat()
+        self.assertFalse(should_collect(snap, NOW+timedelta(minutes=59)))
+        self.assertTrue(should_collect(snap, NOW+timedelta(minutes=60)))
 
     def test_result_validation(self):
         doc = {"result": {
