@@ -9,7 +9,7 @@ from scripts.v35_quality import read,timestamp
 from scripts.v46_v48_depth import cache,team
 from scripts.v88_v90_audit import GAMES,valid_other
 from scripts.v53_cup_load import observations,cup_load
-from scripts.v55_results import SCHEMA as RESULT_SCHEMA,REFERENCE,LICENSE
+from scripts.v55_results import SCHEMA as RESULT_SCHEMA,REFERENCE,LICENSE,lower_league_report
 
 def collection_receipts(data,report,now):
     result={}
@@ -149,6 +149,7 @@ def build(data,public,now):
     op=read(public/"v112/latest.json");snap=read(public/"latest.json")
     out={"schema":"v113-v122-source-quality-v1","generated_at":now.isoformat(),"run_id":op.get("run_id"),"run_attempt":op.get("run_attempt"),
          "model_effect":0,"collection_receipts":collection_receipts(data,op,now),"championship":championship(data,now),
+         "lower_league_candidate":lower_league_report(data,now),
          "matches":[],"status":"unavailable","warning":"Research only. No absence, freshness, source agreement or identity proxy is a forecast adjustment."}
     if not valid_snapshot(snap,now) or not snap.get("sha256"):return out
     close=timestamp(snap["reg_close_time"]);obs=timestamp(snap["observed_at_utc"])
