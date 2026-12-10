@@ -52,7 +52,8 @@ try:
             assert page.locator("#v112-operations summary").count()==4
             page.locator("#v122-source-quality").scroll_into_view_if_needed()
             page.locator("#v122-source-quality summary").first.wait_for(state="visible")
-            assert page.locator("#v122-source-quality > div > details").count()==3
+            assert page.locator("#v122-source-quality > div > details").count()==4
+            page.locator("#v122-source-quality summary").filter(has_text="League One och League Two").wait_for(state="visible")
             page.locator("#v150-release").scroll_into_view_if_needed()
             page.locator("#v150-release summary").first.wait_for(state="visible")
             assert page.locator("#v150-release > div > details").count()==4
