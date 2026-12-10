@@ -16,6 +16,7 @@ import sys
 from scripts.analyze import correct_rows, evaluate_probability, valid_analysis
 from scripts.solo import validate as valid_personal
 from scripts.collect import write_json
+from scripts.form_quality import fresh_form
 from scripts.publish import instant, valid_result
 
 SCHEMA = "stryktipslabbet-form-model-v1"
@@ -131,17 +132,6 @@ def source_ok(base, personal, form, when):
                 return False
         return True
     except (KeyError, TypeError, ValueError, OverflowError):
-        return False
-
-
-def fresh_form(team, cutoff):
-    # Only for explicitly versioned new source reports. Archived V14 reports
-    # remain reproducible under the rules that existed when they were frozen.
-    try:
-        from datetime import date
-        age = (date.fromisoformat(cutoff)-date.fromisoformat(team["last_match_date"])).days
-        return 0 < age <= 21 and team["last5"]["n"] >= 5
-    except (ValueError,TypeError,KeyError):
         return False
 
 

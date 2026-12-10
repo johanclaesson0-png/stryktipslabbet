@@ -57,19 +57,30 @@ def build(data, now, key_configured=False, publication_approved=False):
     # V36: a matching file/hash does not establish usable form.
     if valid:
         deep=read(data/"match_insights"/f"{n}.json")
-        if (deep.get("draw_number")==n and deep.get("source_snapshot_sha256")==snapshot["sha256"]
-                and timestamp(deep.get("source_observed_at_utc"))==obs):
-            sides=[m.get(k,{}) for m in deep.get("matches",[]) for k in ("home_facts","away_facts")]
-            usable=sum(type(s.get("days_since_last_match_at_observation")) is int
-                       and 0<s["days_since_last_match_at_observation"]<=21
-                       and len(s.get("last10_matches") or [])>=5 for s in sides)
-        else:
-            usable=0
+        records=deep.get("matches")
+        expected={m["number"]:(m.get("home"),m.get("away")) for m in matches}
+        aligned_deep=(deep.get("draw_number")==n and deep.get("source_snapshot_sha256")==snapshot["sha256"]
+                      and timestamp(deep.get("source_observed_at_utc"))==obs
+                      and timestamp(deep.get("reg_close_time"))==close
+                      and isinstance(records,list) and len(records)==13
+                      and all(isinstance(m,dict) and type(m.get("number")) is int for m in records))
+        if aligned_deep:
+            actual={m["number"]:(m.get("home"),m.get("away")) for m in records}
+            aligned_deep=actual==expected and all(all(isinstance(t,str) and t.strip() for t in pair) for pair in expected.values())
+        usable=0
+        if aligned_deep:
+            for m in records:
+                for side in ("home","away"):
+                    f=m.get(side+"_facts")
+                    if not isinstance(f,dict) or f.get("team")!=m[side]:continue
+                    days=f.get("days_since_last_match_at_observation");recent=f.get("last10_matches")
+                    if type(days) is int and 0<days<=21 and isinstance(recent,list) and len(recent)>=5:
+                        usable+=1
         if usable<26:
             for row in rows:
                 if row["name"] in ("Matchfakta","Formmodell") and row["state"] in ("ok","closed","stale"):
-                    row["state"]="partial"
-                    row["detail"]=f"{usable}/26 lag med minst fem registrerade matcher och senaste match högst 21 dagar gammal; se V36"
+                    if row["state"]=="ok":row["state"]="partial"
+                    row["detail"]+=f"; {usable}/26 lag med minst fem registrerade matcher och senaste match högst 21 dagar gammal; se V36"
     def current(name):
         d = read(data / name / "latest.json")
         return d if valid and d.get("draw_number") == n and timestamp(d.get("market_observed_at")) == obs and timestamp(d.get("reg_close_time")) == close and timestamp(d.get("generated_at")) is not None and obs <= timestamp(d["generated_at"]) <= now and timestamp(d["generated_at"]) < close else {}
