@@ -147,7 +147,10 @@ def choose_draw(doc, now):
 
 def collection_interval_minutes(close, now):
     hours=(close-now).total_seconds()/3600
-    return 360 if hours>48 else 120 if hours>24 else 60 if hours>6 else 30
+    # Leave headroom for the existing 30-minute scheduled workflow and
+    # V41 freshness gates (120 minutes early, 60 in the final 24 hours).
+    # This is a minimum interval, not a guarantee of runner execution.
+    return 60 if hours>24 else 30
 
 
 def should_collect(latest, now):
