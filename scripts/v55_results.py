@@ -12,14 +12,14 @@ CREDIT="English Football League Data, compiled and maintained by Sean Elvidge"
 LICENSE="https://creativecommons.org/licenses/by/4.0/"
 SCHEMA="v55-current-result-candidate-v1"
 
-def parse(raw,now):
+def parse(raw,now,tiers=("1","2")):
     y=now.year if now.month>=7 else now.year-1
     season=f"{y}/{y+1}";rows=[];seen=set()
     reader=csv.DictReader(io.StringIO(raw.decode("utf-8-sig"),newline=""))
     required={"Date","Season","HomeTeam","AwayTeam","Score","hGoal","aGoal","Division","Tier","Result","Expunged"}
     if not reader.fieldnames or not required.issubset(reader.fieldnames):raise ValueError("unexpected CSV")
     for r in reader:
-        if r["Season"]!=season or r["Tier"] not in ("1","2") or r["Expunged"]!="0":continue
+        if r["Season"]!=season or r["Tier"] not in tiers or r["Expunged"]!="0":continue
         d=date.fromisoformat(r["Date"])
         if d>=now.date():continue
         if d<date(y,7,1):raise ValueError("invalid season date")
@@ -30,6 +30,48 @@ def parse(raw,now):
     if not rows:raise ValueError("empty current season")
     return {"schema":SCHEMA,"source":REFERENCE,"credit":CREDIT,"license":LICENSE,"fetched_at":now.isoformat(),
             "raw_sha256":hashlib.sha256(raw).hexdigest(),"rows":rows}
+
+def lower_league_inventory(raw,now):
+    """Audit the existing download only; do not retain or promote extra score rows."""
+    out={}
+    for tier in ("3","4"):
+        try:
+            rows=parse(raw,now,tiers=(tier,))["rows"]
+            teams={}
+            for row in rows:
+                for name in (row["home"],row["away"]):
+                    teams.setdefault(name,[]).append(row["date"])
+            recent=sum(len(dates)>=5 and 0<(now.date()-date.fromisoformat(max(dates))).days<=21 for dates in teams.values())
+            out["en."+tier]={"status":"observed_unverified","results":len(rows),"teams":len(teams),
+                "teams_with_five_and_recent":recent,"latest_match_date":max(r["date"] for r in rows),
+                "schedule_verified":False,"production_eligible":False}
+        except (ValueError,TypeError,KeyError,AttributeError,OverflowError):
+            out["en."+tier]={"status":"unavailable","production_eligible":False,"schedule_verified":False}
+    return out
+
+def lower_league_report(data,now):
+    d=read(Path(data)/"v55"/"candidate.json");t=timestamp(d.get("fetched_at"))
+    out={"status":"unavailable","production_eligible":False,"leagues":{}}
+    if not (d.get("schema")==SCHEMA and d.get("source")==REFERENCE and d.get("license")==LICENSE and t and t<=now and now-t<=timedelta(days=3)):
+        return out
+    inventory=d.get("lower_league_inventory")
+    if not isinstance(inventory,dict):return out
+    out.update(status="observed_unverified",fetched_at=t.isoformat(),credit=CREDIT,source=REFERENCE,license=LICENSE)
+    for league in ("en.3","en.4"):
+        r=inventory.get(league)
+        if not isinstance(r,dict):continue
+        row={"status":"unavailable","production_eligible":False,"schedule_verified":False}
+        if r.get("status")=="observed_unverified":
+            try:
+                n,teams,recent=(r[k] for k in ("results","teams","teams_with_five_and_recent"))
+                age=(now.date()-date.fromisoformat(r["latest_match_date"])).days
+                if all(type(v) is int for v in (n,teams,recent)) and 0<n<=552 and 0<teams<=24 and 0<=recent<=teams and 0<age:
+                    row.update(status="stale" if age>21 else "observed_unverified",results=n,teams=teams,
+                        teams_with_five_and_recent=recent if now.date()==t.date() else None,
+                        latest_match_date=r["latest_match_date"],match_age_days=age)
+            except (ValueError,TypeError,KeyError):pass
+        out["leagues"][league]=row
+    return out
 
 def refresh(data,now):
     folder=Path(data)/"v55";state=folder/"status.json";last=timestamp(read(state).get("attempted_at"))
@@ -43,6 +85,7 @@ def refresh(data,now):
             if len(raw)>32_000_000:raise ValueError("oversized")
         completed=datetime.now(timezone.utc)
         d=parse(raw,completed)
+        d["lower_league_inventory"]=lower_league_inventory(raw,completed)
         # Only current-season score facts, not raw database or rankings.
         write_json(folder/"candidate.json",d)
         write_json(state,{"attempted_at":now.isoformat(),"status":"ok","rows":len(d["rows"])})

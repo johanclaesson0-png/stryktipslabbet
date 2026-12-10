@@ -16,6 +16,29 @@ def base():
     return {"draw_number":4983,"source_snapshot_sha256":"a"*64,"observed_at_utc":(NOW-timedelta(minutes=20)).isoformat(),
             "reg_close_time":(NOW+timedelta(hours=1)).isoformat(),"matches":fixtures()}
 class ResultTests(unittest.TestCase):
+    def test_lower_tier_audit_is_separate_and_fails_closed(self):
+        from scripts.v55_results import lower_league_inventory,lower_league_report
+        tier3=[r.replace("Championship,2","League One,3") for r in source_rows(21)]
+        tier4=[r.replace("Championship,2","League Two,4") for r in source_rows(21)]
+        raw=(HEADER+"".join(source_rows()+tier3+tier4+[tier4[0]])).encode()
+        d=parse(raw,NOW)
+        self.assertEqual(len(d["rows"]),21)
+        inv=lower_league_inventory(raw,NOW)
+        self.assertEqual(inv["en.3"]["results"],21)
+        self.assertEqual(inv["en.4"]["status"],"unavailable")
+        self.assertNotIn("rows",inv["en.3"])
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp);d["lower_league_inventory"]=inv
+            write_json(p/"v55/candidate.json",d)
+            # Fixture names are synthetic and exceed the real 24-team bound.
+            self.assertEqual(lower_league_report(p,NOW)["leagues"]["en.3"]["status"],"unavailable")
+            d["lower_league_inventory"]["en.3"]["teams"]=24
+            write_json(p/"v55/candidate.json",d)
+            report=lower_league_report(p,NOW)
+            self.assertEqual(report["leagues"]["en.3"]["results"],21)
+            self.assertFalse(report["leagues"]["en.3"]["production_eligible"])
+            self.assertEqual(lower_league_report(p,NOW+timedelta(days=4))["status"],"unavailable")
+
     def test_candidate_duplicate_and_future(self):
         rows=source_rows()
         d=parse((HEADER+"".join(rows)+rows[0].replace("2026-12-05","2026-12-06")).encode(),NOW)
