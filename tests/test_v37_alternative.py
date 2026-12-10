@@ -79,6 +79,23 @@ class UpstreamTests(unittest.TestCase):
         self.assertTrue(improvement(rows[:20],rows))
         self.assertFalse(improvement(rows[:20],[{**m,"away_goals":8} for m in rows]))
         self.assertEqual(rows[-1]["home"],"hull")
+    def test_upstream_same_latest_date_fills_missing_results(self):
+        from scripts.v37_upstream import improvement
+        old=[{"date":"2026-09-20","home":"West Ham","away":"Bristol City","home_goals":1,"away_goals":0}]
+        added={"date":"2026-09-19","home":"Hull","away":"Coventry","home_goals":2,"away_goals":1}
+        new=[{**old[0],"home":"west ham united","away":"bristol city"},added]
+        self.assertTrue(improvement(old,new))
+        self.assertFalse(improvement(old,[{**new[0],"home_goals":2},added]))
+        self.assertFalse(improvement(old,[added]))
+        self.assertFalse(improvement(old,new+[dict(added,date="2026-09-18")]))
+        self.assertFalse(improvement(old,new+[new[0]]))
+        self.assertFalse(improvement(old+old,new))
+
+    def test_txt_reject_wrong_league(self):
+        from scripts.v37_upstream import parse_txt
+        with self.assertRaises(ValueError):
+            parse_txt("= English Premier League 2026/27\n",2026,"en.2",NOW)
+
     def test_txt_reject_wrong_season(self):
         from scripts.v37_upstream import parse_txt
         with self.assertRaises(ValueError):
