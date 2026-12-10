@@ -77,6 +77,23 @@ def championship(data,now):
     xg=cache(data,"xg",now)
     add("xg_dataset",[r for r in xg.get("rows",[]) if isinstance(r,dict) and r.get("league")=="en.2"])
     conflicts={k for k,v in scores.items() if len(set(v.values()))>1}|duplicates
+    def source_coverage(source):
+        keys={k for k in due if source in scores.get(k,{})}
+        clean=keys-conflicts
+        latest={}
+        for day,h,a in clean:
+            for name in (h,a):latest[name]=max(day,latest.get(name,""))
+        fresh={name for name,day in latest.items() if 0<(now.date()-date.fromisoformat(day)).days<=21}
+        return {"due_with_score":len(keys) if t else None,
+                "due_without_score":len(due-keys) if t else None,
+                "due_conflicting":len(keys&conflicts) if t else None,
+                "latest_uncontested_match":max(latest.values(),default=None),
+                "teams_with_recent_result":len(fresh) if t else None,
+                "status":"unknown" if not t or not keys else "conflict" if keys&conflicts else "stale" if not fresh else "partial" if len(fresh)<24 else "recent_for_all_teams",
+                "note":"Resultat på passerade schemadatum; uppskjutna matcher kan sakna resultat."}
+    primary_health=source_coverage("openfootball")
+    candidate_health=source_coverage("candidate")
+    candidate_health["production_eligible"]=False
     # Schedule and primary are the same source family, not independent corroboration.
     agreeing={k for k,v in scores.items() if len({"openfootball" if s=="schedule" else s for s in v})>=2 and k not in conflicts}
     return {"season":season,"status":"unknown" if not t else "stale" if now-t>timedelta(days=3) else "structurally_complete" if structurally_complete else "incomplete",
@@ -86,6 +103,7 @@ def championship(data,now):
             "fetched_at":t.isoformat() if t else None,"due_fixtures":len(due) if t else None,
             "due_with_recorded_score":len(due&set(scores)) if t else None,
             "due_without_recorded_score":len(due-set(scores)) if t else None,
+            "primary_archive":primary_health,"alternative_candidate":candidate_health,
             "cross_source_agreement":len(due&agreeing) if t else None,
             "conflicting_results":len(conflicts),"conflict_examples":[list(k) for k in sorted(conflicts)[:10]],
             "scores_outside_schedule":len(set(scores)-due) if t else None,

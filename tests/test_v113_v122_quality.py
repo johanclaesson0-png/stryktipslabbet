@@ -22,6 +22,24 @@ class SourceQualityTests(unittest.TestCase):
             self.assertEqual(a["due_without_recorded_score"],552)
             self.assertEqual(a["conflicting_results"],0)
 
+    def test_complete_schedule_does_not_imply_current_primary_results(self):
+        from scripts.v55_results import SCHEMA,REFERENCE,LICENSE
+        with TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            rows=[{"date":"2026-09-01" if (h+a)%2==0 else "2026-12-01","home":f"Club {h}","away":f"Club {a}","score":None} for h in range(24) for a in range(24) if a!=h]
+            schedule(d,rows=rows)
+            old=[{**r,"score":[1,0]} for r in rows if r["date"]=="2026-09-01"]
+            write_json(d/"form/leagues/2026-27/en.2.json",{"matches":old})
+            write_json(d/"v55/candidate.json",{"schema":SCHEMA,"source":REFERENCE,"license":LICENSE,"fetched_at":NOW.isoformat(),"rows":[{**r,"league":"en.2","score":[1,0]} for r in rows]})
+            a=championship(d,NOW)
+            self.assertEqual(a["status"],"structurally_complete")
+            self.assertEqual(a["primary_archive"]["due_with_score"],len(old))
+            self.assertEqual(a["primary_archive"]["teams_with_recent_result"],0)
+            self.assertEqual(a["primary_archive"]["status"],"stale")
+            self.assertEqual(a["alternative_candidate"]["due_with_score"],552)
+            self.assertEqual(a["alternative_candidate"]["teams_with_recent_result"],24)
+            self.assertFalse(a["alternative_candidate"]["production_eligible"])
+
     def test_duplicate_pair_does_not_pass(self):
         with TemporaryDirectory() as tmp:
             d=Path(tmp)
