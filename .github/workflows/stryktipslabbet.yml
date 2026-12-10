@@ -210,6 +210,8 @@ jobs:
         run: python -m scripts.v113_v122_quality
       - name: V100 – uppdatera revision efter faktiska driftkontroller
         run: python -m scripts.v100_v102_review
+      - name: V150 – slutlig releaseinventering efter driftkontroller
+        run: python -m scripts.v123_v150_release
       - name: Ladda upp Pages-artefakt
         uses: actions/upload-pages-artifact@v4
         with:
