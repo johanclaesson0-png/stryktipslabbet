@@ -15,7 +15,8 @@ DATE=re.compile(r"^\s+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+([A-Z][a-z]{2})\s+(\d{1,
 RESULT=re.compile(r"^\s+(?:\d{1,2}:\d{2}\s+)?(.+?)\s+v\s+(.+?)\s+(\d{1,2})-(\d{1,2})(?:\s+\(\d{1,2}-\d{1,2}\))?\s*$")
 
 def parse_txt(text,year,league,now):
-    if not text.startswith("= English ") or f"{year}/{str(year+1)[-2:]}" not in text.splitlines()[0]:
+    heading="= English "+{"en.1":"Premier League","en.2":"Championship"}.get(league,"")+" "+f"{year}/{str(year+1)[-2:]}"
+    if league not in PATHS or not text.splitlines() or text.splitlines()[0].strip()!=heading:
         raise ValueError("unexpected upstream heading")
     day=None;rows={};pairs=set()
     for line in text.splitlines():
@@ -40,8 +41,13 @@ def parse_txt(text,year,league,now):
 def improvement(primary,candidate):
     if not primary:return False
     old={(m["date"],key_team(m["home"]),key_team(m["away"])):(m["home_goals"],m["away_goals"]) for m in primary}
-    new={(m["date"],m["home"],m["away"]):(m["home_goals"],m["away_goals"]) for m in candidate}
-    return len(new)>len(old) and max(k[0] for k in new)>max(k[0] for k in old) and all(new.get(k)==v for k,v in old.items())
+    new={(m["date"],key_team(m["home"]),key_team(m["away"])):(m["home_goals"],m["away_goals"]) for m in candidate}
+    # A strict superset with identical known results is an improvement even
+    # if it fills gaps on older dates rather than advancing the latest date.
+    # Reject repeated ordered fixtures, including normalized alias collisions.
+    if len(old)!=len(primary) or len(new)!=len(candidate):return False
+    if len({k[1:] for k in old})!=len(old) or len({k[1:] for k in new})!=len(new):return False
+    return len(new)>len(old) and all(new.get(k)==v for k,v in old.items())
 
 def refresh(data,now):
     year=now.year if now.month>=7 else now.year-1;season=f"{year}-{str(year+1)[-2:]}"
@@ -59,10 +65,14 @@ def refresh(data,now):
                 if len(raw)>250000:raise ValueError("file too large")
             rows=parse_txt(raw.decode("utf-8"),year,league,now)
             report["candidate_matches"]=len(rows);report["latest"]=max(m["date"] for m in rows)
-            if old.get("schema")==DATA_SCHEMA and improvement(old["matches"],rows):
+            prior=old.get("matches",[])
+            report["primary_matches"]=len(prior) if isinstance(prior,list) else None
+            report["primary_latest"]=max((m["date"] for m in prior),default=None) if isinstance(prior,list) else None
+            if old.get("schema")==DATA_SCHEMA and old.get("league")==league and old.get("season")==season and improvement(prior,rows):
                 write_json(dest,{**old,"source":"OpenFootball England upstream TXT · CC0 1.0",
                            "source_url":url,"fetched_at_utc":now.isoformat(),"matches":rows})
                 report["status"]="updated"
+                report["added_matches"]=len(rows)-len(prior)
         except (OSError,ValueError,TypeError,KeyError,AttributeError) as exc:
             report.update(status="failed",error=type(exc).__name__)
         write_json(state,report)
