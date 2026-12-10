@@ -10,6 +10,17 @@ class LeagueHistoryTests(unittest.TestCase):
         self.assertEqual(key_team("Brighton"), key_team("Brighton & Hove Albion FC"))
         self.assertEqual(key_team("Queens Park Rangers"), key_team("QPR"))
         self.assertNotEqual(key_team("Bristol City"), key_team("Bristol Rovers"))
+        self.assertEqual(key_team("West Ham"), key_team("West Ham United FC"))
+        self.assertNotEqual(key_team("West Ham"), key_team("West Bromwich Albion"))
+
+    def test_west_ham_alias_reads_existing_form(self):
+        db=[{"date":"2026-11-09","home":"west ham united","away":"bristol city","home_goals":2,"away_goals":1},
+            {"date":"2026-11-13","home":"west ham united","away":"bristol city","home_goals":0,"away_goals":4}]
+        f=team_form("West Ham","2026-11-13",db,"home")
+        self.assertEqual(f["canonical_name"],"west ham united")
+        self.assertEqual(f["last5"]["n"],1)
+        self.assertEqual(f["last5"]["points_per_game"],3)
+        self.assertEqual(f["last_match_date"],"2026-11-09")
 
     def test_parse_only_known_finished_matches(self):
         doc={"matches":[
