@@ -1,15 +1,15 @@
 {
   "schema": "stryktipslabbet-team-form-v1",
   "draw_number": 4983,
-  "source_observed_at_utc": "2026-12-10T10:50:55.820151+00:00",
+  "source_observed_at_utc": "2026-12-10T20:53:39.445032+00:00",
   "reg_close_time": "2026-12-12T14:59:00+00:00",
-  "source_snapshot_sha256": "940dfe61a1f313cba7c412ef063ccdcf79432d8fc205214e6ee4ac89addb9293",
-  "created_at_utc": "2026-12-10T10:50:56.326319+00:00",
+  "source_snapshot_sha256": "5d7f6805b8fbbefc0f4e830d77ac767c04b3953e15ffe77d0b5abc0f041078a6",
+  "created_at_utc": "2026-12-10T20:53:39.882870+00:00",
   "cutoff_date_exclusive": "2026-12-10",
   "source": "OpenFootball football.json · CC0 1.0; OpenLigaDB (ODbL 1.0; https://www.openligadb.de)",
   "league_files_read": 79,
-  "complete_matches": 12,
-  "partial_matches": 1,
+  "complete_matches": 13,
+  "partial_matches": 0,
   "missing_matches": 0,
   "matches": [
     {
@@ -17,14 +17,14 @@
       "home": "Manchester City",
       "away": "Chelsea",
       "market_p": [
-        0.616614331,
-        0.202968884,
-        0.180416786
+        0.619179108,
+        0.199653672,
+        0.18116722
       ],
       "streck": [
         57.0,
-        23.0,
-        20.0
+        24.0,
+        19.0
       ],
       "home_form": {
         "canonical_name": "manchester city",
@@ -371,14 +371,14 @@
       "home": "Ipswich",
       "away": "Newcastle",
       "market_p": [
-        0.283489097,
-        0.250778816,
-        0.465732087
+        0.279661017,
+        0.254237288,
+        0.466101695
       ],
       "streck": [
-        31.0,
+        29.0,
         25.0,
-        44.0
+        46.0
       ],
       "home_form": {
         "canonical_name": "ipswich town",
@@ -553,9 +553,9 @@
         0.409095085
       ],
       "streck": [
-        34.0,
+        32.0,
         28.0,
-        38.0
+        40.0
       ],
       "home_form": {
         "canonical_name": "fulham",
@@ -725,9 +725,9 @@
       "home": "Blackburn",
       "away": "Derby",
       "market_p": [
-        0.468362447,
-        0.273101483,
-        0.258536071
+        0.455663243,
+        0.276001736,
+        0.268335021
       ],
       "streck": [
         61.0,
@@ -907,9 +907,9 @@
         0.434625136
       ],
       "streck": [
-        34.0,
+        32.0,
         25.0,
-        41.0
+        43.0
       ],
       "home_form": {
         "canonical_name": "cardiff city",
@@ -1084,9 +1084,9 @@
         0.4394387
       ],
       "streck": [
-        34.0,
-        26.0,
-        40.0
+        32.0,
+        27.0,
+        41.0
       ],
       "home_form": {
         "canonical_name": "charlton athletic",
@@ -1262,8 +1262,8 @@
       ],
       "streck": [
         35.0,
-        29.0,
-        36.0
+        28.0,
+        37.0
       ],
       "home_form": {
         "canonical_name": "portsmouth",
@@ -1438,9 +1438,9 @@
         0.235527643
       ],
       "streck": [
-        58.0,
-        23.0,
-        19.0
+        61.0,
+        22.0,
+        17.0
       ],
       "home_form": {
         "canonical_name": "sheffield united",
@@ -1615,43 +1615,89 @@
         0.129819112
       ],
       "streck": [
-        67.0,
-        18.0,
-        15.0
+        70.0,
+        17.0,
+        13.0
       ],
       "home_form": {
-        "canonical_name": "west ham",
-        "games_available": 0,
+        "canonical_name": "west ham united",
+        "games_available": 196,
         "last5": {
-          "n": 0,
-          "points_per_game": null,
-          "goals_for_per_game": null,
-          "goals_against_per_game": null,
-          "wins": 0,
-          "draws": 0,
+          "n": 5,
+          "points_per_game": 2.6,
+          "goals_for_per_game": 3.6,
+          "goals_against_per_game": 1.2,
+          "wins": 4,
+          "draws": 1,
           "losses": 0
         },
         "last10": {
-          "n": 0,
-          "points_per_game": null,
-          "goals_for_per_game": null,
-          "goals_against_per_game": null,
-          "wins": 0,
-          "draws": 0,
-          "losses": 0
+          "n": 10,
+          "points_per_game": 1.8,
+          "goals_for_per_game": 2.6,
+          "goals_against_per_game": 1.4,
+          "wins": 5,
+          "draws": 3,
+          "losses": 2
         },
-        "last5_matches": [],
+        "last5_matches": [
+          {
+            "date": "2026-09-19",
+            "opponent": "millwall",
+            "goals_for": 2,
+            "goals_against": 2,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-09-11",
+            "opponent": "wrexham",
+            "goals_for": 6,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-09-08",
+            "opponent": "bolton wanderers",
+            "goals_for": 3,
+            "goals_against": 2,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-09-05",
+            "opponent": "derby county",
+            "goals_for": 3,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-09-01",
+            "opponent": "wolverhampton wanderers",
+            "goals_for": 4,
+            "goals_against": 2,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          }
+        ],
         "venue5": {
-          "n": 0,
-          "points_per_game": null,
-          "goals_for_per_game": null,
-          "goals_against_per_game": null,
-          "wins": 0,
+          "n": 5,
+          "points_per_game": 2.4,
+          "goals_for_per_game": 3.4,
+          "goals_against_per_game": 0.8,
+          "wins": 4,
           "draws": 0,
-          "losses": 0
+          "losses": 1
         },
-        "last_match_date": null,
-        "form_last5": null
+        "last_match_date": "2026-09-19",
+        "form_last5": "VVVVO"
       },
       "away_form": {
         "canonical_name": "bristol city",
@@ -1734,21 +1780,21 @@
         "form_last5": "VVFFV"
       },
       "h2h_last5": 0,
-      "coverage": "delvis"
+      "coverage": "båda"
     },
     {
       "number": 11,
       "home": "Wolverhampton",
       "away": "Millwall",
       "market_p": [
-        0.639271359,
-        0.211237493,
-        0.149491149
+        0.637781629,
+        0.210745234,
+        0.151473137
       ],
       "streck": [
-        70.0,
-        16.0,
-        14.0
+        73.0,
+        15.0,
+        12.0
       ],
       "home_form": {
         "canonical_name": "wolverhampton wanderers",
@@ -1923,9 +1969,9 @@
         0.264926404
       ],
       "streck": [
-        49.0,
+        50.0,
         28.0,
-        23.0
+        22.0
       ],
       "home_form": {
         "canonical_name": "milton keynes dons",
@@ -2100,8 +2146,8 @@
         0.35377616
       ],
       "streck": [
-        40.0,
-        30.0,
+        39.0,
+        31.0,
         30.0
       ],
       "home_form": {
