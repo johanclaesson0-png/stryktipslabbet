@@ -4,13 +4,16 @@
   "source_observed_at_utc": "2026-12-10T20:53:39.445032+00:00",
   "reg_close_time": "2026-12-12T14:59:00+00:00",
   "source_snapshot_sha256": "5d7f6805b8fbbefc0f4e830d77ac767c04b3953e15ffe77d0b5abc0f041078a6",
-  "created_at_utc": "2026-12-10T20:54:50.541179+00:00",
+  "created_at_utc": "2026-12-10T21:54:40.033686+00:00",
   "cutoff_date_exclusive": "2026-12-10",
   "source": "OpenFootball football.json · CC0 1.0; OpenLigaDB (ODbL 1.0; https://www.openligadb.de)",
   "league_files_read": 79,
-  "complete_matches": 13,
+  "freshness_gate_version": "v36-21-days",
+  "coverage_definition": "Aktuell: minst fem matcher, senaste match 1–21 dagar före observationen.",
+  "historical_complete_matches": 13,
+  "complete_matches": 4,
   "partial_matches": 0,
-  "missing_matches": 0,
+  "missing_matches": 9,
   "matches": [
     {
       "number": 1,
@@ -187,7 +190,18 @@
         "form_last5": "FFFVV"
       },
       "h2h_last5": 5,
-      "coverage": "båda"
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 5,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 5,
+        "sample_size": 5
+      }
     },
     {
       "number": 2,
@@ -364,7 +378,18 @@
         "form_last5": "VVVFV"
       },
       "h2h_last5": 5,
-      "coverage": "båda"
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 5,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 5,
+        "sample_size": 5
+      }
     },
     {
       "number": 3,
@@ -541,7 +566,18 @@
         "form_last5": "OOVVF"
       },
       "h2h_last5": 2,
-      "coverage": "båda"
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 5,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 4,
+        "sample_size": 5
+      }
     },
     {
       "number": 4,
@@ -718,7 +754,18 @@
         "form_last5": "FVVOO"
       },
       "h2h_last5": 5,
-      "coverage": "båda"
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 4,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 5,
+        "sample_size": 5
+      }
     },
     {
       "number": 5,
@@ -895,7 +942,18 @@
         "form_last5": "VFFFO"
       },
       "h2h_last5": 5,
-      "coverage": "båda"
+      "coverage": "saknas",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "stale",
+        "age_days": 82,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "stale",
+        "age_days": 82,
+        "sample_size": 5
+      }
     },
     {
       "number": 6,
@@ -1072,7 +1130,18 @@
         "form_last5": "OOVVF"
       },
       "h2h_last5": 2,
-      "coverage": "båda"
+      "coverage": "saknas",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "stale",
+        "age_days": 82,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "stale",
+        "age_days": 82,
+        "sample_size": 5
+      }
     },
     {
       "number": 7,
@@ -1249,7 +1318,18 @@
         "form_last5": "VVFVV"
       },
       "h2h_last5": 2,
-      "coverage": "båda"
+      "coverage": "saknas",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "stale",
+        "age_days": 82,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "stale",
+        "age_days": 82,
+        "sample_size": 5
+      }
     },
     {
       "number": 8,
@@ -1426,7 +1506,18 @@
         "form_last5": "OOFVO"
       },
       "h2h_last5": 2,
-      "coverage": "båda"
+      "coverage": "saknas",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "stale",
+        "age_days": 82,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "stale",
+        "age_days": 82,
+        "sample_size": 5
+      }
     },
     {
       "number": 9,
@@ -1603,7 +1694,18 @@
         "form_last5": "OFOFO"
       },
       "h2h_last5": 5,
-      "coverage": "båda"
+      "coverage": "saknas",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "stale",
+        "age_days": 82,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "stale",
+        "age_days": 82,
+        "sample_size": 5
+      }
     },
     {
       "number": 10,
@@ -1780,7 +1882,18 @@
         "form_last5": "VVFFV"
       },
       "h2h_last5": 0,
-      "coverage": "båda"
+      "coverage": "saknas",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "stale",
+        "age_days": 82,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "stale",
+        "age_days": 83,
+        "sample_size": 5
+      }
     },
     {
       "number": 11,
@@ -1957,7 +2070,18 @@
         "form_last5": "FVFOO"
       },
       "h2h_last5": 0,
-      "coverage": "båda"
+      "coverage": "saknas",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "stale",
+        "age_days": 81,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "stale",
+        "age_days": 82,
+        "sample_size": 5
+      }
     },
     {
       "number": 12,
@@ -2134,7 +2258,18 @@
         "form_last5": "OFVFO"
       },
       "h2h_last5": 1,
-      "coverage": "båda"
+      "coverage": "saknas",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "stale",
+        "age_days": 346,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "stale",
+        "age_days": 346,
+        "sample_size": 5
+      }
     },
     {
       "number": 13,
@@ -2311,9 +2446,19 @@
         "form_last5": "FFVVF"
       },
       "h2h_last5": 0,
-      "coverage": "båda"
+      "coverage": "saknas",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "stale",
+        "age_days": 346,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "stale",
+        "age_days": 346,
+        "sample_size": 5
+      }
     }
   ],
-  "note": "Hemma-/bortaform enbart från tidigare daterade ligamatcher; inga skador, lineups eller oddsmodeller är bekräftade.",
-  "freshness_gate_version": "v36-21-days"
+  "note": "Hemma-/bortaform enbart från tidigare daterade ligamatcher; inga skador, lineups eller oddsmodeller är bekräftade."
 }
