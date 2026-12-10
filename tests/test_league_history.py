@@ -69,6 +69,23 @@ class LeagueHistoryTests(unittest.TestCase):
         self.assertLess(features["created_at_utc"],features["reg_close_time"])
         self.assertEqual(features["cutoff_date_exclusive"],"2026-11-12")
 
+    def test_stale_form_never_counts_as_current_coverage(self):
+        a=create_analysis(sample())
+        def games(days):
+            return [{"date":(NOW-timedelta(days=i)).date().isoformat(),"home":"home 1","away":"away 1","home_goals":1,"away_goals":0} for i in days]
+        old=build_features(a,games(range(40,45)),1,created=NOW+timedelta(minutes=1))
+        self.assertEqual(old["historical_complete_matches"],1)
+        self.assertEqual(old["complete_matches"],0)
+        self.assertEqual(old["matches"][0]["home_quality"]["state"],"stale")
+        self.assertEqual(old["matches"][0]["coverage"],"saknas")
+        current=build_features(a,games(range(1,6)),1,created=NOW+timedelta(minutes=1))
+        self.assertEqual(current["complete_matches"],1)
+        self.assertEqual(current["matches"][0]["home_quality"]["state"],"current")
+        self.assertEqual(current["freshness_gate_version"],"v36-21-days")
+        partial=build_features(a,games(range(1,5)),1,created=NOW+timedelta(minutes=1))
+        self.assertEqual(partial["complete_matches"],0)
+        self.assertEqual(partial["matches"][0]["home_quality"]["state"],"insufficient")
+
     def test_result_for_team_away(self):
         game={"date":"2026-10-01","home":"team a","away":"team b","home_goals":0,"away_goals":3}
         r=result_for("team b",game)

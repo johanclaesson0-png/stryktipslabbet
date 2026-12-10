@@ -20,6 +20,7 @@ import time
 import unicodedata
 
 from scripts.collect import write_json
+from scripts.form_quality import form_status
 from scripts.analyze import valid_analysis
 from scripts.publish import instant
 
@@ -450,13 +451,18 @@ def build_features(analysis, db, source_files, created=None):
                ((x["home"] == home["canonical_name"] and x["away"] == away["canonical_name"]) or
                 (x["home"] == away["canonical_name"] and x["away"] == home["canonical_name"]))]
         h2h.sort(key=lambda x: x["date"], reverse=True)
+        home_status=form_status(home,cutoff)
+        away_status=form_status(away,cutoff)
+        usable=sum(x["state"]=="current" for x in (home_status,away_status))
         rows.append({
             "number": m["number"], "home": m["home"], "away": m["away"],
             "market_p": m["p"], "streck": m["streck"],
             "home_form": home, "away_form": away,
             "h2h_last5": len(h2h[:5]),
-            "coverage": "båda" if home["last5"]["n"]>=3 and away["last5"]["n"]>=3
+            "coverage": "båda" if usable==2 else "delvis" if usable==1 else "saknas",
+            "historical_coverage": "båda" if home["last5"]["n"]>=3 and away["last5"]["n"]>=3
                        else "delvis" if home["last5"]["n"] or away["last5"]["n"] else "saknas",
+            "home_quality":home_status,"away_quality":away_status,
         })
     return {
         "schema": FORM_SCHEMA, "draw_number": analysis["draw_number"],
@@ -467,6 +473,9 @@ def build_features(analysis, db, source_files, created=None):
         "cutoff_date_exclusive": cutoff,
         "source": SOURCE + ("; OpenLigaDB (ODbL 1.0; https://www.openligadb.de)" if any(m.get("source")=="OpenLigaDB" for m in db) else ""),
         "league_files_read": source_files,
+        "freshness_gate_version":"v36-21-days",
+        "coverage_definition":"Aktuell: minst fem matcher, senaste match 1–21 dagar före observationen.",
+        "historical_complete_matches":sum(x["historical_coverage"]=="båda" for x in rows),
         "complete_matches": sum(x["coverage"] == "båda" for x in rows),
         "partial_matches": sum(x["coverage"] == "delvis" for x in rows),
         "missing_matches": sum(x["coverage"] == "saknas" for x in rows),
@@ -494,7 +503,6 @@ def main():
             if now >= instant(analysis["reg_close_time"]):
                 continue
             result = build_features(analysis, db, nfiles, created=now)
-            result["freshness_gate_version"] = "v36-21-days"
             write_json(data / "form" / "features" / f.name, result)
             created += 1
         except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:

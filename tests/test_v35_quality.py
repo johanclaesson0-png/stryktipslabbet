@@ -59,6 +59,27 @@ class TestV35(unittest.TestCase):
     def test_after_cutoff(self):
         self.assertEqual(self.rows(self.close)["Grunddata"]["state"],"closed")
 
+    def put_deep(self, duplicate=False):
+        for m in self.snapshot["matches"]:
+            m.update(home=f"Home {m['number']}",away=f"Away {m['number']}")
+        self.put("latest.json",self.snapshot)
+        records=[{**m,**{side+"_facts":{"team":m[side],"days_since_last_match_at_observation":5,"last10_matches":[{}]*5} for side in ("home","away")}} for m in self.snapshot["matches"]]
+        if duplicate:records[12]=records[0]
+        self.put("match_insights/4982.json",{**self.derived,"source_observed_at_utc":self.obs.isoformat(),"matches":records})
+        self.put("form_model/4982.json",self.derived)
+
+    def test_duplicate_matches_cannot_certify_coverage(self):
+        self.put_deep(duplicate=True)
+        self.assertEqual(self.rows()["Matchfakta"]["state"],"partial")
+        self.assertIn("0/26",self.rows()["Matchfakta"]["detail"])
+
+    def test_data_gap_does_not_hide_stale_or_closed_state(self):
+        self.put_deep(duplicate=True)
+        self.assertEqual(self.rows(self.now+timedelta(hours=2))["Formmodell"]["state"],"stale")
+        self.assertEqual(self.rows(self.close)["Formmodell"]["state"],"closed")
+        self.put_deep()
+        self.assertEqual(self.rows()["Matchfakta"]["state"],"ok")
+
     def test_provider_configuration_is_not_success(self):
         self.assertEqual(self.rows(key_configured=True,publication_approved=True)["API-Football"]["state"],"configured")
 
