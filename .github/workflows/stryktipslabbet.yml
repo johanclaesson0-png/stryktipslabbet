@@ -6,13 +6,39 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17,47 * * * *'
+  workflow_run:
+    workflows: ['V41 – oberoende driftkontroll']
+    types: [completed]
+    branches: [main]
 
 concurrency:
-  group: stryktipslabbet-pages
+  # Successful or ineligible heartbeats must not replace a queued real build.
+  group: ${{ (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.run_attempt == 1)) && 'stryktipslabbet-pages' || format('stryktipslabbet-noop-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
+  recovery_gate:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: V161 – kontrollera att återhämtning fortfarande behövs
+        id: check
+        run: python -m scripts.v161_recovery
   build:
+    needs: recovery_gate
+    if: always() && !cancelled() && (github.event_name != 'workflow_run' || (needs.recovery_gate.result == 'success' && needs.recovery_gate.outputs.run == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -23,6 +49,8 @@ jobs:
     steps:
       - name: Hämta projektet
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
       - name: Installera Python
         uses: actions/setup-python@v5
         with:
