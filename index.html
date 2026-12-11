@@ -189,20 +189,49 @@ function privateFormCoverage(s,doc,now){
  const rows=s.matches.map(m=>({number:m.number,home:m.home,away:m.away,h:Object.prototype.hasOwnProperty.call(doc.teams,privateTeamKey(m.home))?doc.teams[privateTeamKey(m.home)]:null,a:Object.prototype.hasOwnProperty.call(doc.teams,privateTeamKey(m.away))?doc.teams[privateTeamKey(m.away)]:null}));
  return {rows,count:rows.flatMap(m=>[m.h,m.a]).filter(x=>x?.current).length,stale:now-Date.parse(doc.fetched_at)>=86400000||doc.cutoff!==new Date(now).toISOString().slice(0,10)};
 }
-async function privateFormDownload(){
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
+// V169: retain only the requested season, not the entire historical CSV.
+async function privateFormReadStream(response,season){
+ if(!response.body)throw Error("stream unavailable");
+ const reader=response.body.getReader(),decoder=new TextDecoder("utf-8",{fatal:true});
+ let total=0,pending="",header=null,lines=[];
+ function line(raw){
+  const value=raw.replace(/\r$/,"");
+  if(header===null){header=value.replace(/^\uFEFF/,"");if(header!==PRIVATE_FORM_HEADER)throw Error("schema");return;}
+  if(value.includes(","+season+",")||value.includes(',"'+season+'",'))lines.push(value);
+ }
+ function chunk(value){
+  pending+=value;let index=0,stop;
+  while((stop=pending.indexOf("\n",index))!==-1){line(pending.slice(index,stop));index=stop+1;}
+  pending=pending.slice(index);
+  if(pending.length>65536)throw Error("line size");
+ }
  try{
+  while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>PRIVATE_FORM_LIMIT)throw Error("size");chunk(decoder.decode(value,{stream:true}));}
+  chunk(decoder.decode());if(pending)line(pending);
+  if(header===null)throw Error("schema");
+  return [header,...lines].join("\n");
+ }catch(error){try{await reader.cancel();}catch{}throw error;}finally{reader.releaseLock();}
+}
+async function privateFormDownload(){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),90000);
+ let phase="network";
+ try{
+  const started=new Date(),season=privateFormSeason(started.toISOString().slice(0,10)).season;
   const response=await fetch(PRIVATE_FORM_SOURCE,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",signal:controller.signal});
   if(!response.ok||response.redirected)throw Error("http");
+  phase="read";
   const length=Number(response.headers.get("content-length"));if(length>PRIVATE_FORM_LIMIT)throw Error("size");
-  if(!response.body)throw Error("stream unavailable");
-  const reader=response.body.getReader(),decoder=new TextDecoder("utf-8",{fatal:true});let total=0,parts=[];
-  try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>PRIVATE_FORM_LIMIT){await reader.cancel();throw Error("size");}parts.push(decoder.decode(value,{stream:true}));}}finally{reader.releaseLock();}
-  parts.push(decoder.decode());
-  const fetched=new Date(),doc=privateFormParse(parts.join(""),fetched.toISOString().slice(0,10));
+  const raw=await privateFormReadStream(response,season);
+  phase="validate";
+  const fetched=new Date(),cutoff=fetched.toISOString().slice(0,10);
+  if(privateFormSeason(cutoff).season!==season)throw Error("season changed");
+  const doc=privateFormParse(raw,cutoff);
   doc.fetched_at=fetched.toISOString();
   if(!privateFormValid(doc,+fetched))throw Error("invalid summary");
   return doc;
+ }catch(error){
+  if(controller.signal.aborted)throw Error("Tidsgräns för direkt hämtning överskriden.");
+  throw Error(phase==="network"?"Direktanslutning eller HTTP misslyckades.":phase==="read"?"Källfilen kunde inte läsas i tillåtet format.":"Källans innehåll klarade inte integritetskontrollen.");
  }finally{clearTimeout(timer);}
 }
 function privateFormInit(s){
@@ -229,7 +258,7 @@ function privateFormInit(s){
   running=true;const g=generation;local.last_attempt=new Date(now).toISOString();local.last_error=false;persist();
   render("Hämtar källfil direkt till din enhet…");
   try{const doc=await privateFormDownload();if(g!==generation||!local.enabled)return;local.doc=doc;local.last_error=false;const saved=persist();render(saved?"":"Lokal lagring kunde inte sparas; gäller detta besök.");}
-  catch{if(g===generation&&local.enabled){local.last_error=true;persist();render("Senaste hämtning misslyckades. Ingen ny data är bekräftad.");}}
+  catch(error){if(g===generation&&local.enabled){local.last_error=true;persist();render("Senaste hämtning misslyckades. Ingen ny data är bekräftad. "+error.message);}}
   finally{running=false;if(g!==generation&&local.enabled)refresh();}
  }
  btn.onclick=()=>{generation++;if(local.enabled){local={enabled:false,last_attempt:null,doc:null};try{localStorage.removeItem(PRIVATE_FORM_KEY);}catch{}render();}else{local={enabled:true,last_attempt:null,doc:null};persist();render();refresh();}};
