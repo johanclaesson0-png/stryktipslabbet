@@ -247,6 +247,8 @@ jobs:
 
   deploy:
     needs: build
+    # An intentionally skipped recovery gate must not skip a successful build's deployment.
+    if: always() && !cancelled() && needs.build.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -263,6 +265,7 @@ jobs:
 
   verify_publication:
     needs: deploy
+    if: always() && !cancelled() && needs.deploy.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
