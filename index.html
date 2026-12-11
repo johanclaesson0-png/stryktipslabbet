@@ -37,6 +37,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px;bor
 <header><a class="brand" href="./index.html">STRYKTIPS<span>LABBET</span></a><nav class="nav" aria-label="Huvudnavigation"><a href="./index.html" aria-current="page">Översikt</a><a href="./matcher.html">Matcher</a><a href="./laboratorium.html">Laboratorium</a><a href="./veckans-analys.html">Historik</a></nav></header>
 <section class="intro"><div class="eyebrow">V150 · Omgångsöversikt</div><h1>Stryktipslabbet</h1><p class="lead">Veckans kupong, datakvalitet och analys på ett ställe.</p></section>
 <div id="status" class="status" role="status">Hämtar senaste tipsförslagen …</div>
+<section class="panel" aria-labelledby="drift-title"><h2 id="drift-title">Driftstatus</h2><p id="live-drift" role="status">Kontrollerar aktuell observation och byggstatus…</p><p id="live-drift-detail" class="small"></p><p class="small"><a href="./laboratorium.html#v112-operations">Insamlingskvittenser</a> · <a href="./laboratorium.html#v122-source-quality">Källkontroller</a>. Kontroll i webbläsaren av publicerade data, inte en oberoende serverkvittens.</p></section>
 <section class="dashboard" aria-label="Omgångsstatus"><div><small>Omgång</small><strong id="dashDraw">—</strong><span id="dashPhase">Inväntar data</span></div><div><small>Officiellt spelstopp</small><strong id="dashClose">—</strong><span id="dashObs">Observation saknas</span></div><div><small>Datakvalitet</small><strong id="dashQuality">—</strong><span id="dashQualityDetail">Inväntar kontroll</span></div><div><small>Förhandsarkiv</small><strong id="dashArchives">—</strong><span id="dashArchiveDetail">Inväntar kontroll</span></div></section>
 <section class="panel quicklinks"><h2>Gå direkt till analysen</h2><div class="tips"><a class="tip" href="./matcher.html"><b>13 matcher</b><p>Odds, streck och matchfakta i en samlad vy.</p></a><a class="tip" href="./laboratorium.html#v73-v75-readiness"><b>Datastatus och arkiv</b><p>Kontrollera förhandsprognoser och informationsluckor.</p></a><a class="tip" href="./veckans-analys.html"><b>Historik och facit</b><p>Se tidigare kuponger och faktiska resultat.</p></a><a class="tip" href="./laboratorium.html"><b>Forskningslaboratorium</b><p>Alla experiment och modelljämförelser.</p></a><a class="tip" href="./laboratorium.html#v150-release"><b>Projektstatus V150</b><p>Evidens, källkvalitet och releasekontroll.</p></a></div></section>
 <section class="panel" id="round-brief"><h2>Omgångens granskningsöversikt</h2><p id="brief-status" role="status">Läser granskningsöversikt…</p><div id="brief-items"></div><details><summary>Hela observerade kuponghistoriken</summary><p id="history-status" role="status">Läser historik…</p><div id="history-items"></div></details><p class="small"><a href="./matcher.html">Matchrapporter</a> · <a href="./laboratorium.html#v73-v75-readiness">Arkiv och datakvalitet</a>. Granskningsprioritet gäller datakvalitet, inte speltips.</p></section>
@@ -62,6 +63,29 @@ const el=id=>document.getElementById(id), fmt=x=>Number(x).toLocaleString('sv-SE
 let analysis=null;
 const names={balanserad:['Störst chans till 13 rätt','Vi väljer garderingar för att öka chansen att ha med rätt tecken.','Börja här'],varde:['Fler tecken som andra väljer bort','Vi lägger lite större vikt vid tecken som få andra tippar. Mer chansning, inte garanterat bättre.','Experiment'],skrall:['Lite större chansning','Vi vågar välja fler oväntade resultat. Chansen till 13 rätt kan då bli lägre.','Experiment']};
 function status(text,ok=false){el('status').textContent=text;el('status').style.borderLeftColor=ok?'#76e5b2':'#ffcf88'}
+function snapshotClock(s,now){
+ const obs=Date.parse(s?.observed_at_utc),close=Date.parse(s?.reg_close_time);
+ if(!Number.isFinite(obs)||!Number.isFinite(close)||obs>now||obs>=close)return {state:'unknown'};
+ const age=(now-obs)/60000,limit=close-now>86400000?120:60;
+ return {state:now>=close?'closed':age>limit?'stale':'current',age,limit,obs,close};
+}
+function liveDrift(s,q,cycle,op,source,now){
+ const c=snapshotClock(s,now),result=(state,label,detail)=>({state,label,detail});
+ const good=s?.schema==='stryktipslabbet-live-snapshot-v7'&&Number.isInteger(s.draw_number)&&s.draw_number>0&&typeof s.sha256==='string'&&s.sha256.length>0&&Array.isArray(s.matches)&&s.matches.length===13&&s.matches.every(m=>m&&Number.isInteger(m.number)&&m.number>=1&&m.number<=13&&typeof m.home==='string'&&m.home.trim()&&typeof m.away==='string'&&m.away.trim()&&Array.isArray(m.odds)&&m.odds.length===3&&m.odds.every(x=>Number.isFinite(x)&&x>1&&x<10000)&&Array.isArray(m.streck)&&m.streck.length===3&&m.streck.every(x=>Number.isFinite(x)&&x>=0&&x<=100)&&m.streck.reduce((a,b)=>a+b,0)>=98.9&&m.streck.reduce((a,b)=>a+b,0)<=101.1)&&new Set(s.matches.map(m=>m.number)).size===13;
+ if(!good||c.state==='unknown')return result('unknown','Driftstatus okänd','Giltig kupong eller källtidsstämpel saknas.');
+ const detail='Observation '+Math.floor(c.age)+' min gammal · gräns '+c.limit+' min.';
+ if(c.state==='closed')return result('closed','Omgången är stängd','Inväntar nästa verifierade kupong.');
+ if(c.state==='stale')return result('blocked','För gamla grunddata',detail+' Ny observation behövs.');
+ const fresh=d=>{const t=Date.parse(d?.generated_at);return Number.isFinite(t)&&c.obs<=t&&t<=now&&now-t<=90*60000;};
+ const aligned=(d,schema)=>d?.schema===schema&&d.draw_number===s.draw_number&&d.source_snapshot_sha256===s.sha256&&Date.parse(d.observed_at)===c.obs&&Date.parse(d.reg_close_time)===c.close&&fresh(d);
+ if(!aligned(q,'v74-round-readiness-v1')||!aligned(cycle,'v41-weekly-cycle-v1'))return result('unknown','Aktuell driftkontroll saknas',detail+' Granskningsrapporter är gamla eller avviker.');
+ if(q.market_ready!==true||q.status==='blocked'||cycle.status==='blocked'||q.aligned_matches!==13)return result('blocked','Datakontroll blockerad',detail+' Grund- eller matchgranskning är ofullständig.');
+ if(!fresh(op)||op?.schema!=='v108-v112-operational-integrity-v1'||!op.run_id||!op.run_attempt||!aligned(source,'v113-v122-source-quality-v1')||String(op.run_id)!==String(source.run_id)||String(op.run_attempt)!==String(source.run_attempt))return result('unknown','Insamlingsbevis saknas',detail+' Samma körning kunde inte styrkas.');
+ const state=op.collectors?.stryktipset?.status,receipt=source.collection_receipts?.stryktipset;
+ if(!['saved','throttled'].includes(state)||receipt?.collector_status!==state||(state==='saved'&&(receipt.status!=='observations_match_run_window'||!Number.isInteger(receipt.matching_observations)||receipt.matching_observations<1)))return result('blocked','Insamlingen behöver granskas',detail+' Senaste insamlingskvittenser visar fel eller saknas.');
+ if(q.status!=='reviewed'||q.complete_matches!==13||cycle.status!=='reviewed')return result('gaps','Grunddata aktuella – källuckor',detail+' '+(Number.isInteger(q.complete_matches)?q.complete_matches:'?')+'/13 komplett granskade matcher. Fullständiga källdata är inte bekräftade.');
+ return result('reviewed','Grunddata och granskning aktuella',detail+' 13/13 granskade. Det är inte ett bevis för alla källor eller prognoskvalitet.');
+}
 function pct(p){return (100*p).toLocaleString('sv-SE',{maximumFractionDigits:2})+' %'}
 function date(s){return new Date(s).toLocaleString('sv-SE',{timeZone:'Europe/Stockholm',dateStyle:'medium',timeStyle:'short'})}
 function label(name){const x=names[name];return x?x[0]:name}
@@ -109,8 +133,11 @@ async function init(){
   const data=await q.json();if(data.schema!=='stryktipslabbet-frozen-analysis-v1'||data.matches?.length!==13||data.systems?.length!==3)throw Error('Ogiltigt förslag');
   if(Date.now()>=Date.parse(data.reg_close_time)){status('Spelstopp har passerat. Gå till Alla tips för historiska omgångar.');return}
   analysis=data;
-  const hours=(Date.now()-Date.parse(data.observed_at_utc))/36e5;
-  status('Tips för omgång '+data.draw_number+' · Senast hämtat '+date(data.observed_at_utc)+'. Spelstopp '+date(data.reg_close_time)+'. '+(hours>8?'Uppgifterna är äldre än åtta timmar – kontrollera före spel.':'Kontrollera alltid oddsen före spel.'),hours<=8);
+  const renderClock=()=>{const c=snapshotClock(data,Date.now());
+    if(c.state==='closed'){status('Spelstopp har passerat. Den visade analysen är historisk.');return}
+    if(c.state==='unknown'){status('Observationens tid är ogiltig. Ladda om sidan.');return}
+    status('Omgång '+data.draw_number+' · Hämtat '+date(data.observed_at_utc)+' · Spelstopp '+date(data.reg_close_time)+'. '+(c.state==='stale'?'Grunddata för gamla – ladda om för ny observation.':'Observation inom aktualitetsgränsen. Källuckor kan finnas.'),false);
+  };renderClock();setInterval(renderClock,60000);
   drawCards();
  }catch(e){status('Det går inte att visa de senaste tipsen just nu. '+e.message+' Se Uppdateringar för status.')}
 }
@@ -118,7 +145,8 @@ init();
 
 async function initDashboard(){
  const get=async path=>{try{const r=await fetch('./data/'+path,{cache:'no-store'});return r.ok?await r.json():null}catch{return null}};
- const [s,q,a]=await Promise.all([get('latest.json'),get('v74/latest.json'),get('v73/latest.json')]);
+ const [s,q,a,cycle,op,source]=await Promise.all([get('latest.json'),get('v74/latest.json'),get('v73/latest.json'),get('v41/latest.json'),get('v112/latest.json'),get('v122/latest.json')]);
+ const renderDrift=()=>{const d=liveDrift(s,q,cycle,op,source,Date.now());el('live-drift').textContent=d.label;el('live-drift').dataset.state=d.state;el('live-drift-detail').textContent=d.detail;};renderDrift();setInterval(renderDrift,60000);
  const good=s&&s.schema==='stryktipslabbet-live-snapshot-v7'&&Number.isInteger(s.draw_number)&&s.matches?.length===13&&Number.isFinite(Date.parse(s.reg_close_time))&&Number.isFinite(Date.parse(s.observed_at_utc))&&Date.parse(s.observed_at_utc)<Date.parse(s.reg_close_time)&&Date.parse(s.observed_at_utc)<=Date.now();
  if(good){
  const closed=Date.now()>=Date.parse(s.reg_close_time);

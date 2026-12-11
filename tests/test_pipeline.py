@@ -69,6 +69,15 @@ class TestDataIntegrity(unittest.TestCase):
         snap = parse_draw(sample(), 9999, NOW)
         self.assertFalse(should_collect(snap, NOW + timedelta(minutes=30)))
 
+    def test_invalid_cached_observation_cannot_suppress_collection(self):
+        snap = parse_draw(sample(),9999,NOW)
+        fresh=NOW+timedelta(minutes=10)
+        self.assertFalse(should_collect(snap,fresh))
+        for broken in ({**snap,"matches":snap["matches"][:-1]}, {**snap,"matches":[snap["matches"][0]]*13}, {**snap,"draw_number":None}, {**snap,"observed_at_utc":(fresh+timedelta(minutes=1)).isoformat()}):
+            with self.subTest(broken=broken):self.assertTrue(should_collect(broken,fresh))
+        snap["matches"][0]["odds"]=[0,3,4]
+        self.assertTrue(should_collect(snap,fresh))
+
     def test_result_validation(self):
         doc = {"result": {
             "productName": "Stryktipset", "drawNumber": 9999,

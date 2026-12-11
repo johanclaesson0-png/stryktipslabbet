@@ -21,6 +21,24 @@ try:
             def fit():
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),f"horizontal overflow {width} {page.url}"
             page.goto(url+"/index.html");page.wait_for_function("document.getElementById('change-status').textContent !== 'Läser förändringsrapport…'")
+            page.wait_for_function("document.getElementById('live-drift').dataset.state")
+            assert page.evaluate("""() => {
+                const now=Date.parse('2026-12-10T12:00:00Z'),obs=new Date(now-10*60000).toISOString(),close=new Date(now+48*3600000).toISOString(),made=new Date(now-60000).toISOString();
+                const s={schema:'stryktipslabbet-live-snapshot-v7',draw_number:1,sha256:'hash',observed_at_utc:obs,reg_close_time:close,matches:Array.from({length:13},(_,i)=>({number:i+1,home:'Home '+i,away:'Away '+i,odds:[2,3,4],streck:[50,25,25]}))};
+                const a={draw_number:1,source_snapshot_sha256:'hash',observed_at:obs,reg_close_time:close,generated_at:made};
+                const q={...a,schema:'v74-round-readiness-v1',status:'reviewed_with_gaps',market_ready:true,aligned_matches:13,complete_matches:4};
+                const c={...a,schema:'v41-weekly-cycle-v1',status:'reviewed_with_gaps'};
+                const op={schema:'v108-v112-operational-integrity-v1',generated_at:made,run_id:'1',run_attempt:'1',collectors:{stryktipset:{status:'saved'}}};
+                const v={...a,schema:'v113-v122-source-quality-v1',run_id:'1',run_attempt:'1',collection_receipts:{stryktipset:{collector_status:'saved',status:'observations_match_run_window',matching_observations:1}}};
+                return liveDrift(s,q,c,op,v,now).state==='gaps' &&
+                  liveDrift(s,q,c,op,v,now+121*60000).state==='blocked' &&
+                  liveDrift(s,q,c,op,{...v,run_id:'2'},now).state==='unknown' &&
+                  liveDrift(s,q,c,{...op,collectors:{stryktipset:{status:'fetch_error'}}},v,now).state==='blocked' &&
+                  liveDrift(s,q,c,op,null,now).state==='unknown' &&
+                  liveDrift(s,q,c,op,v,now+49*3600000).state==='closed' &&
+                  liveDrift({...s,matches:Array(13).fill(s.matches[0])},q,c,op,v,now).state==='unknown' &&
+                  snapshotClock({...s,observed_at_utc:new Date(now-61*60000).toISOString(),reg_close_time:new Date(now+12*3600000).toISOString()},now).state==='stale';
+            }""")
             fit()
             page.get_by_role("navigation").get_by_role("link",name="Matcher",exact=True).click()
             page.wait_for_function("document.getElementById('round-status').textContent !== 'Läser senaste verifierade kupong…'")

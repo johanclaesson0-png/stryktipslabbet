@@ -36,7 +36,7 @@ class NavigationTests(unittest.TestCase):
                     if frag:self.assertIn(frag,Page(target).ids,href)
     def test_existing_model_controls_preserved(self):
         home=Page("index.html")
-        for p in ("cards","details","matches","copy","status","dashDraw","dashClose","dashQuality","dashArchives","dashResult"):
+        for p in ("cards","details","matches","copy","status","dashDraw","dashClose","dashQuality","dashArchives","dashResult","live-drift","live-drift-detail"):
             self.assertIn(p,home.ids)
     def test_match_controls(self):
         page=Page("matcher.html")
