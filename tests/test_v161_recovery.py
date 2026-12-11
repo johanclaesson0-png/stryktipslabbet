@@ -44,3 +44,7 @@ class RecoveryTests(unittest.TestCase):
         self.assertIn("format('stryktipslabbet-noop-{0}', github.run_id)",w)
         self.assertIn("cron: '17,47 * * * *'",w)
         self.assertNotIn("actions: write",w)
+        # GitHub propagates a skipped dependency down a chain unless a status
+        # condition explicitly handles it. Never deploy a failed/skipped build.
+        self.assertIn("needs: build\n    # An intentionally skipped recovery gate must not skip a successful build\u0027s deployment.\n    if: always() && !cancelled() && needs.build.result == \u0027success\u0027",w)
+        self.assertIn("needs: deploy\n    if: always() && !cancelled() && needs.deploy.result == \u0027success\u0027",w)
