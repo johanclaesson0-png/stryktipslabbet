@@ -31,7 +31,7 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Försök samla officiella observationer och facit
         continue-on-error: true
-        run: python scripts/collect.py --outdir data
+        run: python -m scripts.collect --outdir data
       - name: Skapa och frys tre system per observerad kupong
         run: python -m scripts.analyze --outdir data
       - name: V35.1 – granska aktuella expertobservationer

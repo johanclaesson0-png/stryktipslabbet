@@ -78,6 +78,29 @@ class TestDataIntegrity(unittest.TestCase):
         snap["matches"][0]["odds"]=[0,3,4]
         self.assertTrue(should_collect(snap,fresh))
 
+    def test_actual_collector_entrypoints_use_fresh_cache_without_network(self):
+        import json,os,subprocess,sys,tempfile
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[1]
+        now=datetime.now(timezone.utc)
+        snap=parse_draw(sample(),9999,NOW)
+        snap.update(observed_at_utc=now.isoformat(),reg_close_time=(now+timedelta(days=2)).isoformat())
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)/"data";out.mkdir()
+            (out/"latest.json").write_text(json.dumps(snap),encoding="utf-8")
+            env={**os.environ,"V106_LOG_DIR":str(Path(tmp)/"receipts"),"GITHUB_RUN_ID":"test","GITHUB_RUN_ATTEMPT":"1"}
+            env.pop("PYTHONPATH",None)
+            for args,cwd in (([str(root/"scripts/collect.py")],tmp),(["-m","scripts.collect"],root)):
+                with self.subTest(args=args):
+                    result=subprocess.run([sys.executable,*args,"--outdir",str(out)],cwd=cwd,env=env,capture_output=True,text=True,timeout=10)
+                    self.assertEqual(result.returncode,0,result.stderr)
+                    self.assertIn("V106: throttled",result.stdout)
+                    self.assertNotIn("ModuleNotFoundError",result.stderr)
+                    receipt=json.loads((Path(tmp)/"receipts/stryktipset.json").read_text())
+                    self.assertEqual(receipt["status"],"throttled")
+                    self.assertEqual(receipt["counts"]["saved"],0)
+                    self.assertEqual(json.loads((out/"latest.json").read_text()),snap)
+
     def test_result_validation(self):
         doc = {"result": {
             "productName": "Stryktipset", "drawNumber": 9999,
