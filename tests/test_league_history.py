@@ -2,7 +2,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from tests.test_solo import sample, NOW
 from scripts.analyze import create_analysis
-from scripts.league_history import key_team, parse_source, team_form, build_features, result_for, read_nationals
+from scripts.league_history import key_team, parse_source, team_form, build_features, result_for, read_nationals, live_replacement, update_leagues, DATA_SCHEMA
 
 class LeagueHistoryTests(unittest.TestCase):
     def test_aliases(self):
@@ -31,6 +31,44 @@ class LeagueHistoryTests(unittest.TestCase):
         self.assertEqual(len(out["matches"]),20)
         self.assertEqual(out["matches"][0]["home"],"manchester united")
         self.assertTrue(all(x["date"]!="2026-12-01" for x in out["matches"]))
+
+    def test_live_archive_preserves_known_fixtures_and_scores(self):
+        from copy import deepcopy
+        rows=[{"date":"2026-09-10","home":f"Club {i}","away":f"Other {i}","home_goals":2,"away_goals":1} for i in range(20)]
+        old={"schema":DATA_SCHEMA,"season":"2026-27","league":"en.2","matches":rows}
+        new=deepcopy(old)
+        new["matches"].append({"date":"2026-10-10","home":"New Club","away":"Other Club","home_goals":1,"away_goals":1})
+        self.assertEqual(live_replacement(old,new,"2026-27","en.2",NOW),("updated",1))
+        self.assertEqual(live_replacement(old,old,"2026-27","en.2",NOW),("unchanged",0))
+        changed=deepcopy(new);changed["matches"][0]["home_goals"]=3
+        self.assertEqual(live_replacement(old,changed,"2026-27","en.2",NOW),("rejected",0))
+        missing=deepcopy(new);missing["matches"].pop(0)
+        self.assertEqual(live_replacement(old,missing,"2026-27","en.2",NOW),("rejected",0))
+        duplicate=deepcopy(new);duplicate["matches"].append({**rows[0],"date":"2026-10-12"})
+        with self.assertRaises(ValueError):live_replacement(old,duplicate,"2026-27","en.2",NOW)
+        future=deepcopy(new);future["matches"][-1]["date"]="2027-01-01"
+        with self.assertRaises(ValueError):live_replacement(old,future,"2026-27","en.2",NOW)
+
+    def test_rejected_refresh_preserves_cache_and_records_attempt(self):
+        import json,tempfile
+        from pathlib import Path
+        from unittest.mock import patch,MagicMock
+        from scripts.collect import write_json
+        rows=[{"date":"2026-09-10","home":f"Club {i}","away":f"Other {i}","home_goals":2,"away_goals":1} for i in range(20)]
+        old={"schema":DATA_SCHEMA,"season":"2026-27","league":"en.2","fetched_at_utc":(NOW-timedelta(days=2)).isoformat(),"matches":rows}
+        incoming={"matches":[{"date":m["date"],"team1":m["home"],"team2":m["away"],"score":{"ft":[3 if i==0 else 2,1]}} for i,m in enumerate(rows)]}
+        response=MagicMock()
+        response.__enter__.return_value.read.return_value=json.dumps(incoming).encode()
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp);dest=p/"form/leagues/2026-27/en.2.json";write_json(dest,old)
+            with patch("scripts.league_history.SOURCES",{"2026-27":["en.2"]}),patch("scripts.league_history.urlopen",return_value=response) as fetch,patch("scripts.league_history.time.sleep"):
+                self.assertEqual(update_leagues(p,NOW),1)
+                self.assertEqual(json.loads(dest.read_text()),old)
+                d=json.loads((p/"form/fetch_receipts/2026-27/en.2.json").read_text())
+                self.assertEqual(d["status"],"rejected")
+                self.assertEqual(d["received_matches"],20)
+                self.assertEqual(update_leagues(p,NOW+timedelta(minutes=30)),0)
+                self.assertEqual(fetch.call_count,1)
 
     def test_national_aliases_and_neutral_ground(self):
         self.assertEqual(key_team("Sverige"),key_team("Sweden"))

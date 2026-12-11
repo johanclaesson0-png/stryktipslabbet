@@ -27,6 +27,20 @@ class ChecklistTests(unittest.TestCase):
             self.assertNotIn("private error detail",str(r))
             self.assertFalse(r["all_complete"])
 
+    def test_primary_league_rejection_visible_without_changing_old_fetch_clock(self):
+        s=self.snap()
+        old=(NOW-timedelta(days=2)).isoformat()
+        with TemporaryDirectory() as tmp:
+            p=Path(tmp)
+            write_json(p/"form/leagues/2026-27/en.2.json",{"fetched_at_utc":old})
+            write_json(p/"form/fetch_receipts/2026-27/en.2.json",{"schema":"v167-league-fetch-receipt-v1","league":"en.2","season":"2026-27","attempted_at":NOW.isoformat(),"status":"rejected"})
+            src={"status":"preclose","generated_at":NOW.isoformat(),"championship":{"season":"2026-27","primary_archive":{"status":"stale","teams_with_recent_result":0}}}
+            d=build(p,p,s,src,{},NOW)
+            row=next(x for x in d["rows"] if x["id"]=="results")
+            self.assertEqual(row["recorded_fetch_at"],old)
+            self.assertEqual(row["latest_attempt"],"rejected")
+            self.assertIn("tidigare källdata bevarade",row["detail"])
+
     def test_form_counts_recomputed_and_duplicates_rejected(self):
         s=self.snap()
         f={"schema":"stryktipslabbet-team-form-v1","draw_number":1,"source_snapshot_sha256":"a","source_observed_at_utc":s["observed_at_utc"],"reg_close_time":s["reg_close_time"],"created_at_utc":NOW.isoformat(),"cutoff_date_exclusive":"2026-12-10","complete_matches":13,"matches":[{**m,"home_form":{"last_match_date":"2026-09-20","last5":{"n":5}},"away_form":{"last_match_date":"2026-12-05","last5":{"n":5}}} for m in s["matches"]]}
