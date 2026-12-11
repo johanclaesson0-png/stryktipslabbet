@@ -2,10 +2,10 @@
   "schema": "stryktipslabbet-spikvakt-v1",
   "version": "spikvakt-fixed-2026-11-13-v1",
   "draw_number": 4983,
-  "source_observed_at_utc": "2026-12-11T19:43:20.040796+00:00",
+  "source_observed_at_utc": "2026-12-11T20:50:44.489145+00:00",
   "reg_close_time": "2026-12-12T14:59:00+00:00",
-  "source_snapshot_sha256": "d5b3e2e4a0f9a48e34b429a86a9f5cec85113e5d2859856545aa8d8fd989837c",
-  "created_at_utc": "2026-12-11T19:43:20.327423+00:00",
+  "source_snapshot_sha256": "c6265f6b292b7b90b3e76028149bb9f32c077243843f3294eec2e5cd2195eddd",
+  "created_at_utc": "2026-12-11T20:50:44.737506+00:00",
   "spike_threshold": 0.55,
   "x_threshold": 0.27,
   "safe_penalty": 0.85,
@@ -29,7 +29,7 @@
         "1",
         "1X2"
       ],
-      "baseline_p13": 0.023746324,
+      "baseline_p13": 0.023159451,
       "baseline_miss_risk_spikes": 3,
       "baseline_x_included": 6,
       "risk_report": {
@@ -72,10 +72,10 @@
             "home": "Manchester City",
             "away": "Chelsea",
             "chosen": "1",
-            "estimated_miss_probability": 0.389773,
+            "estimated_miss_probability": 0.399336,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.212253,
+            "extra_outcome_probability": 0.212844,
             "cost_if_added_without_rebalancing": 2916
           },
           {
@@ -94,10 +94,10 @@
             "home": "West Ham",
             "away": "Bristol City",
             "chosen": "1",
-            "estimated_miss_probability": 0.328522,
+            "estimated_miss_probability": 0.334691,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.198703,
+            "extra_outcome_probability": 0.196877,
             "cost_if_added_without_rebalancing": 2916
           }
         ],
@@ -123,7 +123,7 @@
             "1",
             "1X2"
           ],
-          "estimated_p13": 0.023746324,
+          "estimated_p13": 0.023159451,
           "miss_risk_spikes": 3,
           "x_included": 6
         },
@@ -146,7 +146,7 @@
             "1",
             "1X2"
           ],
-          "estimated_p13": 0.023746324,
+          "estimated_p13": 0.023159451,
           "miss_risk_spikes": 3,
           "x_included": 6
         }
@@ -170,7 +170,7 @@
         "1",
         "12"
       ],
-      "baseline_p13": 0.003175976,
+      "baseline_p13": 0.003085979,
       "baseline_miss_risk_spikes": 4,
       "baseline_x_included": 2,
       "risk_report": {
@@ -224,10 +224,10 @@
             "home": "Manchester City",
             "away": "Chelsea",
             "chosen": "1",
-            "estimated_miss_probability": 0.389773,
+            "estimated_miss_probability": 0.399336,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.212253,
+            "extra_outcome_probability": 0.212844,
             "cost_if_added_without_rebalancing": 192
           },
           {
@@ -246,10 +246,10 @@
             "home": "West Ham",
             "away": "Bristol City",
             "chosen": "1",
-            "estimated_miss_probability": 0.328522,
+            "estimated_miss_probability": 0.334691,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.198703,
+            "extra_outcome_probability": 0.196877,
             "cost_if_added_without_rebalancing": 192
           }
         ],
@@ -261,6 +261,16 @@
             "x_probability": 0.276219,
             "crowd_x_percentage": 27.0,
             "x_minus_crowd_percentage_points": 0.622,
+            "extra_row_cost_to_include_x_alone": 144,
+            "requires_rebalancing": true
+          },
+          {
+            "number": 4,
+            "home": "Fulham",
+            "away": "Brentford",
+            "x_probability": 0.271155,
+            "crowd_x_percentage": 28.0,
+            "x_minus_crowd_percentage_points": -0.884,
             "extra_row_cost_to_include_x_alone": 144,
             "requires_rebalancing": true
           }
@@ -286,7 +296,7 @@
             "1",
             "12"
           ],
-          "estimated_p13": 0.003175976,
+          "estimated_p13": 0.003085979,
           "miss_risk_spikes": 4,
           "x_included": 2
         },
@@ -309,7 +319,7 @@
             "1",
             "12"
           ],
-          "estimated_p13": 0.003175976,
+          "estimated_p13": 0.003085979,
           "miss_risk_spikes": 4,
           "x_included": 2
         }
