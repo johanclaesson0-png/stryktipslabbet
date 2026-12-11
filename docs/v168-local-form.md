@@ -1,0 +1,7 @@
+# V168 – lokal, frivillig privat formvy
+
+2026-12-11: skrivskyddad kontroll av hela den befintliga V55-källans League_Results.csv (19 573 230 bytes). 798 registrerade resultat i nivå 1–4 för 2026/27 före 11 december. Kupong 4983: samtliga 26 lag har minst fem registrerade matcher och senaste match inom 21 dagar; 8 Premier League, 14 Championship, 4 League One. Inga nya score-rader från League One/Two sparas i det offentliga repot.
+
+Alternativ till att automatiskt främja en ännu ej godkänd tredjepartskälla till offentliga prognoser: opt-in privat lokal formvy. Källfil hämtas direkt i användarens webbläsare; ingen data skickas tillbaka till labbet. Endast lokala aggregerade lagfält sparas (antal, senaste datum, V/O/F, aktuellhetsgrind), ingen rådatakopia. En hämtning per 24 timmar medan aktiverat och sidan besöks; rensning vid avstängning. Direkt URL, inga API-nycklar, inga extra serverhämtningar. Källdeklarationen CC BY 4.0 omfattar sammanställarens rättigheter; tredjepartsrättigheter för offentlig produktion är fortfarande under granskning. Attribution visas. Lokal forskning är inte en godkänd prognoskälla. Inga modelländringar, inga ändrade offentliga checklistegrindar. Faktisk direkt webbläsarhämtning kräver verifiering i användarens miljö; CI testar parser och visning med syntetiskt underlag, ingen extern webbtrafik. Enheten måste besöka sidan, ingen bakgrundsagent.
+
+Källa: https://github.com/seanelvidge/England-football-results/blob/main/LICENCE.md. 
