@@ -35,14 +35,16 @@ def decision(snap,report,now):
         return False,"invalid_snapshot"
     close=timestamp(snap["reg_close_time"])
     if close<=now:return False,"round_closed"
-    if not isinstance(report,dict):return False,"report_unavailable"
+    # A trusted failed scheduled heartbeat may repair a missing or invalid
+    # publication report if an independently validated open snapshot is due.
+    # Never use an unavailable report to bypass the existing source throttle.
+    if not isinstance(report,dict):
+        return (True,"scheduled_observation_due_report_unavailable") if should_collect(snap,now) else (False,"report_unavailable")
     problems=publication_problems(report,snap,now)
     if not problems:return False,"already_healthy"
+    if should_collect(snap,now):return True,"scheduled_observation_due"
     made=timestamp(report.get("generated_at"))
     if not made or made>now:return False,"report_clock_unknown"
-    # A previous build can be refreshed, or a new observation can be collected,
-    # only under the existing collector's cadence; do not override the throttle.
-    if should_collect(snap,now):return True,"scheduled_observation_due"
     if now-made>timedelta(minutes=90):return True,"publication_overdue"
     return False,"existing_cadence_not_due"
 
@@ -61,7 +63,9 @@ def fetch(path):
 def run(event,repo,now,reader=fetch):
     if not eligible(event,repo,now):return False,"ineligible_heartbeat"
     try:
-        snap=reader("latest.json");report=reader("v41/latest.json")
+        snap=reader("latest.json")
+        try:report=reader("v41/latest.json")
+        except (OSError,ValueError,TypeError,KeyError,AttributeError,OverflowError):report=None
         return decision(snap,report,now)
     except (OSError,ValueError,TypeError,KeyError,AttributeError,OverflowError):
         return False,"public_evidence_unavailable"
