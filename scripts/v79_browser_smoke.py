@@ -1,10 +1,11 @@
-"""V79 browser smoke test on actual static Pages build, no external traffic."""
+"""V79 local smoke test; V169 opt-in, read-only WebKit source acceptance on its PR."""
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from functools import partial
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
 import json
+import os
 
 root=Path(".site").resolve()
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(root)))
@@ -24,6 +25,33 @@ try:
             page.wait_for_function("document.getElementById('live-drift').dataset.state")
             page.wait_for_function("document.getElementById('source-check-summary').dataset.state")
             assert page.locator("#private-form-status").inner_text()=="Avstängd – ingen extern hämtning."
+            # Single direct-source acceptance probe for the V169 PR; normal CI
+            # remains offline. Never retain or publish the external results.
+            if engine.name=="webkit" and width==390 and (os.getenv("GITHUB_HEAD_REF")=="v169-streaming-local-form" or os.getenv("V169_REAL_SOURCE_CHECK")=="1"):
+                source=page.evaluate("PRIVATE_FORM_SOURCE")
+                requests=[]
+                def direct(route):
+                    requests.append(route.request.url)
+                    route.continue_()
+                page.route(source,direct)
+                assert not requests
+                page.locator("#private-form-toggle").click()
+                page.wait_for_function("document.getElementById('private-form-status').textContent.includes('Källa hämtad') || document.getElementById('private-form-status').textContent.includes('misslyckades')",timeout=100000)
+                assert "Källa hämtad" in page.locator("#private-form-status").inner_text(),page.locator("#private-form-status").inner_text()
+                assert len(requests)==1,requests
+                assert page.evaluate("""() => {
+                    const state=JSON.parse(localStorage.getItem(PRIVATE_FORM_KEY));
+                    return state.enabled===true && privateFormValid(state.doc,Date.now()) &&
+                        Object.keys(state.doc.teams).length===92 && !('raw' in state.doc);
+                }""")
+                print("V169 real WebKit read-only:",page.locator("#private-form-status").inner_text(),flush=True)
+                page.reload()
+                page.wait_for_function("document.getElementById('private-form-status').textContent.includes('Källa hämtad')")
+                assert len(requests)==1,"Unexpected repeat request within 24h"
+                page.locator("#private-form-toggle").click()
+                assert page.locator("#private-form-status").inner_text()=="Avstängd – ingen extern hämtning."
+                assert page.evaluate("localStorage.getItem(PRIVATE_FORM_KEY)===null")
+                page.unroute(source,direct)
             assert page.evaluate("""() => {
                 const cutoff="2026-12-11",now=Date.parse(cutoff+"T12:00:00Z");
                 let lines=[PRIVATE_FORM_HEADER];
