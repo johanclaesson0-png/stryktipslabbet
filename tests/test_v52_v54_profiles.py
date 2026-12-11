@@ -41,6 +41,23 @@ class ProfilesTests(unittest.TestCase):
         self.assertIsNone(discover([item,item],2026)["ucl"])
         self.assertIsNone(discover([{**item,"leagueName":"Women's Champions League"}],2026)["ucl"])
         self.assertIsNone(discover([item],2025)["ucl"])
+    def test_cup_catalog_current_season_and_reviewed_duplicate(self):
+        def item(name,shortcut,ident,season="2026"):
+            return {"leagueName":name,"leagueSeason":season,"leagueShortcut":shortcut,"leagueId":ident}
+        main=item("Champions League 2026/2027","ucl",4946)
+        other=item("Champions League 2026/27","ucl2026",5997)
+        europa=item("Europa League 2026/27","uel2026",6000)
+        conference=item("Conference League 2026/27","uecl2026",6015)
+        women=item("UEFA Women's Champions League","WCL",6031)
+        got=discover([main,other,europa,conference,women],2026)
+        self.assertEqual(got,{"fa_cup":None,"efl_cup":None,"ucl":"ucl","uel":"uel2026","uecl":"uecl2026"})
+        self.assertIsNone(discover([main,{**other,"leagueId":123}],2026)["ucl"])
+        self.assertIsNone(discover([main,other,item("Champions League","third",44)],2026)["ucl"])
+        self.assertIsNone(discover([main,main],2026)["ucl"])
+        self.assertIsNone(discover([item("Europa League 2025/26","old",11)],2026)["uel"])
+        self.assertIsNone(discover([item("Europa League 2026/27","wrong",12,"2025")],2026)["uel"])
+        self.assertIsNone(discover([item("UEFA Women's Champions League 2026/27","women",13)],2026)["ucl"])
+
     def test_cup_finished_and_cutoff(self):
         m={"matchID":5,"leagueShortcut":"cl26","matchDateTimeUTC":"2026-12-02T20:00:00",
            "team1":{"teamId":1,"teamName":"Norwich"},"team2":{"teamId":2,"teamName":"Arsenal"},

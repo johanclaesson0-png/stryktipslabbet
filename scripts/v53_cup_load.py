@@ -19,13 +19,31 @@ COMPETITIONS={
     "uel":{"uefa europa league","europa league"},
     "uecl":{"uefa conference league","uefa europa conference league","conference league"}}
 
+# Explicitly reviewed duplicate in the provider's 2026 season catalogue.
+# The primary entry (4946, ucl) has quality index 100; ucl2026 (5997) has 0.
+# Do not generalize this exception to other seasons, unknown IDs or extra entries.
+REVIEWED_DUPLICATES={(2026,"ucl"):{"ucl":4946,"ucl2026":5997}}
+REVIEWED_PRIMARY={(2026,"ucl"):"ucl"}
+
+def catalog_name(value,year):
+    if not isinstance(value,str):return ""
+    name=" ".join(value.strip().casefold().split())
+    # Remove only a suffix describing the exact requested season.
+    suffixes=(f" {year}/{year+1}",f" {year}/{str(year+1)[-2:]}",f" {year}-{year+1}",f" {year}-{str(year+1)[-2:]}")
+    for suffix in suffixes:
+        if name.endswith(suffix):return name[:-len(suffix)]
+    return name
+
 def discover(catalog,year):
     if not isinstance(catalog,list):raise ValueError("invalid catalog")
     out={}
     for code,names in COMPETITIONS.items():
-        matches=[m for m in catalog if isinstance(m,dict) and str(m.get("leagueName","")).strip().casefold() in names
+        matches=[m for m in catalog if isinstance(m,dict) and catalog_name(m.get("leagueName"),year) in names
                  and str(m.get("leagueSeason"))==str(year) and valid_shortcut(m.get("leagueShortcut"))]
         out[code]=matches[0]["leagueShortcut"] if len(matches)==1 else None
+        reviewed=REVIEWED_DUPLICATES.get((year,code))
+        if reviewed and len(matches)==len(reviewed) and {m["leagueShortcut"]:str(m.get("leagueId")) for m in matches}=={k:str(v) for k,v in reviewed.items()}:
+            out[code]=REVIEWED_PRIMARY[(year,code)]
     # A provider shortcut cannot represent multiple competitions.
     for code,short in list(out.items()):
         if short and list(out.values()).count(short)>1:out[code]=None
