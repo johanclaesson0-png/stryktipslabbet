@@ -25,9 +25,16 @@ def summarize(payload, now):
     rows.sort(key=lambda r:r["created_at"],reverse=True)
     scheduled=sorted(timestamp(r["created_at"]) for r in rows if r["event"]=="schedule")
     gaps=[round((b-a).total_seconds()/60,1) for a,b in zip(scheduled,scheduled[1:])]
+    latest=scheduled[-1] if scheduled else None
+    success=next((r for r in rows if r["event"]=="schedule" and r["status"]=="completed" and r["conclusion"]=="success"),None)
+    age=(now-latest).total_seconds()/60 if latest else None
     return {"schema":"v91-actions-evidence-v1","generated_at":now.isoformat(),
             "status":"observed","runs":rows,"scheduled_runs":len(scheduled),
             "max_observed_schedule_gap_minutes":max(gaps,default=None),
+            "latest_scheduled_created_at":latest.isoformat() if latest else None,
+            "latest_scheduled_age_minutes":round(age,1) if age is not None else None,
+            "latest_successful_scheduled_created_at":success["created_at"] if success else None,
+            "schedule_evidence_state":"unknown" if age is None else "no_recent_scheduled_run" if age>90 else "recent_creation_observed",
             "warning":"Creation times of returned runs, not planned cron slots. No proof of missing runs outside this sample or of collector success.","model_effect":0}
 
 def publish(public, now, fetch=False):
