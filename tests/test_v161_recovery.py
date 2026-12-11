@@ -34,6 +34,20 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(decision({},r,NOW),(False,"invalid_snapshot"))
         def unavailable(path):raise OSError("no response")
         self.assertEqual(run(event(),REPO,NOW,unavailable),(False,"public_evidence_unavailable"))
+    def test_missing_report_recovery_requires_due_valid_open_snapshot(self):
+        s,r=fixture(90,5)
+        self.assertEqual(decision(s,None,NOW),(True,"scheduled_observation_due_report_unavailable"))
+        self.assertEqual(decision(s,{},NOW),(True,"scheduled_observation_due"))
+        r["generated_at"]=(NOW+timedelta(minutes=1)).isoformat()
+        self.assertEqual(decision(s,r,NOW),(True,"scheduled_observation_due"))
+        fresh,_=fixture(10,5)
+        self.assertEqual(decision(fresh,None,NOW),(False,"report_unavailable"))
+        self.assertEqual(decision(fresh,r,NOW),(False,"report_clock_unknown"))
+        def reader(path):
+            if path=="latest.json":return s
+            raise OSError("report missing")
+        self.assertEqual(run(event(),REPO,NOW,reader),(True,"scheduled_observation_due_report_unavailable"))
+        self.assertEqual(run(event(run_attempt=2),REPO,NOW,reader),(False,"ineligible_heartbeat"))
     def test_normal_workflow_and_heartbeat_scope_preserved(self):
         root=Path(__file__).resolve().parents[1]
         w=(root/".github/workflows/stryktipslabbet.yml").read_text()
