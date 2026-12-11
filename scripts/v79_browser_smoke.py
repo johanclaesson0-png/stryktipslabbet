@@ -54,6 +54,11 @@ try:
                   liveDrift({...s,matches:Array(13).fill(s.matches[0])},q,c,op,v,now).state==='unknown' &&
                   snapshotClock({...s,observed_at_utc:new Date(now-61*60000).toISOString(),reg_close_time:new Date(now+12*3600000).toISOString()},now).state==='stale';
             }""")
+            if page.locator("#source-check-list details").count():
+                panel=page.locator("#source-check-list details").first
+                panel.locator("summary").click()
+                assert panel.get_attribute("open") is not None
+                assert "Senaste försök:" in panel.locator("p").inner_text()
             fit()
             page.get_by_role("navigation").get_by_role("link",name="Matcher",exact=True).click()
             page.wait_for_function("document.getElementById('round-status').textContent !== 'Läser senaste verifierade kupong…'")
