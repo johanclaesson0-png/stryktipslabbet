@@ -32,7 +32,10 @@ try:
                 return sourceChecklist(s,source,op,now).state==='gaps' &&
                   sourceChecklist(s,source,op,now).summary.startsWith('1/8') &&
                   sourceChecklist(s,{...source,run_id:'wrong'},op,now).state==='unknown' &&
-                  sourceChecklist(s,source,op,now+121*60000).state==='unknown';
+                  sourceChecklist(s,source,op,now+121*60000).state==='stale' &&
+                  sourceChecklist(s,source,op,now+121*60000).rows.length===8 &&
+                  scheduleEvidence({schema:'v91-actions-evidence-v1',status:'observed',generated_at:made,latest_scheduled_created_at:new Date(now-180*60000).toISOString()},now).includes('Ingen ny schemakörning styrkt') &&
+                  scheduleEvidence(null,now).includes('saknas');
             }""")
             assert page.evaluate("""() => {
                 const now=Date.parse('2026-12-10T12:00:00Z'),obs=new Date(now-10*60000).toISOString(),close=new Date(now+48*3600000).toISOString(),made=new Date(now-60000).toISOString();
