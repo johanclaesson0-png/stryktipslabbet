@@ -2,10 +2,10 @@
   "schema": "stryktipslabbet-spikvakt-v1",
   "version": "spikvakt-fixed-2026-11-13-v1",
   "draw_number": 4983,
-  "source_observed_at_utc": "2026-12-11T12:34:23.404724+00:00",
+  "source_observed_at_utc": "2026-12-11T19:43:20.040796+00:00",
   "reg_close_time": "2026-12-12T14:59:00+00:00",
-  "source_snapshot_sha256": "80f057df80253af1429b8af3145e35daf55390f50cc25560c0828a350e6e28c8",
-  "created_at_utc": "2026-12-11T12:34:23.696812+00:00",
+  "source_snapshot_sha256": "d5b3e2e4a0f9a48e34b429a86a9f5cec85113e5d2859856545aa8d8fd989837c",
+  "created_at_utc": "2026-12-11T19:43:20.327423+00:00",
   "spike_threshold": 0.55,
   "x_threshold": 0.27,
   "safe_penalty": 0.85,
@@ -29,7 +29,7 @@
         "1",
         "1X2"
       ],
-      "baseline_p13": 0.025828916,
+      "baseline_p13": 0.023746324,
       "baseline_miss_risk_spikes": 3,
       "baseline_x_included": 6,
       "risk_report": {
@@ -46,25 +46,25 @@
             "cost_if_added_without_rebalancing": 2916
           },
           {
-            "number": 9,
-            "home": "Sheffield U",
-            "away": "Burnley",
-            "chosen": "1",
-            "estimated_miss_probability": 0.486349,
-            "high_risk": true,
-            "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.250822,
-            "cost_if_added_without_rebalancing": 2916
-          },
-          {
             "number": 2,
             "home": "Liverpool",
             "away": "Leeds",
             "chosen": "1",
-            "estimated_miss_probability": 0.475754,
+            "estimated_miss_probability": 0.502592,
             "high_risk": true,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.245085,
+            "extra_outcome_probability": 0.254518,
+            "cost_if_added_without_rebalancing": 2916
+          },
+          {
+            "number": 9,
+            "home": "Sheffield U",
+            "away": "Burnley",
+            "chosen": "1",
+            "estimated_miss_probability": 0.494983,
+            "high_risk": true,
+            "suggested_second_sign": "X",
+            "extra_outcome_probability": 0.253837,
             "cost_if_added_without_rebalancing": 2916
           },
           {
@@ -72,10 +72,10 @@
             "home": "Manchester City",
             "away": "Chelsea",
             "chosen": "1",
-            "estimated_miss_probability": 0.380821,
+            "estimated_miss_probability": 0.389773,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.199654,
+            "extra_outcome_probability": 0.212253,
             "cost_if_added_without_rebalancing": 2916
           },
           {
@@ -123,7 +123,7 @@
             "1",
             "1X2"
           ],
-          "estimated_p13": 0.025828916,
+          "estimated_p13": 0.023746324,
           "miss_risk_spikes": 3,
           "x_included": 6
         },
@@ -146,7 +146,7 @@
             "1",
             "1X2"
           ],
-          "estimated_p13": 0.025828916,
+          "estimated_p13": 0.023746324,
           "miss_risk_spikes": 3,
           "x_included": 6
         }
@@ -170,7 +170,7 @@
         "1",
         "12"
       ],
-      "baseline_p13": 0.003454515,
+      "baseline_p13": 0.003175976,
       "baseline_miss_risk_spikes": 4,
       "baseline_x_included": 2,
       "risk_report": {
@@ -198,25 +198,25 @@
             "cost_if_added_without_rebalancing": 192
           },
           {
-            "number": 9,
-            "home": "Sheffield U",
-            "away": "Burnley",
-            "chosen": "1",
-            "estimated_miss_probability": 0.486349,
-            "high_risk": true,
-            "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.250822,
-            "cost_if_added_without_rebalancing": 192
-          },
-          {
             "number": 2,
             "home": "Liverpool",
             "away": "Leeds",
             "chosen": "1",
-            "estimated_miss_probability": 0.475754,
+            "estimated_miss_probability": 0.502592,
             "high_risk": true,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.245085,
+            "extra_outcome_probability": 0.254518,
+            "cost_if_added_without_rebalancing": 192
+          },
+          {
+            "number": 9,
+            "home": "Sheffield U",
+            "away": "Burnley",
+            "chosen": "1",
+            "estimated_miss_probability": 0.494983,
+            "high_risk": true,
+            "suggested_second_sign": "X",
+            "extra_outcome_probability": 0.253837,
             "cost_if_added_without_rebalancing": 192
           },
           {
@@ -224,10 +224,10 @@
             "home": "Manchester City",
             "away": "Chelsea",
             "chosen": "1",
-            "estimated_miss_probability": 0.380821,
+            "estimated_miss_probability": 0.389773,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.199654,
+            "extra_outcome_probability": 0.212253,
             "cost_if_added_without_rebalancing": 192
           },
           {
@@ -286,7 +286,7 @@
             "1",
             "12"
           ],
-          "estimated_p13": 0.003454515,
+          "estimated_p13": 0.003175976,
           "miss_risk_spikes": 4,
           "x_included": 2
         },
@@ -309,7 +309,7 @@
             "1",
             "12"
           ],
-          "estimated_p13": 0.003454515,
+          "estimated_p13": 0.003175976,
           "miss_risk_spikes": 4,
           "x_included": 2
         }
