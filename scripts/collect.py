@@ -153,7 +153,10 @@ def collection_interval_minutes(close, now):
 def should_collect(latest, now):
     # Never allow a corrupt or incomplete cached observation to suppress a
     # scheduled collection. Import lazily to avoid the publication module cycle.
-    from scripts.publish import valid_snapshot
+    if __package__:
+        from scripts.publish import valid_snapshot
+    else:
+        from publish import valid_snapshot
     if not valid_snapshot(latest,now):
         return True
     try:
