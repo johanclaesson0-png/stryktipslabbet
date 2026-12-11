@@ -41,6 +41,19 @@ try:
                 let rejected=false;try{privateFormParse([...lines,lines[1]].join("\\n"),cutoff);}catch{rejected=true;}
                 return rejected&&privateTeamKey("West Ham")===privateTeamKey("West Ham United")&&privateTeamKey("Bristol City")!==privateTeamKey("Bristol Rovers")&&privateFormCoverage({...s,matches:Array(13).fill(s.matches[0])},doc,now)===null;
             }""")
+            assert page.evaluate("""async () => {
+                const encoder=new TextEncoder(),header=PRIVATE_FORM_HEADER;
+                const current="2026-12-01,2026/2027,Café,A,1-0,1,0,League,1,H,0";
+                const old="2025-12-01,2025/2026,B,C,0-0,0,0,League,1,D,0";
+                const current2="2026-12-02,2026/2027,D,E,1-1,1,1,League,2,D,0";
+                const bytes=encoder.encode("\\uFEFF"+header+"\\r\\n"+old+"\\r\\n"+current+"\\r\\n"+current2);
+                const stream=new ReadableStream({start(c){for(let i=0;i<bytes.length;i+=7)c.enqueue(bytes.slice(i,i+7));c.close();}});
+                const filtered=await privateFormReadStream(new Response(stream),"2026/2027");
+                if(filtered!==[header,current,current2].join("\\n"))return false;
+                let invalid=false;
+                try{await privateFormReadStream(new Response("wrong header\\n"+current),"2026/2027");}catch{invalid=true;}
+                return invalid;
+            }""")
             assert page.evaluate("""() => {
                 const now=Date.parse('2026-12-10T12:00:00Z'),obs=new Date(now-10*60000).toISOString(),close=new Date(now+48*3600000).toISOString(),made=new Date(now-60000).toISOString();
                 const s={draw_number:1,sha256:'hash',observed_at_utc:obs,reg_close_time:close};
