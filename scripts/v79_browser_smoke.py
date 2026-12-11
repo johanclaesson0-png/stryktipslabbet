@@ -23,6 +23,24 @@ try:
             page.goto(url+"/index.html");page.wait_for_function("document.getElementById('change-status').textContent !== 'Läser förändringsrapport…'")
             page.wait_for_function("document.getElementById('live-drift').dataset.state")
             page.wait_for_function("document.getElementById('source-check-summary').dataset.state")
+            assert page.locator("#private-form-status").inner_text()=="Avstängd – ingen extern hämtning."
+            assert page.evaluate("""() => {
+                const cutoff="2026-12-11",now=Date.parse(cutoff+"T12:00:00Z");
+                let lines=[PRIVATE_FORM_HEADER];
+                for(const [tier,n] of [[1,20],[2,24],[3,24],[4,24]]){
+                    let teams=Array.from({length:n},(_,i)=>"Tier "+tier+" Club "+i);
+                    for(let day=1;day<=5;day++){
+                        for(let i=0;i<n/2;i++)lines.push(["2026-12-0"+day,"2026/2027",teams[i],teams[n-1-i],"2-1",2,1,"League",tier,"H",0].join(","));
+                        teams.splice(1,0,teams.pop());
+                    }
+                }
+                const doc=privateFormParse(lines.join("\\n"),cutoff);doc.fetched_at=new Date(now).toISOString();
+                if(!privateFormValid(doc,now)||doc.rows!==230||Object.keys(doc.teams).length!==92)return false;
+                const teams=Object.keys(doc.teams).slice(0,26),s={matches:Array.from({length:13},(_,i)=>({number:i+1,home:teams[i*2],away:teams[i*2+1]}))};
+                if(privateFormCoverage(s,doc,now)?.count!==26||!privateFormCoverage(s,doc,now+86400000)?.stale)return false;
+                let rejected=false;try{privateFormParse([...lines,lines[1]].join("\\n"),cutoff);}catch{rejected=true;}
+                return rejected&&privateTeamKey("West Ham")===privateTeamKey("West Ham United")&&privateTeamKey("Bristol City")!==privateTeamKey("Bristol Rovers")&&privateFormCoverage({...s,matches:Array(13).fill(s.matches[0])},doc,now)===null;
+            }""")
             assert page.evaluate("""() => {
                 const now=Date.parse('2026-12-10T12:00:00Z'),obs=new Date(now-10*60000).toISOString(),close=new Date(now+48*3600000).toISOString(),made=new Date(now-60000).toISOString();
                 const s={draw_number:1,sha256:'hash',observed_at_utc:obs,reg_close_time:close};

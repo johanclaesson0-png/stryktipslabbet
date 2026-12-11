@@ -58,6 +58,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px;bor
 <div class="tip"><b>Modellens chans</b><p>Vår uppskattning utifrån speloddsen. Det är ingen säker förutsägelse och inget bevis för spelvärde.</p></div>
 </div></section>
 <p class="footer">Stryktipslabbet visar analyser, men lämnar inte in några spel. Våra tips bygger på de odds och streck som verkligen hämtats före spelstopp. Uppgifterna kan vara gamla – kontrollera alltid tiden. 18+ · Spela ansvarsfullt. <a href="https://stodlinjen.se/">Stödlinjen</a>.</p>
+<section class="panel" aria-labelledby="private-form-title"><h2 id="private-form-title">Privat formvy – alternativ resultatsamling</h2><p class="small">För din egen forskning. Beräknas på din enhet från källan; inga nya råresultat laddas upp till Stryktipslabbet. Påverkar inte de publicerade prognoserna. Källans deklarerade licens omfattar sammanställarens egna rättigheter, inte alla tredjepartsrättigheter.</p><p class="small">English Football League Data, compiled and maintained by Sean Elvidge · <a href="https://github.com/seanelvidge/England-football-results" rel="noopener noreferrer">Källa</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0</a>. Lokal bearbetning: endast fem senaste registrerade ligamatcher, datum och täckning. Ingen oberoende verifiering av att samtliga spelade matcher ingår.</p><button class="button secondary" type="button" id="private-form-toggle">Aktivera på denna enhet</button><p class="small">Hämtar en fil på cirka 20 MB efter aktivering och därefter högst en gång per 24 timmar vid besök. Inga konton eller nycklar. Kan stängas av och rensas när som helst.</p><p id="private-form-status" role="status">Avstängd – ingen extern hämtning.</p><div id="private-form-rows"></div></section>
 </main><script>
 const el=id=>document.getElementById(id), fmt=x=>Number(x).toLocaleString('sv-SE',{maximumFractionDigits:0})+' kr';
 let analysis=null;
@@ -102,6 +103,139 @@ function scheduleEvidence(d,now){
  const age=Math.floor((now-last)/60000),prefix=now-made>90*60000?'Senast kända schemakörning (gammal körningshistorik): ':'Senast observerade schemakörning: ';
  return prefix+date(d.latest_scheduled_created_at)+' · '+age+' min sedan.'+(age>90?' Ingen ny schemakörning styrkt inom 90 min.':'')+' Detta visar startad körning, inte lyckad hämtning.';
 }
+
+const PRIVATE_FORM_SOURCE="https://raw.githubusercontent.com/seanelvidge/England-football-results/main/League_Results.csv";
+const PRIVATE_FORM_KEY="stryktipslabbet-v168-private-form";
+const PRIVATE_FORM_HEADER="Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged";
+const PRIVATE_FORM_LIMIT=32000000;
+function privateTeamKey(value){
+ if(typeof value!=="string")return "";
+ const k=value.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," ").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ").replace(/ fc$/,"");
+ const a={"manchester u":"manchester united","man utd":"manchester united","manchester c":"manchester city","man city":"manchester city","leeds":"leeds united","ipswich":"ipswich town","newcastle":"newcastle united","blackburn":"blackburn rovers","derby":"derby county","cardiff":"cardiff city","charlton":"charlton athletic","swansea":"swansea city","birmingham":"birmingham city","sheffield u":"sheffield united","sheffield w":"sheffield wednesday","west ham":"west ham united","west bromwich":"west bromwich albion","wolverhampton":"wolverhampton wanderers","wolves":"wolverhampton wanderers","cambridge":"cambridge united","plymouth":"plymouth argyle","mk dons":"milton keynes dons","hull":"hull city","norwich":"norwich city","coventry":"coventry city","stoke":"stoke city","preston":"preston north end","qpr":"queens park rangers","luton":"luton town","peterborough":"peterborough united","nottingham":"nottingham forest","brighton":"brighton hove albion","afc bournemouth":"bournemouth"};
+ return Object.prototype.hasOwnProperty.call(a,k)?a[k]:k;
+}
+function privateCsvLine(line){
+ let cells=[],cell="",quote=false;
+ for(let i=0;i<line.length;i++){
+  const c=line[i];
+  if(quote){if(c==='"'&&line[i+1]==='"'){cell+='"';i++;}else if(c==='"')quote=false;else cell+=c;}
+  else if(c==='"'){if(cell.length)throw Error("csv quote");quote=true;}
+  else if(c===","){cells.push(cell);cell="";}else cell+=c;
+ }
+ if(quote)throw Error("csv quote");
+ cells.push(cell);return cells;
+}
+function privateFormSeason(cutoff){
+ const day=new Date(cutoff+"T00:00:00Z");
+ if(!Number.isFinite(+day)||day.toISOString().slice(0,10)!==cutoff)throw Error("date");
+ const year=day.getUTCFullYear()-(day.getUTCMonth()<6?1:0);
+ return {season:year+"/"+(year+1),start:year+"-07-01",end:(year+1)+"-07-01"};
+}
+function privateFormParse(raw,cutoff){
+ if(typeof raw!=="string"||raw.length>PRIVATE_FORM_LIMIT)throw Error("size");
+ const {season,start,end}=privateFormSeason(cutoff),lines=raw.replace(/^\uFEFF/,"").split(/\r?\n/);
+ if(lines.shift()!==PRIVATE_FORM_HEADER)throw Error("schema");
+ const tiers={"1":20,"2":24,"3":24,"4":24},groups=new Map(),seen=new Set(),byTier=new Map(),counts=new Map();
+ for(const line of lines){
+  if(!line.includes(","+season+",")&&!line.includes(',"'+season+'",'))continue;
+  const r=privateCsvLine(line);
+  if(r.length!==11)throw Error("schema row");
+  const [day,sy,home,away,score,hg,ag,division,tier,result,expunged]=r;
+  if(sy!==season||!Object.prototype.hasOwnProperty.call(tiers,tier)||expunged!=="0")continue;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||privateFormSeason(day).season!==season||day<start||day>=end)throw Error("season date");
+  if(day>=cutoff)continue;
+  const h=privateTeamKey(home),a=privateTeamKey(away);
+  if(!h||!a||h===a||!(/^(0|[1-9]\d?)$/.test(hg)&&/^(0|[1-9]\d?)$/.test(ag))||+hg>30||+ag>30||score!==hg+"-"+ag||result!== (+hg>+ag?"H":+hg<+ag?"A":"D"))throw Error("score or team");
+  const pair=tier+"|"+h+"|"+a;
+  if(seen.has(pair))throw Error("duplicate fixture");seen.add(pair);
+  counts.set(tier,(counts.get(tier)||0)+1);
+  if(!byTier.has(tier))byTier.set(tier,new Set());
+  for(const [name,gf,ga] of [[h,+hg,+ag],[a,+ag,+hg]]){
+   byTier.get(tier).add(name);
+   if(!groups.has(name))groups.set(name,{tier,rows:[]});
+   const g=groups.get(name);
+   if(g.tier!==tier||g.rows.some(x=>x.day===day))throw Error("ambiguous team or date");
+   g.rows.push({day,outcome:gf>ga?"V":gf<ga?"F":"O"});
+  }
+ }
+ for(const [tier,n] of Object.entries(tiers)){
+  if(byTier.get(tier)?.size!==n||counts.get(tier)>n*(n-1))throw Error("incomplete or ambiguous league");
+ }
+ const teams=Object.create(null);
+ for(const [name,g] of groups){
+  const rs=g.rows.sort((a,b)=>a.day.localeCompare(b.day)),last=rs.at(-1).day;
+  const age=(Date.parse(cutoff+"T00:00:00Z")-Date.parse(last+"T00:00:00Z"))/86400000;
+  teams[name]={tier:g.tier,played:rs.length,last,form:rs.slice(-5).map(x=>x.outcome).join(""),current:rs.length>=5&&age>0&&age<=21};
+ }
+ return {schema:"v168-local-form-v1",cutoff,season,rows:seen.size,teams};
+}
+function privateFormValid(doc,now){
+ try{
+  if(doc?.schema!=="v168-local-form-v1"||!Number.isFinite(Date.parse(doc.fetched_at))||Date.parse(doc.fetched_at)>now||doc.cutoff!==new Date(doc.fetched_at).toISOString().slice(0,10)||privateFormSeason(doc.cutoff).season!==doc.season||!Number.isInteger(doc.rows)||doc.rows<1||doc.rows>2036||!doc.teams||typeof doc.teams!=="object"||Array.isArray(doc.teams))return false;
+  const by={"1":0,"2":0,"3":0,"4":0};
+  for(const [name,t] of Object.entries(doc.teams)){
+   if(privateTeamKey(name)!==name||!Object.prototype.hasOwnProperty.call(by,t?.tier)||!Number.isInteger(t.played)||t.played<1||t.played>(t.tier==="1"?38:46)||typeof t.form!=="string"||!(/^[VFO]{1,5}$/.test(t.form))||t.form.length!==Math.min(t.played,5)||privateFormSeason(t.last).season!==doc.season||t.last>=doc.cutoff)return false;
+   const age=(Date.parse(doc.cutoff+"T00:00:00Z")-Date.parse(t.last+"T00:00:00Z"))/86400000;
+   if(t.current!==(t.played>=5&&age>0&&age<=21))return false;
+   by[t.tier]++;
+  }
+  return by["1"]===20&&by["2"]===24&&by["3"]===24&&by["4"]===24&&Object.values(doc.teams).reduce((a,t)=>a+t.played,0)===2*doc.rows;
+ }catch{return false;}
+}
+function privateFormCoverage(s,doc,now){
+ if(!privateFormValid(doc,now)||!Array.isArray(s?.matches)||s.matches.length!==13||new Set(s.matches.map(m=>m?.number)).size!==13||!s.matches.every(m=>Number.isInteger(m.number)&&m.number>=1&&m.number<=13&&typeof m.home==="string"&&typeof m.away==="string"))return null;
+ const names=s.matches.flatMap(m=>[privateTeamKey(m.home),privateTeamKey(m.away)]);
+ if(names.some(k=>!k)||new Set(names).size!==26)return null;
+ const rows=s.matches.map(m=>({number:m.number,home:m.home,away:m.away,h:Object.prototype.hasOwnProperty.call(doc.teams,privateTeamKey(m.home))?doc.teams[privateTeamKey(m.home)]:null,a:Object.prototype.hasOwnProperty.call(doc.teams,privateTeamKey(m.away))?doc.teams[privateTeamKey(m.away)]:null}));
+ return {rows,count:rows.flatMap(m=>[m.h,m.a]).filter(x=>x?.current).length,stale:now-Date.parse(doc.fetched_at)>=86400000||doc.cutoff!==new Date(now).toISOString().slice(0,10)};
+}
+async function privateFormDownload(){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
+ try{
+  const response=await fetch(PRIVATE_FORM_SOURCE,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",signal:controller.signal});
+  if(!response.ok||response.redirected)throw Error("http");
+  const length=Number(response.headers.get("content-length"));if(length>PRIVATE_FORM_LIMIT)throw Error("size");
+  if(!response.body)throw Error("stream unavailable");
+  const reader=response.body.getReader(),decoder=new TextDecoder("utf-8",{fatal:true});let total=0,parts=[];
+  try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>PRIVATE_FORM_LIMIT){await reader.cancel();throw Error("size");}parts.push(decoder.decode(value,{stream:true}));}}finally{reader.releaseLock();}
+  parts.push(decoder.decode());
+  const fetched=new Date(),doc=privateFormParse(parts.join(""),fetched.toISOString().slice(0,10));
+  doc.fetched_at=fetched.toISOString();
+  if(!privateFormValid(doc,+fetched))throw Error("invalid summary");
+  return doc;
+ }finally{clearTimeout(timer);}
+}
+function privateFormInit(s){
+ const btn=el("private-form-toggle"),status=el("private-form-status"),out=el("private-form-rows");
+ let local={enabled:false,last_attempt:null,doc:null},running=false,generation=0;
+ try{const prior=JSON.parse(localStorage.getItem(PRIVATE_FORM_KEY)||"null");if(prior&&prior.enabled===true)local=prior;}catch{}
+ function persist(){try{localStorage.setItem(PRIVATE_FORM_KEY,JSON.stringify(local));return true;}catch{return false;}}
+ function render(note=""){
+  btn.textContent=local.enabled?"Stäng av och rensa":"Aktivera på denna enhet";out.replaceChildren();
+  if(!local.enabled){status.textContent="Avstängd – ingen extern hämtning.";return;}
+  const now=Date.now(),report=privateFormCoverage(s,local.doc,now);
+  if(!report){status.textContent=note||"Aktiverad – inväntar verifierbar lokal formfil.";return;}
+  status.textContent=(report.stale?"Senast kända (inte aktuell) · ":"")+report.count+"/26 lag med minst fem registrerade resultat och senaste match inom 21 dagar vid kontrollen. Källa hämtad "+date(local.doc.fetched_at)+". "+(note||"Forskningsdata – påverkar inte publicerade prognoser.");
+  for(const m of report.rows){
+   const p=document.createElement("p");p.className="small";
+   const fmtSide=(name,t)=>name+": "+(t?t.form+" · "+t.played+" registrerade · senast "+t.last+(t.current?"":" (gammal/otillräcklig)"):"saknas");
+   p.textContent=m.number+". "+fmtSide(m.home,m.h)+" | "+fmtSide(m.away,m.a);out.append(p);
+  }
+ }
+ async function refresh(){
+  if(!local.enabled||running)return;
+  const now=Date.now(),last=Date.parse(local.last_attempt);
+  if(Number.isFinite(last)&&last<=now&&now-last<86400000){render(local.last_error?"Senaste hämtning misslyckades; ingen ny inom 24 timmar.":"");return;}
+  running=true;const g=generation;local.last_attempt=new Date(now).toISOString();local.last_error=false;persist();
+  render("Hämtar källfil direkt till din enhet…");
+  try{const doc=await privateFormDownload();if(g!==generation||!local.enabled)return;local.doc=doc;local.last_error=false;const saved=persist();render(saved?"":"Lokal lagring kunde inte sparas; gäller detta besök.");}
+  catch{if(g===generation&&local.enabled){local.last_error=true;persist();render("Senaste hämtning misslyckades. Ingen ny data är bekräftad.");}}
+  finally{running=false;if(g!==generation&&local.enabled)refresh();}
+ }
+ btn.onclick=()=>{generation++;if(local.enabled){local={enabled:false,last_attempt:null,doc:null};try{localStorage.removeItem(PRIVATE_FORM_KEY);}catch{}render();}else{local={enabled:true,last_attempt:null,doc:null};persist();render();refresh();}};
+ render();if(local.enabled)refresh();
+}
+
 function pct(p){return (100*p).toLocaleString('sv-SE',{maximumFractionDigits:2})+' %'}
 function date(s){return new Date(s).toLocaleString('sv-SE',{timeZone:'Europe/Stockholm',dateStyle:'medium',timeStyle:'short'})}
 function label(name){const x=names[name];return x?x[0]:name}
@@ -168,6 +302,7 @@ async function initDashboard(){
  const attempts={ok:'Hämtning lyckades',updated:'Nya resultat sparade',unchanged:'Hämtning lyckades – inga nya resultat',saved:'Ny observation sparad',failed:'Hämtning misslyckades',fetch_error:'Hämtning misslyckades',error:'Insamlingsfel',rejected:'Data underkända',started:'Försök påbörjat, slutkvittens saknas',throttled:'Ordinarie intervall – återanvände data',checked:'Katalogkontroll genomförd',not_reported:'Försökskvittens saknas',no_open_draw:'Ingen öppen omgång'};
  for(const r of sc.rows){const box=document.createElement('details'),head=document.createElement('summary'),p=document.createElement('p');box.dataset.source=r.id;box.open=opened.has(r.id);const at=attempts[r.latest_attempt]||'Inte styrkt';head.textContent=r.name+' · '+(sc.state==='stale'?'Senast kända: ':'')+(labels[r.state]||'Okänt')+(Number.isInteger(r.count)&&Number.isInteger(r.total)?' · '+r.count+'/'+r.total+' '+r.unit:'')+(['failed','fetch_error','error','rejected','started'].includes(r.latest_attempt)?' · '+at:'');p.className='small';p.textContent='Senast registrerad hämtning: '+(r.recorded_fetch_at?date(r.recorded_fetch_at):'inte styrkt')+' · Senaste försök: '+(r.latest_attempt_at?date(r.latest_attempt_at):'inte styrkt')+' ('+at+') · Kontrollerat: '+(r.checked_at?date(r.checked_at):'okänt')+'. '+r.detail;box.append(head,p);list.append(box);}
  };renderDrift();setInterval(renderDrift,60000);
+ privateFormInit(s);
  const good=s&&s.schema==='stryktipslabbet-live-snapshot-v7'&&Number.isInteger(s.draw_number)&&s.matches?.length===13&&Number.isFinite(Date.parse(s.reg_close_time))&&Number.isFinite(Date.parse(s.observed_at_utc))&&Date.parse(s.observed_at_utc)<Date.parse(s.reg_close_time)&&Date.parse(s.observed_at_utc)<=Date.now();
  if(good){
  const closed=Date.now()>=Date.parse(s.reg_close_time);
