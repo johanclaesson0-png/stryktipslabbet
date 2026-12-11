@@ -37,6 +37,34 @@ def summarize(payload, now):
             "schedule_evidence_state":"unknown" if age is None else "no_recent_scheduled_run" if age>90 else "recent_creation_observed",
             "warning":"Creation times of returned runs, not planned cron slots. No proof of missing runs outside this sample or of collector success.","model_effect":0}
 
+def read_runs(url, headers):
+    with urlopen(Request(url,headers=headers),timeout=15) as res:
+        raw=res.read(2_000_001)
+        if len(raw)>2_000_000:raise ValueError("oversized")
+    payload=json.loads(raw)
+    if not isinstance(payload.get("workflow_runs"),list):raise ValueError("missing runs")
+    return payload["workflow_runs"]
+
+def collect_evidence(headers, reader=read_runs, clock=lambda:datetime.now(timezone.utc)):
+    # A busy period of manual pushes can entirely crowd scheduled runs
+    # out of the latest 50 results. Query the actual event separately.
+    recent=reader(URL,headers)
+    try:
+        scheduled=reader(URL+"&event=schedule",headers)
+        if any(not isinstance(r,dict) or r.get("event")!="schedule" for r in scheduled):
+            raise ValueError("unexpected event")
+    except (OSError,ValueError,TypeError,AttributeError):
+        report=summarize({"workflow_runs":recent},clock())
+        report["scheduled_query_status"]="unavailable"
+        # Preserve positive evidence from the mixed sample but do not
+        # infer a complete schedule history from a crowded sample.
+        report["warning"]+=" Separate scheduled-event query unavailable."
+        return report
+    report=summarize({"workflow_runs":recent+scheduled},clock())
+    report["scheduled_query_status"]="observed"
+    report["warning"]+=" Includes a separate sample of up to 50 scheduled runs; not a cron delivery guarantee."
+    return report
+
 def publish(public, now, fetch=False):
     report={"schema":"v91-actions-evidence-v1","generated_at":now.isoformat(),"status":"not_checked","runs":[],"model_effect":0}
     if fetch:
@@ -44,12 +72,7 @@ def publish(public, now, fetch=False):
             headers={"Accept":"application/vnd.github+json","User-Agent":"Stryktipslabbet"}
             token=os.getenv("V91_ACTIONS_TOKEN")
             if token:headers["Authorization"]="Bearer "+token
-            with urlopen(Request(URL,headers=headers),timeout=15) as res:
-                raw=res.read(2_000_001)
-                if len(raw)>2_000_000:raise ValueError("oversized")
-            payload=json.loads(raw)
-            if not isinstance(payload.get("workflow_runs"),list):raise ValueError("missing runs")
-            report=summarize(payload,datetime.now(timezone.utc))
+            report=collect_evidence(headers)
         except (OSError,ValueError,TypeError,AttributeError):
             report["status"]="unavailable"
     write_json(Path(public)/"v91"/"latest.json",report)
