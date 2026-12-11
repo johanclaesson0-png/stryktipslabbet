@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 import unittest
-from scripts.v91_actions_evidence import summarize
+from scripts.v91_actions_evidence import summarize, collect_evidence, URL
 
 class ActionsEvidenceTests(unittest.TestCase):
     def test_schedule_gap_and_push_are_separate(self):
@@ -31,6 +31,31 @@ class ActionsEvidenceTests(unittest.TestCase):
         d=summarize({"workflow_runs":[]},datetime.now(timezone.utc))
         self.assertIsNone(d["max_observed_schedule_gap_minutes"])
         self.assertEqual(d["runs"],[])
+
+    def test_scheduled_query_recovers_schedule_hidden_by_pushes(self):
+        now=datetime(2026,12,6,20,tzinfo=timezone.utc)
+        mixed=[{"id":i,"event":"push","created_at":"2026-12-06T19:59:00Z"} for i in range(1,51)]
+        scheduled=[{"id":51,"event":"schedule","created_at":"2026-12-06T19:47:00Z","status":"completed","conclusion":"success"}]
+        requests=[]
+        def reader(url,headers):
+            requests.append(url)
+            return scheduled if url.endswith("event=schedule") else mixed
+        d=collect_evidence({},reader,lambda:now)
+        self.assertEqual(requests,[URL,URL+"&event=schedule"])
+        self.assertEqual(d["scheduled_query_status"],"observed")
+        self.assertEqual(d["latest_scheduled_age_minutes"],13)
+        self.assertEqual(d["scheduled_runs"],1)
+        self.assertEqual(len(d["runs"]),51)
+
+    def test_failed_schedule_query_does_not_invent_evidence(self):
+        now=datetime(2026,12,6,20,tzinfo=timezone.utc)
+        def reader(url,headers):
+            if url.endswith("event=schedule"):raise OSError("unavailable")
+            return [{"id":1,"event":"push","created_at":"2026-12-06T19:59:00Z"}]
+        d=collect_evidence({},reader,lambda:now)
+        self.assertEqual(d["scheduled_query_status"],"unavailable")
+        self.assertEqual(d["schedule_evidence_state"],"unknown")
+        self.assertIsNone(d["latest_scheduled_created_at"])
 
 if __name__=="__main__":
     unittest.main()
