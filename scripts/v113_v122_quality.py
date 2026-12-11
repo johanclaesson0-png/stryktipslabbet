@@ -10,6 +10,7 @@ from scripts.v46_v48_depth import cache,team
 from scripts.v88_v90_audit import GAMES,valid_other
 from scripts.v53_cup_load import observations,cup_load
 from scripts.v55_results import SCHEMA as RESULT_SCHEMA,REFERENCE,LICENSE,lower_league_report
+from scripts.v158_source_checklist import build as checklist
 
 def collection_receipts(data,report,now):
     result={}
@@ -172,6 +173,7 @@ def build(data,public,now):
                           "cup":{"status":"observed_unverified" if load.get("observed_cup_14d") else "unknown","observed_7d":load.get("observed_cup_7d"),"observed_14d":load.get("observed_cup_14d"),"complete":False},
                           "players":{"status":pstate,"lineup":lineup,"absence_reports":absence,"absence_conflicts":s.get("absence_conflicts"),"normal_lineup_window_after_close":s.get("normal_lineup_window_after_close")}})
         out["matches"].append({"number":m["number"],"home":m["home"],"away":m["away"],"sides":sides})
+    out["source_checklist"]=checklist(data,public,snap,out,op,now)
     return out
 
 def publish(data,public,now):

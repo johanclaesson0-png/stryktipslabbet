@@ -22,6 +22,18 @@ try:
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),f"horizontal overflow {width} {page.url}"
             page.goto(url+"/index.html");page.wait_for_function("document.getElementById('change-status').textContent !== 'Läser förändringsrapport…'")
             page.wait_for_function("document.getElementById('live-drift').dataset.state")
+            page.wait_for_function("document.getElementById('source-check-summary').dataset.state")
+            assert page.evaluate("""() => {
+                const now=Date.parse('2026-12-10T12:00:00Z'),obs=new Date(now-10*60000).toISOString(),close=new Date(now+48*3600000).toISOString(),made=new Date(now-60000).toISOString();
+                const s={draw_number:1,sha256:'hash',observed_at_utc:obs,reg_close_time:close};
+                const op={schema:'v108-v112-operational-integrity-v1',generated_at:made,run_id:'1',run_attempt:'1'};
+                const rows=['market','form','results','alternative','xg','squad','experts','cups'].map((id,i)=>({id,state:i===0?'complete':'unknown',count:i===0?13:null,total:i===0?13:null}));
+                const source={...op,schema:'v113-v122-source-quality-v1',draw_number:1,source_snapshot_sha256:'hash',observed_at:obs,reg_close_time:close,source_checklist:{schema:'v158-source-checklist-v1',status:'current_check',rows,all_complete:true}};
+                return sourceChecklist(s,source,op,now).state==='gaps' &&
+                  sourceChecklist(s,source,op,now).summary.startsWith('1/8') &&
+                  sourceChecklist(s,{...source,run_id:'wrong'},op,now).state==='unknown' &&
+                  sourceChecklist(s,source,op,now+121*60000).state==='unknown';
+            }""")
             assert page.evaluate("""() => {
                 const now=Date.parse('2026-12-10T12:00:00Z'),obs=new Date(now-10*60000).toISOString(),close=new Date(now+48*3600000).toISOString(),made=new Date(now-60000).toISOString();
                 const s={schema:'stryktipslabbet-live-snapshot-v7',draw_number:1,sha256:'hash',observed_at_utc:obs,reg_close_time:close,matches:Array.from({length:13},(_,i)=>({number:i+1,home:'Home '+i,away:'Away '+i,odds:[2,3,4],streck:[50,25,25]}))};
