@@ -10,13 +10,20 @@ NAMES={"market":"Svenska Spel – odds och streck","form":"Ordinarie lagform",
        "experts":"Expertunderlag","cups":"Cupmatcher och belastning"}
 REQUIRED=tuple(NAMES)
 
-def row(key,state="unknown",count=None,total=None,fetched=None,checked=None,detail="Verifierat underlag saknas.",unit="lag",attempt=None):
+def row(key,state="unknown",count=None,total=None,fetched=None,checked=None,detail="Verifierat underlag saknas.",unit="lag",attempt=None,attempted_at=None):
     return {"id":key,"name":NAMES[key],"state":state,"count":count,"total":total,"unit":unit,
-            "recorded_fetch_at":fetched,"checked_at":checked,"detail":detail,"latest_attempt":attempt}
+            "recorded_fetch_at":fetched,"checked_at":checked,"detail":detail,"latest_attempt":attempt,"latest_attempt_at":attempted_at}
 
 def clock(value,now):
     t=timestamp(value)
     return t.isoformat() if t and t<=now else None
+
+def attempt_evidence(doc,now,allowed=("ok","failed","started")):
+    """A provider attempt clock is not the cached document's fetch clock."""
+    t=clock(doc.get("attempted_at"),now)
+    state=doc.get("status")
+    if not t or state not in allowed:return {"latest_attempt":None,"latest_attempt_at":None}
+    return {"latest_attempt":state,"latest_attempt_at":t}
 
 def exact_matches(records,snap):
     if not isinstance(records,list) or len(records)!=13:return False
@@ -50,7 +57,7 @@ def build(data,public,snap,source,op,now):
     saved=same and state=="saved" and rc.get("collector_status")==state and rc.get("status")=="observations_match_run_window" and start<=obs<=end
     reused=same and state=="throttled" and rc.get("collector_status")==state and obs<=start
     market="stale" if age>limit else "complete" if saved or reused else "error" if same and state in ("fetch_error","error","rejected") else "unknown"
-    rows["market"]=row("market",market,13,13,obs.isoformat(),checked,"Ny observation verifierad i körningens tidsfönster." if saved else "Tidigare giltig observation återanvänd; ingen ny hämtning i denna körning." if reused else "Ny hämtning är inte styrkt i senaste körningens kvittens.",unit="matcher",attempt=state)
+    rows["market"]=row("market",market,13,13,obs.isoformat(),checked,"Ny observation verifierad i körningens tidsfönster." if saved else "Tidigare giltig observation återanvänd; ingen ny hämtning i denna körning." if reused else "Ny hämtning är inte styrkt i senaste körningens kvittens.",unit="matcher",attempt=state if same else "not_reported",attempted_at=start.isoformat() if same else None)
     rows["form"]=form_row(public,snap,now)
     ch=source.get("championship",{});primary=ch.get("primary_archive",{});n=primary.get("teams_with_recent_result")
     primary_doc=read(Path(data)/"form/leagues"/ch.get("season","unknown")/"en.2.json")
@@ -58,7 +65,8 @@ def build(data,public,snap,source,op,now):
         "Antal lag med konfliktfritt resultat senaste 21 dagarna; inte verifierad fullständig resultattäckning.")
     alt=read(Path(data)/"v55/candidate.json");st=read(Path(data)/"v55/status.json");a=ch.get("alternative_candidate",{});n=a.get("due_with_score");total=ch.get("due_fixtures")
     rows["alternative"]=row("alternative","research" if type(n) is int and n>0 else "unknown",n if type(n) is int else None,total if type(total) is int else None,clock(alt.get("fetched_at"),now),checked,
-        "Championship: passerade schemapositioner med kandidatresultat. Inte produktionsgodkänd; källrättigheter återstår.",unit="matcher",attempt=st.get("status"))
+        "Championship: passerade schemapositioner med kandidatresultat. Inte produktionsgodkänd; källrättigheter återstår.",unit="matcher")
+    rows["alternative"].update(attempt_evidence(st,now))
     records=source.get("matches")
     sides=[]
     if exact_matches(records,snap):
@@ -75,8 +83,23 @@ def build(data,public,snap,source,op,now):
         rows["xg"]=row("xg","research" if recent else "stale" if any(x.get("xg",{}).get("status")=="stale" for x in sides) else "missing",recent,26,clock(xg.get("fetched_at"),now),checked,"Lag med nyliga observerade xG-uppgifter; full täckning och publiceringstid är inte verifierade.")
         rows["squad"]=row("squad","partial" if squad else "missing",squad,26,checked=checked,detail="Lag med observerad rapport. Okänd frånvaro betyder inte skadefri; ingen hämtningstid styrkt i denna rapport.")
         rows["cups"]=row("cups","partial" if cup else "unknown",cup,26,checked=checked,detail="Lag med positiva cupobservationer; frånvaro av observation bevisar inte att inga cupmatcher spelats.")
+    rows["xg"].update(attempt_evidence(read(Path(data)/"v46_v48/xg.status.json"),now))
+    cs=read(Path(data)/"v53/status.json")
+    rows["cups"].update(attempt_evidence(cs,now,("checked","failed","started")))
+    if rows["cups"]["latest_attempt"]=="checked":
+        competitions=cs.get("competitions")
+        expected=("fa_cup","efl_cup","ucl","uel","uecl")
+        if isinstance(competitions,dict) and set(competitions)==set(expected) and all(isinstance(competitions[k],dict) for k in expected):
+            states=[competitions[k].get("status") for k in expected]
+            good=states.count("ok")
+            missing=states.count("not_uniquely_listed")
+            failed=states.count("failed")
+            rows["cups"]["detail"]+=f" Senaste katalogkontroll: {good}/5 tävlingar hämtade, {missing} ej entydigt identifierade, {failed} hämtningsfel. Övriga okända."
     h=read(Path(public)/"v35/latest.json")
     if h.get("schema")=="v35-data-quality-v1" and h.get("draw_number")==snap["draw_number"] and timestamp(h.get("observed_at"))==obs and timestamp(h.get("reg_close_time"))==close and clock(h.get("generated_at"),now):
+        access=[x for x in h.get("rows",[]) if isinstance(x,dict) and x.get("name")=="API-Football"]
+        if len(access)==1 and access[0].get("state")=="missing":
+            rows["squad"]["detail"]+=" API-Football: nyckel eller publiceringsgodkännande saknas; ingen aktivering gjord."
         experts=[x for x in h.get("rows",[]) if isinstance(x,dict) and x.get("name")=="Expertunderlag V33"]
         if len(experts)==1:
             e=experts[0]
