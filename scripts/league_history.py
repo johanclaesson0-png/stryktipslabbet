@@ -326,6 +326,37 @@ def read_db(data, *, current_asof=None):
     return out, len(files)
 
 
+def current_season_index(doc,season,league,now):
+    """Validate identities and scores before replacing a live-season cache."""
+    if doc.get("schema")!=DATA_SCHEMA or doc.get("season")!=season or doc.get("league")!=league:
+        raise ValueError("Fel liga eller säsong")
+    year=int(season[:4])
+    if season!=f"{year}-{str(year+1)[-2:]}":raise ValueError("Fel säsongsformat")
+    rows=doc.get("matches")
+    if not isinstance(rows,list) or len(rows)<20:raise ValueError("Ofullständig resultatfil")
+    index={}
+    for m in rows:
+        day=datetime.strptime(m["date"],"%Y-%m-%d").date()
+        if not datetime(year,7,1).date()<=day<datetime(year+1,7,1).date() or day>now.date():
+            raise ValueError("Resultat utanför säsong eller framtida")
+        h,a=key_team(m["home"]),key_team(m["away"])
+        score=(m["home_goals"],m["away_goals"])
+        if not h or not a or h==a or (h,a) in index or not all(type(v) is int and 0<=v<=30 for v in score):
+            raise ValueError("Ogiltig eller duplicerad ligamatch")
+        index[(h,a)]=(day.isoformat(),*score)
+    return index
+
+
+def live_replacement(old,candidate,season,league,now):
+    """Require preservation of every known ordered fixture; no silent corrections."""
+    new=current_season_index(candidate,season,league,now)
+    if old is None:return "updated",len(new)
+    prior=current_season_index(old,season,league,now)
+    if any(new.get(k)!=v for k,v in prior.items()):
+        return "rejected",0
+    return ("unchanged" if len(new)==len(prior) else "updated"),len(new)-len(prior)
+
+
 def update_leagues(data, now, limit=14):
     folder = data / "form" / "leagues"
     state_path = data / "form" / "fetch_state.json"
@@ -351,6 +382,10 @@ def update_leagues(data, now, limit=14):
                     pass
             if done >= limit:
                 return done
+            receipt=data/"form"/"fetch_receipts"/season/(code+".json")
+            report={"schema":"v167-league-fetch-receipt-v1","season":season,"league":code,
+                    "attempted_at":now.isoformat(),"status":"started"}
+            write_json(receipt,report)
             try:
                 req = Request(BASE + ref + ".json",
                               headers={"Accept": "application/json",
@@ -361,20 +396,28 @@ def update_leagues(data, now, limit=14):
                         raise ValueError("Källfil för stor")
                 doc = json.loads(raw)
                 parsed = parse_source(doc, season, code, now)
-                if dest.exists() and season == "2026-27":
-                    old=json.loads(dest.read_text(encoding="utf-8"))
-                    if old.get("schema")==DATA_SCHEMA and old.get("matches") and (len(parsed["matches"])<len(old["matches"]) or max(m["date"] for m in parsed["matches"])<max(m["date"] for m in old["matches"])):
-                        raise ValueError("Källan har färre eller äldre resultat än sparad fil")
-                write_json(dest, parsed)
+                result,added="updated",len(parsed["matches"])
+                if season == "2026-27":
+                    old=json.loads(dest.read_text(encoding="utf-8")) if dest.exists() else None
+                    result,added=live_replacement(old,parsed,season,code,now)
+                report.update(status=result,received_matches=len(parsed["matches"]),
+                              latest_received_result=max(m["date"] for m in parsed["matches"]),
+                              added_matches=added)
+                if result!="rejected":
+                    write_json(dest, parsed)
+                else:
+                    print("Ligadata: tidigare verifierad fil bevarad efter källkonflikt",ref,file=sys.stderr)
                 state[ref] = now.isoformat()
-                print("Ligadata:", ref, len(parsed["matches"]), "matcher")
-            except (HTTPError, URLError, TimeoutError, ValueError, OSError, json.JSONDecodeError) as exc:
+                print("Ligadata:", ref, result, len(parsed["matches"]), "matcher")
+            except (HTTPError, URLError, TimeoutError, ValueError, OSError, json.JSONDecodeError, KeyError, TypeError, AttributeError) as exc:
+                report.update(status="failed",error_type=type(exc).__name__)
                 print("Kunde inte hämta", ref, str(exc)[:140], file=sys.stderr)
                 # Reserve a bounded retry window but keep trying other leagues.
                 state[ref] = now.isoformat()
             finally:
                 done += 1
                 write_json(state_path, state)
+                write_json(receipt,report)
             time.sleep(.15)
     return done
 

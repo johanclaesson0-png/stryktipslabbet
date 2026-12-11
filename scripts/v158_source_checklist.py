@@ -63,6 +63,13 @@ def build(data,public,snap,source,op,now):
     primary_doc=read(Path(data)/"form/leagues"/ch.get("season","unknown")/"en.2.json")
     rows["results"]=row("results","partial" if type(n) is int and n>0 else "stale" if primary.get("status")=="stale" else "unknown",n if type(n) is int else None,24,clock(primary_doc.get("fetched_at_utc"),now),checked,
         "Antal lag med konfliktfritt resultat senaste 21 dagarna; inte verifierad fullständig resultattäckning.")
+    receipt=read(Path(data)/"form/fetch_receipts"/ch.get("season","unknown")/"en.2.json")
+    if receipt.get("schema")=="v167-league-fetch-receipt-v1" and receipt.get("league")=="en.2" and receipt.get("season")==ch.get("season"):
+        rows["results"].update(attempt_evidence(receipt,now,("updated","unchanged","rejected","failed","started")))
+        if rows["results"]["latest_attempt"]=="rejected":
+            rows["results"]["detail"]+=" Senaste JSON-filen underkänd; tidigare källdata bevarade."
+        elif rows["results"]["latest_attempt"]=="unchanged":
+            rows["results"]["detail"]+=" Senaste JSON-hämtning gav inga nya resultat."
     alt=read(Path(data)/"v55/candidate.json");st=read(Path(data)/"v55/status.json");a=ch.get("alternative_candidate",{});n=a.get("due_with_score");total=ch.get("due_fixtures")
     rows["alternative"]=row("alternative","research" if type(n) is int and n>0 else "unknown",n if type(n) is int else None,total if type(total) is int else None,clock(alt.get("fetched_at"),now),checked,
         "Championship: passerade schemapositioner med kandidatresultat. Inte produktionsgodkänd; källrättigheter återstår.",unit="matcher")
