@@ -24,6 +24,33 @@ try:
             page.wait_for_function("document.getElementById('live-drift').dataset.state")
             page.wait_for_function("document.getElementById('source-check-summary').dataset.state")
             assert page.locator("#private-form-status").inner_text()=="Avstängd – ingen extern hämtning."
+            if len(snap.get("matches",[]))==13 and snap.get("schema")=="stryktipslabbet-live-snapshot-v7":
+                types=["system","first","result","editorial_system","site_result"]
+                sample={"schema":"stryktipslabbet-private-expert-summary-v1","draw_number":snap["draw_number"],"reg_close_time":snap["reg_close_time"],
+                        "review_date":snap["reg_close_time"][:10],"review_window":"Syntetisk lokal testfil",
+                        "source_snapshot_sha256":snap["sha256"],"market_observed_at":snap["observed_at_utc"],"private_only":True,"target_per_match":200,
+                        "source_count":1,"person_observations":13,"total_observations":13,
+                        "sources":[{"id":1,"identity":"test","author":"Testskribent","domain":"example.com","url":"https://example.com/article","published_display":"Syntetiskt","category":"system","positions":list(range(1,14)),"note":"Test"}],
+                        "matches":[{"number":m["number"],"home":m["home"],"away":m["away"],"person_observations":1,"total_observations":1,"groups":{k:({"n":1,"mentions":{"1":1,"X":1,"2":0},"source_refs":[1]} if k=="system" else {"n":0,"mentions":{"1":0,"X":0,"2":0},"source_refs":[]}) for k in types}} for m in snap["matches"]]}
+                # Current time must not be manufactured; synthetic historical date for pure validator only.
+                assert page.evaluate("""([doc,s])=>{const now=Math.max(Date.now(),Date.parse(doc.review_date),Date.parse(doc.market_observed_at));if(!validPrivateExperts(doc,s,now))return false;
+                  const bad=structuredClone(doc);bad.matches[0].groups.system.mentions["1"]=2;
+                  if(validPrivateExperts(bad,s,now)||validPrivateExperts({...doc,draw_number:doc.draw_number+1},s,now))return false;
+                  const bad2=structuredClone(doc);bad2.sources[0].url="javascript:alert(1)";
+                  return !validPrivateExperts(bad2,s,now);
+                }""",[sample,snap])
+                if page.evaluate("d=>Date.parse(d.review_date)<=Date.now()&&Date.parse(d.market_observed_at)<=Date.now()",sample):
+                    page.locator("#private-experts-file").set_input_files({"name":"synthetic-private.json","mimeType":"application/json","buffer":json.dumps(sample).encode()})
+                    page.wait_for_function("document.querySelectorAll('.private-expert-match').length===13")
+                    assert "13 personattribuerade" in page.locator("#private-experts-status").inner_text()
+                    page.locator("#private-experts-clear").click()
+                    assert page.locator(".private-expert-match").count()==0
+                    page.locator("#private-experts-file").set_input_files({"name":"invalid-private.json","mimeType":"application/json","buffer":json.dumps(dict(sample,draw_number=0)).encode()})
+                    page.wait_for_function("document.getElementById('private-experts-status').textContent.startsWith('Rapporten underkänd')")
+                    assert page.locator(".private-expert-match").count()==0
+                    fit()
+                    print("V183 "+engine.name+" private local import, round rejection and clearing OK")
+
             assert page.evaluate("""() => {
                 const cutoff="2026-12-11",now=Date.parse(cutoff+"T12:00:00Z");
                 let lines=[PRIVATE_FORM_HEADER];
