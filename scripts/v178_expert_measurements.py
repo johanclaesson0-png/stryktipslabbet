@@ -7,7 +7,7 @@ from datetime import datetime,timezone,timedelta
 from pathlib import Path
 from urllib.error import HTTPError
 from scripts.v35_expert_refresh import validate
-from scripts.v25_forecastrecord_api import Client,discover
+from scripts.v25_forecastrecord_api import Client,discover,ENGLAND_CATALOG
 from scripts.v25_forecastrecord import BASE,URL,extract
 from scripts.v25_history import read,instant
 from scripts.collect import write_json
@@ -43,7 +43,11 @@ def summarize_fixture(rows,spec,at):
 
 def collect(base,snap,client,clock):
     close,starts=validate(base,snap,clock())
-    specs,missing=discover(client.get(BASE+"/football/matches/"),base)
+    catalog=client.get(BASE+ENGLAND_CATALOG)
+    at=clock()
+    stamp=instant(catalog["data_date"])
+    if stamp>at or at-stamp>timedelta(days=2):raise ValueError("stale regional catalog")
+    specs,missing=discover(catalog,base,ENGLAND_CATALOG)
     observations=[];errors=[];blocked=False
     for spec in specs:
         n=spec["number"]
@@ -51,6 +55,8 @@ def collect(base,snap,client,clock):
         try:
             doc=client.get(spec["url"]);at=clock()
             if instant(doc["event"]["starts_at"])!=starts[n]:raise ValueError("kickoff")
+            stamp=instant(doc["data_date"])
+            if stamp>at or at-stamp>timedelta(days=2):raise ValueError("stale event export")
             rows,_=extract(doc,spec,base,None,at)
             observations.append(summarize_fixture(rows,spec,at))
         except HTTPError as exc:
@@ -93,8 +99,12 @@ def run(data,clock=lambda:datetime.now(timezone.utc),client_factory=lambda:Clien
     if not phase:return None
     folder=data/"v178"/"experts";path=folder/f"{n}.json";old=read(path) or {}
     if old and (old.get("schema")!=SCHEMA or old.get("draw_number")!=n or instant(old["reg_close_time"])!=close):raise ValueError("prior mismatch")
-    if not due(old,phase,now) or month_reserved(folder,now)+PER_ATTEMPT>MONTHLY_RESERVED_LIMIT:return None
-    attempts=list(old.get("attempts",[]));attempt={"phase":phase,"started_at":now.isoformat(),"status":"attempt_started","requests_reserved":PER_ATTEMPT}
+    previous=old.get("attempts",[])
+    # One migration attempt only for the retired global catalog (HTTP 410),
+    # never on auth/forbidden/quota refusal, never re-request the retired URL.
+    migrated=bool(previous and not previous[-1].get("catalog") and old.get("errors")==[{"reason":"HTTP 410"}])
+    if (not migrated and not due(old,phase,now)) or month_reserved(folder,now)+PER_ATTEMPT>MONTHLY_RESERVED_LIMIT:return None
+    attempts=list(old.get("attempts",[]));attempt={"phase":phase,"started_at":now.isoformat(),"status":"attempt_started","requests_reserved":PER_ATTEMPT,"catalog":BASE+ENGLAND_CATALOG}
     attempts.append(attempt)
     state={"schema":SCHEMA,"draw_number":n,"reg_close_time":close.isoformat(),"source":"Forecast Record",
            "source_terms":SOURCE,"attempts":attempts,"latest_attempt_at":now.isoformat(),
