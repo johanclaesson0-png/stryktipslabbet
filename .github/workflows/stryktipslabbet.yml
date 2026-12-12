@@ -66,6 +66,10 @@ jobs:
         if: vars.FORECASTRECORD_PUBLICATION_APPROVED == '1'
         continue-on-error: true
         run: python -m scripts.v35_expert_refresh --outdir data
+      - name: V178 – mät aktuellt expertunderlag utan individuellt material
+        if: vars.FORECASTRECORD_PUBLICATION_APPROVED != '1'
+        continue-on-error: true
+        run: python -m scripts.v178_expert_measurements --outdir data
       - name: V34 – fånga aktuella truppnyheter före spelstopp
         env:
           APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
