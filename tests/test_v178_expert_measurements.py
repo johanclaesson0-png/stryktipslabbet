@@ -17,7 +17,8 @@ class ExpertMeasurementTests(unittest.TestCase):
         self.assertTrue(due({"attempts":[attempt]},"midday",now))
         self.assertFalse(due({"attempts":[attempt,attempt]},"midday",now))
         self.assertFalse(due({"attempts":[dict(attempt,status="access_blocked")]},"late",now))
-        self.assertFalse(due({"attempts":[dict(attempt,status="reviewed_all")]},"midday",now))
+        self.assertFalse(due({"attempts":[dict(attempt,status="reviewed_all",positive_positions=13,observations=200)]},"midday",now))
+        self.assertTrue(due({"attempts":[dict(attempt,status="reviewed_all",positive_positions=13,observations=100)]},"midday",now))
         self.assertFalse(due({"attempts":[dict(attempt,started_at=now.isoformat())]},"late",now))
     def test_aggregate_only(self):
         spec={"number":1,"url":"https://forecastrecord.com/football/matches/a-b-2026-12-12/"}
