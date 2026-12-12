@@ -38,6 +38,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px;bor
 <section class="intro"><div class="eyebrow">V150 · Omgångsöversikt</div><h1>Stryktipslabbet</h1><p class="lead">Veckans kupong, datakvalitet och analys på ett ställe.</p></section>
 <div id="status" class="status" role="status">Hämtar senaste tipsförslagen …</div>
 <section class="panel" aria-labelledby="drift-title"><h2 id="drift-title">Driftstatus</h2><p id="live-drift" role="status">Kontrollerar aktuell observation och byggstatus…</p><p id="live-drift-detail" class="small"></p><p id="schedule-evidence" class="small">Inväntar körningshistorik…</p><h3>Datainsamling – källa för källa</h3><p id="source-check-summary" role="status">Inväntar källkontroll…</p><div id="source-check-list"></div><p class="small"><a href="./laboratorium.html#v112-operations">Insamlingskvittenser</a> · <a href="./laboratorium.html#v122-source-quality">Källkontroller</a>. Kontroll i webbläsaren av publicerade data, inte en oberoende serverkvittens.</p></section>
+<section class="panel" aria-labelledby="private-experts-title"><h2 id="private-experts-title">Privat expertunderlag – lokal import</h2><p class="small">Öppna din manuellt sammanställda JSON-rapport för aktuell omgång. Filen läses lokalt; expertuppgifterna laddas inte upp, sparas inte på servern och påverkar inte prognoserna. Det här är inte en kvittens för automatisk insamling eller källrättigheter.</p><label for="private-experts-file">Välj privat expertunderlag (JSON)</label><p><input id="private-experts-file" type="file" accept=".json,application/json" style="max-width:100%" disabled> <button type="button" class="button secondary" id="private-experts-clear" disabled>Rensa</button></p><p id="private-experts-status" role="status">Ingen privat rapport öppnad.</p><div id="private-experts-rows"></div></section>
 <section class="dashboard" aria-label="Omgångsstatus"><div><small>Omgång</small><strong id="dashDraw">—</strong><span id="dashPhase">Inväntar data</span></div><div><small>Officiellt spelstopp</small><strong id="dashClose">—</strong><span id="dashObs">Observation saknas</span></div><div><small>Datakvalitet</small><strong id="dashQuality">—</strong><span id="dashQualityDetail">Inväntar kontroll</span></div><div><small>Förhandsarkiv</small><strong id="dashArchives">—</strong><span id="dashArchiveDetail">Inväntar kontroll</span></div></section>
 <section class="panel quicklinks"><h2>Gå direkt till analysen</h2><div class="tips"><a class="tip" href="./matcher.html"><b>13 matcher</b><p>Odds, streck och matchfakta i en samlad vy.</p></a><a class="tip" href="./laboratorium.html#v73-v75-readiness"><b>Datastatus och arkiv</b><p>Kontrollera förhandsprognoser och informationsluckor.</p></a><a class="tip" href="./veckans-analys.html"><b>Historik och facit</b><p>Se tidigare kuponger och faktiska resultat.</p></a><a class="tip" href="./laboratorium.html"><b>Forskningslaboratorium</b><p>Alla experiment och modelljämförelser.</p></a><a class="tip" href="./laboratorium.html#v150-release"><b>Projektstatus V150</b><p>Evidens, källkvalitet och releasekontroll.</p></a></div></section>
 <section class="panel" id="round-brief"><h2>Omgångens granskningsöversikt</h2><p id="brief-status" role="status">Läser granskningsöversikt…</p><div id="brief-items"></div><details><summary>Hela observerade kuponghistoriken</summary><p id="history-status" role="status">Läser historik…</p><div id="history-items"></div></details><p class="small"><a href="./matcher.html">Matchrapporter</a> · <a href="./laboratorium.html#v73-v75-readiness">Arkiv och datakvalitet</a>. Granskningsprioritet gäller datakvalitet, inte speltips.</p></section>
@@ -293,9 +294,69 @@ async function init(){
 }
 init();
 
+
+const PRIVATE_EXPERT_TYPES=["system","first","result","editorial_system","site_result"];
+const PRIVATE_EXPERT_LABELS={system:"Kupongtecken",first:"Rubrikval",result:"Resultatprognos",editorial_system:"Redaktionell kupong",site_result:"Prognostjänst"};
+function validPrivateExperts(d,s,now=Date.now()){
+ try{
+  const time=t=>typeof t==="string"&&Number.isFinite(Date.parse(t));
+  const short=(x,n=220)=>typeof x==="string"&&x.length>0&&x.length<=n&&!/[\u0000-\u001f]/.test(x);
+  const number=(x,max=10000)=>Number.isInteger(x)&&x>=0&&x<=max;
+  if(s?.schema!=="stryktipslabbet-live-snapshot-v7"||s.matches?.length!==13||!time(s.reg_close_time)||d?.schema!=="stryktipslabbet-private-expert-summary-v1"||d.private_only!==true||d.draw_number!==s.draw_number||Date.parse(d.reg_close_time)!==Date.parse(s.reg_close_time)||!time(d.market_observed_at)||Date.parse(d.market_observed_at)>now||Date.parse(d.market_observed_at)>=Date.parse(d.reg_close_time)||!short(d.review_window,300)||!short(d.review_date,10)||!/^\d{4}-\d{2}-\d{2}$/.test(d.review_date)||!time(d.review_date)||Date.parse(d.review_date)>now||d.review_date!==new Date(Date.parse(s.reg_close_time)).toISOString().slice(0,10)||!/^[a-f0-9]{64}$/.test(d.source_snapshot_sha256)||d.target_per_match!==200||!Array.isArray(d.sources)||!d.sources.length||d.sources.length>5000||d.source_count!==d.sources.length||!Array.isArray(d.matches)||d.matches.length!==13)return false;
+  const src=new Map();
+  for(const a of d.sources){
+   if(!a||!number(a.id,5000)||a.id===0||src.has(a.id)||!short(a.identity)||!short(a.author)||!short(a.domain)||!short(a.published_display,300)||!short(a.url,1500)||!short(a.note,500)||!PRIVATE_EXPERT_TYPES.includes(a.category)||!Array.isArray(a.positions)||!a.positions.length||a.positions.length>13||new Set(a.positions).size!==a.positions.length||a.positions.some(n=>!number(n,13)||n===0))return false;
+   const u=new URL(a.url);if(u.protocol!=="https:"||u.username||u.password||u.hostname.replace(/^www\./,"")!==a.domain)return false;
+   src.set(a.id,a);
+  }
+  let persons=0,total=0;const used=new Set();
+  for(const m of d.matches){
+   const official=s.matches.find(x=>x.number===m?.number);
+   if(!official||used.has(m.number)||m.home!==official.home||m.away!==official.away||!m.groups||Object.keys(m.groups).length!==5)return false;
+   used.add(m.number);let mp=0,mt=0;const ids=new Set();
+   for(const kind of PRIVATE_EXPERT_TYPES){
+    const g=m.groups[kind];if(!g||!number(g.n,5000)||!g.mentions||Object.keys(g.mentions).length!==3||!Array.isArray(g.source_refs)||g.source_refs.length!==g.n||new Set(g.source_refs).size!==g.n)return false;
+    const counts=["1","X","2"].map(k=>g.mentions[k]);
+    if(counts.some(n=>!number(n,g.n))||counts.reduce((a,b)=>a+b,0)<g.n||(!kind.endsWith("system")&&kind!=="system"&&counts.reduce((a,b)=>a+b,0)!==g.n))return false;
+    for(const id of g.source_refs){const a=src.get(id);if(!a||a.category!==kind||!a.positions.includes(m.number)||ids.has(a.identity))return false;ids.add(a.identity);}
+    mt+=g.n;if(["system","first","result"].includes(kind))mp+=g.n;
+   }
+   if(m.person_observations!==mp||m.total_observations!==mt)return false;persons+=mp;total+=mt;
+  }
+  return d.person_observations===persons&&d.total_observations===total;
+ }catch{return false;}
+}
+function privateExpertsInit(s){
+ const file=el("private-experts-file"),clear=el("private-experts-clear"),out=el("private-experts-rows"),status=el("private-experts-status");let generation=0;
+ const add=(parent,tag,value)=>{const a=document.createElement(tag);a.textContent=value;parent.append(a);return a;};
+ function reset(message){generation++;out.replaceChildren();file.value="";clear.disabled=true;status.textContent=message;}
+ if(!s||s.matches?.length!==13){status.textContent="Officiell kupong saknas; import spärrad.";return;}
+ file.disabled=false;
+ clear.onclick=()=>reset("Privat rapport rensad.");
+ file.onchange=async()=>{
+  const selected=file.files[0];out.replaceChildren();clear.disabled=true;const mine=++generation;
+  try{
+   if(!selected||selected.size>2500000)throw Error("size");
+   const d=JSON.parse(await selected.text());if(mine!==generation)return;
+   if(!validPrivateExperts(d,s))throw Error("invalid");
+   const closed=Date.now()>=Date.parse(s.reg_close_time);
+   status.textContent=(closed?"Historisk privat rapport":"Privat rapport – inte automatisk insamling")+" · omgång "+d.draw_number+" · "+d.review_window+" · "+d.person_observations+" personattribuerade observationer / "+d.total_observations+" totalt. Mål 200 per match.";
+   add(out,"p","Teckenförekomster, inte vinstchanser. Kupongtecken och resultatprognoser är olika kategorier. En namngiven skribent är inte bevis för oberoende eller mänskligt författarskap. Ingen modellpåverkan.");
+   for(const m of d.matches.slice().sort((a,b)=>a.number-b.number)){
+    const card=document.createElement("details");card.className="private-expert-match";out.append(card);
+    add(card,"summary",m.number+". "+m.home+" – "+m.away+" · "+m.person_observations+" personer / "+m.total_observations+" totalt");
+    for(const kind of PRIVATE_EXPERT_TYPES){const g=m.groups[kind];if(g.n)add(card,"p",PRIVATE_EXPERT_LABELS[kind]+": "+g.n+" observationer · 1: "+g.mentions["1"]+" · X: "+g.mentions.X+" · 2: "+g.mentions["2"]);}
+    for(const id of new Set(Object.values(m.groups).flatMap(g=>g.source_refs))){const a=d.sources.find(x=>x.id===id);const p=add(card,"p",a.author+" · "+a.published_display+" · ");const link=add(p,"a","Originalkälla");link.href=a.url;link.rel="noopener noreferrer";link.target="_blank";}
+   }
+   clear.disabled=false;
+  }catch{if(mine===generation)reset("Rapporten underkänd: fel omgång, matchpar, källstruktur eller antal. Inget har importerats.");}
+ };
+}
+
 async function initDashboard(){
  const get=async path=>{try{const r=await fetch('./data/'+path,{cache:'no-store'});return r.ok?await r.json():null}catch{return null}};
  const [s,q,a,cycle,op,source,schedule]=await Promise.all([get('latest.json'),get('v74/latest.json'),get('v73/latest.json'),get('v41/latest.json'),get('v112/latest.json'),get('v122/latest.json'),get('v91/latest.json')]);
+ privateExpertsInit(s);
  const renderDrift=()=>{const now=Date.now(),d=liveDrift(s,q,cycle,op,source,now);el('live-drift').textContent=d.label;el('live-drift').dataset.state=d.state;el('live-drift-detail').textContent=d.detail;el('schedule-evidence').textContent=scheduleEvidence(schedule,now);
  const sc=sourceChecklist(s,source,op,now);el('source-check-summary').textContent=sc.summary;el('source-check-summary').dataset.state=sc.state;const list=el('source-check-list'),opened=new Set([...list.querySelectorAll('details[open]')].map(e=>e.dataset.source));list.replaceChildren();
  const labels={complete:'Komplett enligt kontroll',partial:'Delvis',stale:'För gamla data',research:'Ej produktionsgodkänd',missing:'Saknas',error:'Hämtningsfel',unknown:'Okänt'};
