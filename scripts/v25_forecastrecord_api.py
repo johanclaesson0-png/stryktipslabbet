@@ -12,6 +12,9 @@ from urllib.request import Request, urlopen
 from scripts.v25_forecastrecord import BASE, URL, norm, extract
 from scripts.v25_history import read, instant
 
+ENGLAND_CATALOG = "/football/matches/europe/england/"
+CATALOGS = {"/football/matches/", ENGLAND_CATALOG}
+
 ALIASES = {
     "ipswich":"Ipswich Town", "leeds":"Leeds United", "coventry":"Coventry City",
     "birmingham":"Birmingham City", "bolton":"Bolton Wanderers",
@@ -42,7 +45,7 @@ class Client:
         self.calls=0
         self.last=None
     def get(self, url):
-        if url!=BASE+"/football/matches/" and not URL.fullmatch(url):
+        if url not in {BASE+p for p in CATALOGS} and not URL.fullmatch(url):
             raise ValueError("Unapproved API path")
         if self.calls>=self.maximum:
             raise ValueError("Per-run request budget exhausted")
@@ -58,8 +61,8 @@ class Client:
                 raise ValueError("Export too large")
             return json.loads(raw)
 
-def discover(catalog, base):
-    if catalog.get("schema_version")!="2.0" or catalog.get("canonical")!="/football/matches/" or catalog.get("page_type")!="catalog":
+def discover(catalog, base, catalog_path="/football/matches/"):
+    if catalog_path not in CATALOGS or catalog.get("schema_version")!="2.0" or catalog.get("canonical")!=catalog_path or catalog.get("page_type")!="catalog":
         raise ValueError("Unexpected catalog schema")
     date=instant(base["reg_close_time"]).date().isoformat()
     index={}

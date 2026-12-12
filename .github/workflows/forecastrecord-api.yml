@@ -6,13 +6,12 @@ on:
         description: 'Omgång (tomt = aktuell kupong)'
         required: false
         type: string
-  schedule:
-    - cron: '15 18 * * 5'
-    - cron: '15 10 * * 6'
   pull_request:
     paths:
       - 'scripts/v25_forecastrecord_api.py'
       - 'scripts/v25_forecastrecord.py'
+      - 'scripts/v178_expert_measurements.py'
+      - 'tests/test_v178_expert_measurements.py'
       - 'tests/test_v25_forecastrecord_api.py'
       - '.github/workflows/forecastrecord-api.yml'
 permissions:
@@ -30,28 +29,49 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_v25_forecastrecord*.py'
-      - name: Public API review
+      - name: Regional catalog availability (aggregate only)
+        if: github.event_name == 'pull_request'
+        run: |
+          python - <<'PY'
+          from datetime import datetime,timezone,timedelta
+          from pathlib import Path
+          from scripts.v25_forecastrecord_api import Client,discover,ENGLAND_CATALOG
+          from scripts.v25_forecastrecord import BASE
+          from scripts.v25_history import read,instant
+          from urllib.error import HTTPError
+          data=Path("data")
+          snap=read(data/"latest.json")
+          now=datetime.now(timezone.utc)
+          if not snap or instant(snap["reg_close_time"])<=now:
+              print("Regional source probe skipped: no current official coupon")
+              raise SystemExit(0)
+          base=read(data/"analysis"/f'{snap["draw_number"]}.json')
+          try:
+              catalog=Client(1).get(BASE+ENGLAND_CATALOG)
+              stamp=instant(catalog["data_date"])
+              now=datetime.now(timezone.utc)
+              if stamp>now or now-stamp>timedelta(days=2):raise ValueError("stale catalog")
+              found,missing=discover(catalog,base,ENGLAND_CATALOG)
+              print("Regional catalog matched positions:",len(found),"/13; missing",len(missing))
+              if not found:raise ValueError("no matching fixtures")
+          except HTTPError as exc:
+              print("Regional catalog unavailable: HTTP",exc.code)
+              raise SystemExit(1) from None
+          PY
+      - name: Legacy manual API review (publication approved only)
+        if: github.event_name == 'workflow_dispatch' && vars.FORECASTRECORD_PUBLICATION_APPROVED == '1'
         env:
           DRAW: ${{ inputs.draw }}
-          EVENT: ${{ github.event_name }}
         run: |
           args=()
           if [ -n "$DRAW" ]; then
             [[ "$DRAW" =~ ^[0-9]+$ ]] || exit 1
             args+=(--draw "$DRAW")
           fi
-          if [ "$EVENT" = pull_request ]; then args+=(--limit 2); fi
           python -m scripts.v25_forecastrecord_api "${args[@]}"
-      - name: Historical incremental review
-        if: github.event_name == 'pull_request'
-        run: |
-          sleep 7
-          python -m scripts.v25_forecastrecord_api --draw 4980 --skip-covered --limit 7 --output forecastrecord-historical-review.json
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: github.event_name == 'workflow_dispatch' && vars.FORECASTRECORD_PUBLICATION_APPROVED == '1' && success()
         with:
           name: forecastrecord-api-review
-          path: |
-            forecastrecord-api-review.json
-            forecastrecord-historical-review.json
+          path: forecastrecord-api-review.json
           retention-days: 30

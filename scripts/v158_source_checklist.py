@@ -122,10 +122,10 @@ def build(data,public,snap,source,op,now):
             current=sum(r["observations"] for r in positive)
             old=sum(r["observations"] for r in records)
             state="partial" if positive else "stale" if old else "missing"
-            if d.get("status") in ("access_blocked","provider_error") and not positive:state="error"
+            if d.get("status") in ("access_blocked","provider_error","catalog_retired") and not positive:state="error"
             rows["experts"]=row("experts",state,len(positive),13,clock(d.get("last_success_at"),now),checked,
                 f"Forecast Record: {current} aktuella arkiverade resultatobservationer över {len(positive)}/13 matcher. Senast kända totalt {old}. {len(fresh)} matchkällor kontrollerade inom tre timmar. Ingen individuell tipsåtergivning, oberoende originalgranskning eller modellpåverkan. Källa: forecastrecord.com/api/.",
-                unit="matcher",attempt="ok" if d.get("status")=="reviewed_all" else "failed" if d.get("status") in ("access_blocked","provider_error") else "started" if d.get("status")=="attempt_started" else "checked",attempted_at=clock(d.get("latest_attempt_at"),now))
+                unit="matcher",attempt="ok" if d.get("status")=="reviewed_all" else "failed" if d.get("status") in ("access_blocked","provider_error","catalog_retired") else "started" if d.get("status")=="attempt_started" else "checked",attempted_at=clock(d.get("latest_attempt_at"),now))
     return {"schema":"v158-source-checklist-v1","status":"current_check","rows":list(rows.values()),
             "all_complete":all(r["state"]=="complete" for r in rows.values()),
             "warning":"Komplett betyder endast verifierad täckning enligt angiven kontroll. Forskningskällor och okända områden kan aldrig räknas som kompletta."}
