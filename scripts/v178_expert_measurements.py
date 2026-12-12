@@ -81,7 +81,7 @@ def due(old,phase,now):
     attempts=old.get("attempts",[])
     if attempts:
         last=attempts[-1]
-        if last.get("status")=="access_blocked":return False
+        if last.get("status") in ("access_blocked","catalog_retired"):return False
         if now-instant(last["started_at"])<timedelta(minutes=60):return False
     current=[a for a in attempts if a["phase"]==phase]
     if not current:return True
@@ -123,7 +123,7 @@ def run(data,clock=lambda:datetime.now(timezone.utc),client_factory=lambda:Clien
         state.update(errors=errors,missing_positions=missing,
                      status="access_blocked" if blocked else "reviewed_all" if len(rows)==13 else "partial" if rows else "no_current_coverage")
     except HTTPError as exc:
-        state["status"]="access_blocked" if exc.code in (401,403,429) else "provider_error"
+        state["status"]="access_blocked" if exc.code in (401,403,429) else "catalog_retired" if exc.code==410 else "provider_error"
         state["errors"]=[{"reason":"HTTP "+str(exc.code)}]
     except (OSError,ValueError,TypeError,KeyError,AttributeError,OverflowError):
         state["status"]="provider_error"
