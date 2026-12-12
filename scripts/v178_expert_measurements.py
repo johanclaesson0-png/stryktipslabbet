@@ -71,11 +71,26 @@ def month_reserved(folder,now):
             if (ts.year,ts.month)==(now.year,now.month):count+=PER_ATTEMPT
     return count
 
+def retired_catalog(folder,now):
+    """Recognize a permanent catalog retirement across rounds, including V178 legacy receipts.
+    A match-page failure must not disable the entire catalog.
+    """
+    for p in sorted(folder.glob("*.json"),reverse=True):
+        doc=read(p) or {}
+        if doc.get("schema")!=SCHEMA or doc.get("source_terms")!=SOURCE:continue
+        if doc.get("errors")!=[{"reason":"HTTP 410"}]:continue
+        attempts=doc.get("attempts",[])
+        if not attempts or attempts[-1].get("requests")!=1:continue
+        try:at=instant(attempts[-1]["completed_at"])
+        except (ValueError,TypeError,KeyError):continue
+        if at<=now:return {"checked_at":at.isoformat(),"draw_number":doc.get("draw_number"),"http_status":410}
+    return None
+
 def due(old,phase,now):
     attempts=old.get("attempts",[])
     if attempts:
         last=attempts[-1]
-        if last.get("status")=="access_blocked":return False
+        if last.get("status") in ("access_blocked","catalog_retired"):return False
         if now-instant(last["started_at"])<timedelta(minutes=60):return False
     current=[a for a in attempts if a["phase"]==phase]
     if not current:return True
@@ -93,6 +108,10 @@ def run(data,clock=lambda:datetime.now(timezone.utc),client_factory=lambda:Clien
     if not phase:return None
     folder=data/"v178"/"experts";path=folder/f"{n}.json";old=read(path) or {}
     if old and (old.get("schema")!=SCHEMA or old.get("draw_number")!=n or instant(old["reg_close_time"])!=close):raise ValueError("prior mismatch")
+    retired=retired_catalog(folder,now)
+    if retired:
+        print("V180: retired Forecast Record catalog; no network request. Replacement source required.")
+        return None
     if not due(old,phase,now) or month_reserved(folder,now)+PER_ATTEMPT>MONTHLY_RESERVED_LIMIT:return None
     attempts=list(old.get("attempts",[]));attempt={"phase":phase,"started_at":now.isoformat(),"status":"attempt_started","requests_reserved":PER_ATTEMPT}
     attempts.append(attempt)
@@ -113,7 +132,7 @@ def run(data,clock=lambda:datetime.now(timezone.utc),client_factory=lambda:Clien
         state.update(errors=errors,missing_positions=missing,
                      status="access_blocked" if blocked else "reviewed_all" if len(rows)==13 else "partial" if rows else "no_current_coverage")
     except HTTPError as exc:
-        state["status"]="access_blocked" if exc.code in (401,403,429) else "provider_error"
+        state["status"]="access_blocked" if exc.code in (401,403,429) else "catalog_retired" if exc.code==410 else "provider_error"
         state["errors"]=[{"reason":"HTTP "+str(exc.code)}]
     except (OSError,ValueError,TypeError,KeyError,AttributeError,OverflowError):
         state["status"]="provider_error"
