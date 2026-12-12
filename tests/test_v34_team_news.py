@@ -1,8 +1,16 @@
 import unittest
-from datetime import datetime,timezone
+from datetime import datetime,timezone,timedelta
 from copy import deepcopy
-from scripts.v34_team_news import build,SCHEMA
+from scripts.v34_team_news import build,SCHEMA,collection_phase
 class NewsTest(unittest.TestCase):
+    def test_matchday_collection_windows_cover_half_hour_schedule(self):
+        close=datetime(2026,12,12,14,59,tzinfo=timezone.utc)
+        for minutes in (720,514,480,120,60,46):
+            self.assertEqual(collection_phase(close-timedelta(minutes=minutes),close),"morning")
+        for minutes in (45,42,30,12,3,2):
+            self.assertEqual(collection_phase(close-timedelta(minutes=minutes),close),"late")
+        for minutes in (721,1,0,-1,1440):
+            self.assertIsNone(collection_phase(close-timedelta(minutes=minutes),close))
     def test_cutoff_and_lineup(self):
         now=datetime(2026,11,28,14,45,tzinfo=timezone.utc)
         close="2026-11-28T14:59:00Z";kick="2026-11-28T15:00:00Z"
