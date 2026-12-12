@@ -47,9 +47,10 @@ def teams(match):
 class Client:
     def __init__(self,key,transport=None):
         if not key:raise ValueError("key required")
-        self.key=key; self.transport=transport;self.calls=0
+        self.key=key; self.transport=transport;self.calls=0;self.blocked=False
         self.opener=build_opener(NoRedirect())
     def get(self,path,params=None):
+        if self.blocked:raise ValueError("source authorization or quota blocked")
         if self.calls>=LIMIT:raise ValueError("probe budget exhausted")
         if not re.fullmatch(r"(date/\d{4}-\d{2}-\d{2}|leagues/l_[A-Za-z0-9]{1,60}/matches|matches/m_[A-Za-z0-9]{1,60}/(lineups|shots))",path):
             raise ValueError("unexpected path")
@@ -59,9 +60,13 @@ class Client:
         else:
             url=BASE+path+("?"+urlencode(params) if params else "")
             req=Request(url,headers={"X-API-KEY":self.key,"Accept":"application/json","User-Agent":"Stryktipslabbet-source-coverage/175"})
-            with self.opener.open(req,timeout=15) as response:
-                if response.status!=200 or response.geturl()!=url:raise ValueError("response status")
-                raw=response.read(2_000_001)
+            try:
+                with self.opener.open(req,timeout=15) as response:
+                    if response.status!=200 or response.geturl()!=url:raise ValueError("response status")
+                    raw=response.read(2_000_001)
+            except HTTPError as exc:
+                if exc.code in (401,403,429):self.blocked=True
+                raise
             if len(raw)>2_000_000:raise ValueError("oversized response")
             envelope=json.loads(raw)
         if not isinstance(envelope,dict) or envelope.get("error") or not isinstance(envelope.get("data"),dict):
@@ -145,6 +150,8 @@ def probe(snap,client,now,clock=lambda:datetime.now(timezone.utc)):
             "xg_teams_five_games":0,"confirmed_lineup_teams":0,"predicted_lineup_teams":0,
             "injuries":"not_in_documented_contract","errors":0,"calls":0,"model_effect":0}
     season=str(close.year if close.month>=7 else close.year-1)+"/"+str(close.year+1 if close.month>=7 else close.year)
+    names=[key_team(m[side]) for m in snap["matches"] for side in ("home","away")]
+    if len(set(names))!=26 or not all(names) or any(as_time(m["match_start"])<close for m in snap["matches"]):raise ValueError("ambiguous coupon teams or kickoff")
     dates={as_time(m["match_start"]).date().isoformat() for m in snap["matches"]}
     if len(dates)>4:raise ValueError("unexpected date span")
     def get(path,params=None):
@@ -177,6 +184,8 @@ def probe(snap,client,now,clock=lambda:datetime.now(timezone.utc)):
         if clock()<close:
             confirmed,predicted=lineups(doc,fixture)
             result["confirmed_lineup_teams"]+=confirmed;result["predicted_lineup_teams"]+=predicted
+    if client.blocked:result["status"]="authorization_or_quota_blocked"
+    elif not result["matched_fixtures"]:result["status"]="no_verified_matches"
     result["calls"]=client.calls
     result["completed_at"]=clock().isoformat()
     return result
