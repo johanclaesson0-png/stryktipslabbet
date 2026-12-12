@@ -38,6 +38,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px;bor
 <section class="intro"><div class="eyebrow">V150 · Omgångsöversikt</div><h1>Stryktipslabbet</h1><p class="lead">Veckans kupong, datakvalitet och analys på ett ställe.</p></section>
 <div id="status" class="status" role="status">Hämtar senaste tipsförslagen …</div>
 <section class="panel" aria-labelledby="drift-title"><h2 id="drift-title">Driftstatus</h2><p id="live-drift" role="status">Kontrollerar aktuell observation och byggstatus…</p><p id="live-drift-detail" class="small"></p><p id="schedule-evidence" class="small">Inväntar körningshistorik…</p><h3>Datainsamling – källa för källa</h3><p id="source-check-summary" role="status">Inväntar källkontroll…</p><div id="source-check-list"></div><p class="small"><a href="./laboratorium.html#v112-operations">Insamlingskvittenser</a> · <a href="./laboratorium.html#v122-source-quality">Källkontroller</a>. Kontroll i webbläsaren av publicerade data, inte en oberoende serverkvittens.</p></section>
+<section class="panel" aria-labelledby="private-form-title"><h2 id="private-form-title">Privat matchfakta – lagform och cupbelastning</h2><p class="small">För din egen forskning. Beräknas på din enhet från källan; inga nya råresultat laddas upp till Stryktipslabbet. Påverkar inte de publicerade prognoserna. Källans deklarerade licens omfattar sammanställarens egna rättigheter, inte alla tredjepartsrättigheter.</p><p class="small">English Football League Data, compiled and maintained by Sean Elvidge · <a href="https://github.com/seanelvidge/England-football-results" rel="noopener noreferrer">Källa</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0</a>. Lokal bearbetning: fem senaste registrerade ligamatcher, datum och observerad cupbelastning. Ingen oberoende verifiering av att samtliga spelade matcher ingår.</p><button class="button secondary" type="button" id="private-form-toggle">Aktivera på denna enhet</button><p class="small">Hämtar en fil på cirka 20 MB efter aktivering och därefter högst en gång per 24 timmar vid besök. Inga konton eller nycklar. Kan stängas av och rensas när som helst.</p><p id="private-form-status" role="status">Avstängd – ingen extern hämtning.</p><div id="private-form-rows"></div><h3>Cupbelastning (lokal forskning)</h3><button class="button secondary" type="button" id="private-cup-toggle">Aktivera cuphämtning</button><p class="small">Separat frivillig hämtning av Cup_Results.csv, högst en gång per dygn. Positiva observationer, inte bevis för full matchbelastning eller vila.</p><p id="private-cup-status" role="status">Avstängd – ingen extern hämtning.</p><div id="private-cup-rows"></div></section>
 <section class="dashboard" aria-label="Omgångsstatus"><div><small>Omgång</small><strong id="dashDraw">—</strong><span id="dashPhase">Inväntar data</span></div><div><small>Officiellt spelstopp</small><strong id="dashClose">—</strong><span id="dashObs">Observation saknas</span></div><div><small>Datakvalitet</small><strong id="dashQuality">—</strong><span id="dashQualityDetail">Inväntar kontroll</span></div><div><small>Förhandsarkiv</small><strong id="dashArchives">—</strong><span id="dashArchiveDetail">Inväntar kontroll</span></div></section>
 <section class="panel quicklinks"><h2>Gå direkt till analysen</h2><div class="tips"><a class="tip" href="./matcher.html"><b>13 matcher</b><p>Odds, streck och matchfakta i en samlad vy.</p></a><a class="tip" href="./laboratorium.html#v73-v75-readiness"><b>Datastatus och arkiv</b><p>Kontrollera förhandsprognoser och informationsluckor.</p></a><a class="tip" href="./veckans-analys.html"><b>Historik och facit</b><p>Se tidigare kuponger och faktiska resultat.</p></a><a class="tip" href="./laboratorium.html"><b>Forskningslaboratorium</b><p>Alla experiment och modelljämförelser.</p></a><a class="tip" href="./laboratorium.html#v150-release"><b>Projektstatus V150</b><p>Evidens, källkvalitet och releasekontroll.</p></a></div></section>
 <section class="panel" id="round-brief"><h2>Omgångens granskningsöversikt</h2><p id="brief-status" role="status">Läser granskningsöversikt…</p><div id="brief-items"></div><details><summary>Hela observerade kuponghistoriken</summary><p id="history-status" role="status">Läser historik…</p><div id="history-items"></div></details><p class="small"><a href="./matcher.html">Matchrapporter</a> · <a href="./laboratorium.html#v73-v75-readiness">Arkiv och datakvalitet</a>. Granskningsprioritet gäller datakvalitet, inte speltips.</p></section>
@@ -58,7 +59,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px;bor
 <div class="tip"><b>Modellens chans</b><p>Vår uppskattning utifrån speloddsen. Det är ingen säker förutsägelse och inget bevis för spelvärde.</p></div>
 </div></section>
 <p class="footer">Stryktipslabbet visar analyser, men lämnar inte in några spel. Våra tips bygger på de odds och streck som verkligen hämtats före spelstopp. Uppgifterna kan vara gamla – kontrollera alltid tiden. 18+ · Spela ansvarsfullt. <a href="https://stodlinjen.se/">Stödlinjen</a>.</p>
-<section class="panel" aria-labelledby="private-form-title"><h2 id="private-form-title">Privat formvy – alternativ resultatsamling</h2><p class="small">För din egen forskning. Beräknas på din enhet från källan; inga nya råresultat laddas upp till Stryktipslabbet. Påverkar inte de publicerade prognoserna. Källans deklarerade licens omfattar sammanställarens egna rättigheter, inte alla tredjepartsrättigheter.</p><p class="small">English Football League Data, compiled and maintained by Sean Elvidge · <a href="https://github.com/seanelvidge/England-football-results" rel="noopener noreferrer">Källa</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0</a>. Lokal bearbetning: endast fem senaste registrerade ligamatcher, datum och täckning. Ingen oberoende verifiering av att samtliga spelade matcher ingår.</p><button class="button secondary" type="button" id="private-form-toggle">Aktivera på denna enhet</button><p class="small">Hämtar en fil på cirka 20 MB efter aktivering och därefter högst en gång per 24 timmar vid besök. Inga konton eller nycklar. Kan stängas av och rensas när som helst.</p><p id="private-form-status" role="status">Avstängd – ingen extern hämtning.</p><div id="private-form-rows"></div></section>
+
 </main><script>
 const el=id=>document.getElementById(id), fmt=x=>Number(x).toLocaleString('sv-SE',{maximumFractionDigits:0})+' kr';
 let analysis=null;
@@ -189,20 +190,49 @@ function privateFormCoverage(s,doc,now){
  const rows=s.matches.map(m=>({number:m.number,home:m.home,away:m.away,h:Object.prototype.hasOwnProperty.call(doc.teams,privateTeamKey(m.home))?doc.teams[privateTeamKey(m.home)]:null,a:Object.prototype.hasOwnProperty.call(doc.teams,privateTeamKey(m.away))?doc.teams[privateTeamKey(m.away)]:null}));
  return {rows,count:rows.flatMap(m=>[m.h,m.a]).filter(x=>x?.current).length,stale:now-Date.parse(doc.fetched_at)>=86400000||doc.cutoff!==new Date(now).toISOString().slice(0,10)};
 }
-async function privateFormDownload(){
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
+// V169: retain only the requested season, not the entire historical CSV.
+async function privateFormReadStream(response,season,headers=[PRIVATE_FORM_HEADER]){
+ if(!response.body)throw Error("stream unavailable");
+ const reader=response.body.getReader(),decoder=new TextDecoder("utf-8",{fatal:true});
+ let total=0,pending="",header=null,lines=[];
+ function line(raw){
+  const value=raw.replace(/\r$/,"");
+  if(header===null){header=value.replace(/^\uFEFF/,"");if(!headers.includes(header))throw Error("schema");return;}
+  if(value.includes(","+season+",")||value.includes(',"'+season+'",'))lines.push(value);
+ }
+ function chunk(value){
+  pending+=value;let index=0,stop;
+  while((stop=pending.indexOf("\n",index))!==-1){line(pending.slice(index,stop));index=stop+1;}
+  pending=pending.slice(index);
+  if(pending.length>65536)throw Error("line size");
+ }
  try{
+  while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>PRIVATE_FORM_LIMIT)throw Error("size");chunk(decoder.decode(value,{stream:true}));}
+  chunk(decoder.decode());if(pending)line(pending);
+  if(header===null)throw Error("schema");
+  return [header,...lines].join("\n");
+ }catch(error){try{await reader.cancel();}catch{}throw error;}finally{reader.releaseLock();}
+}
+async function privateFormDownload(){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),90000);
+ let phase="network";
+ try{
+  const started=new Date(),season=privateFormSeason(started.toISOString().slice(0,10)).season;
   const response=await fetch(PRIVATE_FORM_SOURCE,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",signal:controller.signal});
   if(!response.ok||response.redirected)throw Error("http");
+  phase="read";
   const length=Number(response.headers.get("content-length"));if(length>PRIVATE_FORM_LIMIT)throw Error("size");
-  if(!response.body)throw Error("stream unavailable");
-  const reader=response.body.getReader(),decoder=new TextDecoder("utf-8",{fatal:true});let total=0,parts=[];
-  try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>PRIVATE_FORM_LIMIT){await reader.cancel();throw Error("size");}parts.push(decoder.decode(value,{stream:true}));}}finally{reader.releaseLock();}
-  parts.push(decoder.decode());
-  const fetched=new Date(),doc=privateFormParse(parts.join(""),fetched.toISOString().slice(0,10));
+  const raw=await privateFormReadStream(response,season);
+  phase="validate";
+  const fetched=new Date(),cutoff=fetched.toISOString().slice(0,10);
+  if(privateFormSeason(cutoff).season!==season)throw Error("season changed");
+  const doc=privateFormParse(raw,cutoff);
   doc.fetched_at=fetched.toISOString();
   if(!privateFormValid(doc,+fetched))throw Error("invalid summary");
   return doc;
+ }catch(error){
+  if(controller.signal.aborted)throw Error("Tidsgräns för direkt hämtning överskriden.");
+  throw Error(phase==="network"?"Direktanslutning eller HTTP misslyckades.":phase==="read"?"Källfilen kunde inte läsas i tillåtet format.":"Källans innehåll klarade inte integritetskontrollen.");
  }finally{clearTimeout(timer);}
 }
 function privateFormInit(s){
@@ -229,10 +259,103 @@ function privateFormInit(s){
   running=true;const g=generation;local.last_attempt=new Date(now).toISOString();local.last_error=false;persist();
   render("Hämtar källfil direkt till din enhet…");
   try{const doc=await privateFormDownload();if(g!==generation||!local.enabled)return;local.doc=doc;local.last_error=false;const saved=persist();render(saved?"":"Lokal lagring kunde inte sparas; gäller detta besök.");}
-  catch{if(g===generation&&local.enabled){local.last_error=true;persist();render("Senaste hämtning misslyckades. Ingen ny data är bekräftad.");}}
+  catch(error){if(g===generation&&local.enabled){local.last_error=true;persist();render("Senaste hämtning misslyckades. Ingen ny data är bekräftad. "+error.message);}}
   finally{running=false;if(g!==generation&&local.enabled)refresh();}
  }
  btn.onclick=()=>{generation++;if(local.enabled){local={enabled:false,last_attempt:null,doc:null};try{localStorage.removeItem(PRIVATE_FORM_KEY);}catch{}render();}else{local={enabled:true,last_attempt:null,doc:null};persist();render();refresh();}};
+ render();if(local.enabled)refresh();
+}
+
+const PRIVATE_CUP_SOURCE="https://raw.githubusercontent.com/seanelvidge/England-football-results/main/Cup_Results.csv";
+const PRIVATE_CUP_KEY="stryktipslabbet-v173-private-cup";
+const PRIVATE_CUP_HEADER="Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,ExtraTime,hPen,aPen,Competition,Round,Stage,Leg,RepalyNum,Result";
+function privateCupParse(raw,cutoff){
+ const {season,start,end}=privateFormSeason(cutoff),lines=raw.replace(/^\uFEFF/,"").split(/\r?\n/);
+ const fields=privateCsvLine(lines.shift()||"");
+ // The provider documentation spells ReplayNum as RepalyNum. Accept only that exact known spelling or its corrected form.
+ if(fields.join(",")!==PRIVATE_CUP_HEADER&&fields.join(",")!==PRIVATE_CUP_HEADER.replace("RepalyNum","ReplayNum"))throw Error("cup schema");
+ const teams=Object.create(null),seen=new Set(),recent=new Set();
+ for(const line of lines){
+  if(!line.includes(","+season+",")&&!line.includes(',"'+season+'",'))continue;
+  const r=privateCsvLine(line);if(r.length!==16)throw Error("cup row");
+  const [day,sy,home,away,score,hg,ag,,,,competition,round,,,replay,result]=r;
+  if(sy!==season)continue;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day<start||day>=end||privateFormSeason(day).season!==season)throw Error("cup date");
+  if(day>=cutoff)continue;
+  const age=(Date.parse(cutoff+"T00:00:00Z")-Date.parse(day+"T00:00:00Z"))/86400000;
+  if(age>14)continue;
+  // Unplayed or incomplete rows are not observations.
+  if(!/^(0|[1-9]\d?)$/.test(hg)||!/^(0|[1-9]\d?)$/.test(ag))continue;
+  const h=privateTeamKey(home),a=privateTeamKey(away);
+  if(!h||!a||h===a||!competition.trim()||+hg>30||+ag>30||score!==hg+"-"+ag)throw Error("cup identity or score");
+  const key=[day,...[h,a].sort()].join("|");
+  if(seen.has(key))throw Error("duplicate cup fixture");seen.add(key);
+  for(const name of [h,a]){
+   if(!teams[name])teams[name]={n7:0,n14:0,last:day};
+   const t=teams[name];if(age<=7)t.n7++;t.n14++;if(day>t.last)t.last=day;
+  }
+  recent.add(competition);
+ }
+ if(!seen.size)throw Error("no recent cup observations");
+ return {schema:"v173-local-cup-v1",cutoff,season,rows:seen.size,teams,competitions:recent.size};
+}
+function privateCupValid(doc,now){
+ try{
+  if(doc?.schema!=="v173-local-cup-v1"||!Number.isFinite(Date.parse(doc.fetched_at))||Date.parse(doc.fetched_at)>now||doc.cutoff!==new Date(doc.fetched_at).toISOString().slice(0,10)||privateFormSeason(doc.cutoff).season!==doc.season||!Number.isInteger(doc.rows)||doc.rows<1||doc.rows>5000||!Number.isInteger(doc.competitions)||doc.competitions<1||doc.competitions>100||!doc.teams||typeof doc.teams!=="object"||Array.isArray(doc.teams))return false;
+  let sum=0;
+  for(const [name,t] of Object.entries(doc.teams)){
+   const age=(Date.parse(doc.cutoff+"T00:00:00Z")-Date.parse(t.last+"T00:00:00Z"))/86400000;
+   if(privateTeamKey(name)!==name||!Number.isInteger(t.n7)||!Number.isInteger(t.n14)||t.n7<0||t.n14<1||t.n7>t.n14||t.n14>14||!Number.isInteger(age)||age<1||age>14||((age<=7)!==(t.n7>0)))return false;
+   sum+=t.n14;
+  }
+  return sum===2*doc.rows;
+ }catch{return false;}
+}
+function privateCupCoverage(s,doc,now){
+ if(!privateCupValid(doc,now)||!Array.isArray(s?.matches)||s.matches.length!==13||new Set(s.matches.map(m=>m?.number)).size!==13||!s.matches.every(m=>Number.isInteger(m.number)&&m.number>=1&&m.number<=13&&typeof m.home==="string"&&typeof m.away==="string"))return null;
+ const names=s.matches.flatMap(m=>[privateTeamKey(m.home),privateTeamKey(m.away)]);
+ if(names.some(k=>!k)||new Set(names).size!==26)return null;
+ const find=name=>Object.prototype.hasOwnProperty.call(doc.teams,privateTeamKey(name))?doc.teams[privateTeamKey(name)]:null;
+ const rows=s.matches.map(m=>({number:m.number,home:m.home,away:m.away,h:find(m.home),a:find(m.away)}));
+ return {rows,count:rows.flatMap(m=>[m.h,m.a]).filter(Boolean).length,stale:now-Date.parse(doc.fetched_at)>=86400000||doc.cutoff!==new Date(now).toISOString().slice(0,10)};
+}
+async function privateCupDownload(){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),90000);
+ try{
+  const season=privateFormSeason(new Date().toISOString().slice(0,10)).season;
+  const response=await fetch(PRIVATE_CUP_SOURCE,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",signal:controller.signal});
+  if(!response.ok||response.redirected||Number(response.headers.get("content-length"))>PRIVATE_FORM_LIMIT)throw Error("cup HTTP or size");
+  const raw=await privateFormReadStream(response,season,[PRIVATE_CUP_HEADER,PRIVATE_CUP_HEADER.replace("RepalyNum","ReplayNum")]);
+  const fetched=new Date(),cutoff=fetched.toISOString().slice(0,10);
+  if(privateFormSeason(cutoff).season!==season)throw Error("season changed");
+  const doc=privateCupParse(raw,cutoff);doc.fetched_at=fetched.toISOString();
+  if(!privateCupValid(doc,+fetched))throw Error("invalid cup summary");
+  return doc;
+ }finally{clearTimeout(timer);}
+}
+function privateCupInit(s){
+ const btn=el("private-cup-toggle"),status=el("private-cup-status"),out=el("private-cup-rows");
+ let local={enabled:false,last_attempt:null,doc:null},running=false,generation=0;
+ try{const prior=JSON.parse(localStorage.getItem(PRIVATE_CUP_KEY)||"null");if(prior?.enabled===true)local=prior;}catch{}
+ function persist(){try{localStorage.setItem(PRIVATE_CUP_KEY,JSON.stringify(local));return true;}catch{return false;}}
+ function render(note=""){
+  btn.textContent=local.enabled?"Stäng av och rensa cupdata":"Aktivera cuphämtning";out.replaceChildren();
+  if(!local.enabled){status.textContent="Avstängd – ingen extern hämtning.";return;}
+  const report=privateCupCoverage(s,local.doc,Date.now());
+  if(!report){status.textContent=note||"Aktiverad – inväntar verifierbar cupfil.";return;}
+  status.textContent=(report.stale?"Senast kända (inte aktuell) · ":"")+report.count+"/26 lag med minst en observerad cupmatch senaste 14 dagarna. Källa hämtad "+date(local.doc.fetched_at)+". "+(note||"Ej fullständig belastning; saknad observation betyder okänt.");
+  for(const m of report.rows){const p=document.createElement("p");p.className="small";const fmt=(n,t)=>n+": "+(t?t.n7+" senaste 7 d / "+t.n14+" senaste 14 d · senast "+t.last:"ingen positiv observation (okänt)");p.textContent=m.number+". "+fmt(m.home,m.h)+" | "+fmt(m.away,m.a);out.append(p);}
+ }
+ async function refresh(){
+  if(!local.enabled||running)return;
+  const now=Date.now(),last=Date.parse(local.last_attempt);
+  if(Number.isFinite(last)&&last<=now&&now-last<86400000){render(local.last_error?"Senaste hämtning misslyckades; ingen ny inom 24 timmar.":"");return;}
+  running=true;const g=generation;local.last_attempt=new Date(now).toISOString();local.last_error=false;persist();render("Hämtar cupfil direkt till enheten…");
+  try{const doc=await privateCupDownload();if(g!==generation||!local.enabled)return;local.doc=doc;local.last_error=false;const saved=persist();render(saved?"":"Lagring kunde inte sparas; gäller detta besök.");}
+  catch{if(g===generation&&local.enabled){local.last_error=true;persist();render("Cuphämtningen misslyckades. Ingen ny data är bekräftad.");}}
+  finally{running=false;if(g!==generation&&local.enabled)refresh();}
+ }
+ btn.onclick=()=>{generation++;if(local.enabled){local={enabled:false,last_attempt:null,doc:null};try{localStorage.removeItem(PRIVATE_CUP_KEY);}catch{}render();}else{local={enabled:true,last_attempt:null,doc:null};persist();render();refresh();}};
  render();if(local.enabled)refresh();
 }
 
@@ -303,6 +426,7 @@ async function initDashboard(){
  for(const r of sc.rows){const box=document.createElement('details'),head=document.createElement('summary'),p=document.createElement('p');box.dataset.source=r.id;box.open=opened.has(r.id);const at=attempts[r.latest_attempt]||'Inte styrkt';head.textContent=r.name+' · '+(sc.state==='stale'?'Senast kända: ':'')+(labels[r.state]||'Okänt')+(Number.isInteger(r.count)&&Number.isInteger(r.total)?' · '+r.count+'/'+r.total+' '+r.unit:'')+(['failed','fetch_error','error','rejected','started'].includes(r.latest_attempt)?' · '+at:'');p.className='small';p.textContent='Senast registrerad hämtning: '+(r.recorded_fetch_at?date(r.recorded_fetch_at):'inte styrkt')+' · Senaste försök: '+(r.latest_attempt_at?date(r.latest_attempt_at):'inte styrkt')+' ('+at+') · Kontrollerat: '+(r.checked_at?date(r.checked_at):'okänt')+'. '+r.detail;box.append(head,p);list.append(box);}
  };renderDrift();setInterval(renderDrift,60000);
  privateFormInit(s);
+ privateCupInit(s);
  const good=s&&s.schema==='stryktipslabbet-live-snapshot-v7'&&Number.isInteger(s.draw_number)&&s.matches?.length===13&&Number.isFinite(Date.parse(s.reg_close_time))&&Number.isFinite(Date.parse(s.observed_at_utc))&&Date.parse(s.observed_at_utc)<Date.parse(s.reg_close_time)&&Date.parse(s.observed_at_utc)<=Date.now();
  if(good){
  const closed=Date.now()>=Date.parse(s.reg_close_time);
