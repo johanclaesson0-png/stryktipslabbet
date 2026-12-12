@@ -116,6 +116,12 @@ try:
             fit()
             assert not errors,errors
             print(f"V85 {engine.name} {width}x{height}: title geometry, navigation and width OK")
+            page.goto(url+"/privat-test.html")
+            page.wait_for_function("document.getElementById('preview-status').textContent !== 'Läser sparad kupong…'")
+            assert page.locator("#private-form-status").inner_text()=="Avstängd – ingen extern hämtning."
+            assert page.locator("#private-cup-status").inner_text()=="Avstängd – ingen extern hämtning."
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+            assert not errors,errors
             page.close()
             browser.close()
 finally:
