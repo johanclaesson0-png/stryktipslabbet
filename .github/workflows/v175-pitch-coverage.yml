@@ -1,0 +1,31 @@
+name: V175 – separat PitchAPI källtäckningskontroll
+on:
+  workflow_dispatch:
+    inputs:
+      approve_research:
+        description: "Jag har kontrollerat att privat källgranskning är tillåten"
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: v175-private-source-probe
+  cancel-in-progress: false
+jobs:
+  coverage:
+    if: github.ref == 'refs/heads/main' && inputs.approve_research == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read-only aggregate coverage check (no data upload)
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+          PITCHAPI_RESEARCH_APPROVED: "1"
+        run: python -m scripts.v175_pitch_probe
