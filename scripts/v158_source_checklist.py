@@ -111,7 +111,7 @@ def build(data,public,snap,source,op,now):
         if len(experts)==1:
             e=experts[0]
             rows["experts"]=row("experts","missing" if e.get("state")=="missing" else "partial",checked=h["generated_at"],detail=str(e.get("detail",""))+" Ingen separat lyckad hämtning styrkt här.")
-    from scripts.v178_expert_measurements import SCHEMA as EXPERT_SCHEMA, SOURCE as EXPERT_SOURCE
+    from scripts.v178_expert_measurements import SCHEMA as EXPERT_SCHEMA, SOURCE as EXPERT_SOURCE, retired_catalog
     d=read(Path(data)/"v178"/"experts"/f'{snap["draw_number"]}.json')
     if d.get("schema")==EXPERT_SCHEMA and d.get("draw_number")==snap["draw_number"] and timestamp(d.get("reg_close_time"))==close and d.get("source_terms")==EXPERT_SOURCE:
         records=d.get("matches",[])
@@ -122,10 +122,14 @@ def build(data,public,snap,source,op,now):
             current=sum(r["observations"] for r in positive)
             old=sum(r["observations"] for r in records)
             state="partial" if positive else "stale" if old else "missing"
-            if d.get("status") in ("access_blocked","provider_error") and not positive:state="error"
+            if d.get("status") in ("access_blocked","provider_error","catalog_retired") and not positive:state="error"
             rows["experts"]=row("experts",state,len(positive),13,clock(d.get("last_success_at"),now),checked,
                 f"Forecast Record: {current} aktuella arkiverade resultatobservationer över {len(positive)}/13 matcher. Senast kända totalt {old}. {len(fresh)} matchkällor kontrollerade inom tre timmar. Ingen individuell tipsåtergivning, oberoende originalgranskning eller modellpåverkan. Källa: forecastrecord.com/api/.",
-                unit="matcher",attempt="ok" if d.get("status")=="reviewed_all" else "failed" if d.get("status") in ("access_blocked","provider_error") else "started" if d.get("status")=="attempt_started" else "checked",attempted_at=clock(d.get("latest_attempt_at"),now))
+                unit="matcher",attempt="ok" if d.get("status")=="reviewed_all" else "failed" if d.get("status") in ("access_blocked","provider_error","catalog_retired") else "started" if d.get("status")=="attempt_started" else "checked",attempted_at=clock(d.get("latest_attempt_at"),now))
+    retired=retired_catalog(Path(data)/"v178"/"experts",now)
+    if retired and rows["experts"]["state"]!="partial":
+        rows["experts"]=row("experts","error",0,13,checked=checked,
+            detail="Forecast Records katalog är avvecklad (HTTP 410). Senaste faktiska kontroll: "+retired["checked_at"]+". Automatisk omhämtning pausad tills fungerande ersättningskälla verifierats. Ingen ny expertobservation styrkt.",unit="matcher",attempt="failed",attempted_at=retired["checked_at"])
     return {"schema":"v158-source-checklist-v1","status":"current_check","rows":list(rows.values()),
             "all_complete":all(r["state"]=="complete" for r in rows.values()),
             "warning":"Komplett betyder endast verifierad täckning enligt angiven kontroll. Forskningskällor och okända områden kan aldrig räknas som kompletta."}
