@@ -1,7 +1,7 @@
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
 import tempfile,unittest
-from scripts.v178_expert_measurements import phase_for,due,month_reserved,summarize_fixture,SCHEMA
+from scripts.v178_expert_measurements import phase_for,due,month_reserved,summarize_fixture,SCHEMA,retired_catalog,SOURCE
 from scripts.collect import write_json
 class ExpertMeasurementTests(unittest.TestCase):
     def setUp(self):
@@ -29,6 +29,22 @@ class ExpertMeasurementTests(unittest.TestCase):
         self.assertNotIn("Example",str(result))
         self.assertNotIn("Never persist",str(result))
         with self.assertRaises(ValueError):summarize_fixture([row,row],spec,self.close)
+    def test_permanent_catalog_retirement_across_draws(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)
+            doc={"schema":SCHEMA,"draw_number":4983,"source_terms":SOURCE,
+                 "errors":[{"reason":"HTTP 410"}],
+                 "attempts":[{"requests":1,"completed_at":"2026-12-12T07:48:34+00:00"}]}
+            write_json(p/"4983.json",doc)
+            self.assertEqual(retired_catalog(p,self.close)["http_status"],410)
+            self.assertIsNone(retired_catalog(p,self.close-timedelta(days=1)))
+            doc["attempts"][0]["requests"]=2
+            write_json(p/"4983.json",doc)
+            self.assertIsNone(retired_catalog(p,self.close))
+            doc["attempts"][0]["requests"]=1
+            doc["errors"]=[{"reason":"HTTP 503"}]
+            write_json(p/"4983.json",doc)
+            self.assertIsNone(retired_catalog(p,self.close))
     def test_month_budget_reservations(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)
