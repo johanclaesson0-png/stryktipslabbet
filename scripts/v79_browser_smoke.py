@@ -5,6 +5,7 @@ from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
 import json
+import os
 
 root=Path(".site").resolve()
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(root)))
@@ -24,6 +25,31 @@ try:
             page.wait_for_function("document.getElementById('live-drift').dataset.state")
             page.wait_for_function("document.getElementById('source-check-summary').dataset.state")
             assert page.locator("#private-form-status").inner_text()=="Avstängd – ingen extern hämtning."
+            assert page.evaluate("""() => {
+                const now=Date.parse("2026-12-12T10:00:00Z");
+                const matches=Array.from({length:13},(_,i)=>({number:i+1,home:"Home "+i,away:"Away "+i}));
+                const snap={draw_number:123,observed_at_utc:"2026-12-12T07:00:00Z",reg_close_time:"2026-12-12T14:59:00Z",matches};
+                const draw={drawNumber:123,productName:"Stryktipset",productId:1,drawState:"Open",regCloseTime:snap.reg_close_time,
+                  drawEvents:matches.map(m=>({eventNumber:m.number,match:{participants:[{type:"home",name:m.home},{type:"away",name:m.away}],matchStart:"2026-12-12T15:00:00Z"},odds:{one:"2,05",x:3,two:4},svenskaFolket:{one:50,x:25,two:25}}))};
+                const valid=directMarketParse({draw},snap,now);
+                if(valid.rows.length!==13||valid.rows[0].odds[0]!==2.05)return false;
+                const rejects=d=>{try{directMarketParse({draw:d},snap,now);return false;}catch{return true;}};
+                const duplicate=structuredClone(draw);duplicate.drawEvents[1].eventNumber=1;
+                const swapped=structuredClone(draw);swapped.drawEvents[0].match.participants[0].name="Other";
+                const bad=structuredClone(draw);bad.drawEvents[0].svenskaFolket.one=100;
+                const started=structuredClone(draw);started.drawEvents[0].match.matchStart="2026-12-12T09:00:00Z";
+                return rejects(duplicate)&&rejects(swapped)&&rejects(bad)&&rejects(started)&&rejects({...draw,drawState:"Closed"})&&rejects({...draw,drawNumber:124});
+            }""")
+            if engine.name=="webkit" and width==390 and os.getenv("GITHUB_HEAD_REF")=="v172-live-source-fallback":
+                source=page.evaluate("DIRECT_MARKET_BASE")+str(snap["draw_number"])
+                page.route(source,lambda route:route.continue_())
+                probe=page.evaluate("""async s => {
+                    const d=await directMarketDownload(s);
+                    return {draw:d.draw_number,rows:d.rows.length,observed_at:d.observed_at};
+                }""",snap)
+                assert probe["draw"]==snap["draw_number"] and probe["rows"]==13,probe
+                print("V172 real WebKit direct-source verification:",probe,flush=True)
+                page.unroute(source)
             assert page.evaluate("""() => {
                 const cutoff="2026-12-11",now=Date.parse(cutoff+"T12:00:00Z");
                 let lines=[PRIVATE_FORM_HEADER];
