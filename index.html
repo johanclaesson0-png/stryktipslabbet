@@ -38,6 +38,8 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px;bor
 <section class="intro"><div class="eyebrow">V150 · Omgångsöversikt</div><h1>Stryktipslabbet</h1><p class="lead">Veckans kupong, datakvalitet och analys på ett ställe.</p></section>
 <div id="status" class="status" role="status">Hämtar senaste tipsförslagen …</div>
 <section class="panel" aria-labelledby="drift-title"><h2 id="drift-title">Driftstatus</h2><p id="live-drift" role="status">Kontrollerar aktuell observation och byggstatus…</p><p id="live-drift-detail" class="small"></p><p id="schedule-evidence" class="small">Inväntar körningshistorik…</p><h3>Datainsamling – källa för källa</h3><p id="source-check-summary" role="status">Inväntar källkontroll…</p><div id="source-check-list"></div><p class="small"><a href="./laboratorium.html#v112-operations">Insamlingskvittenser</a> · <a href="./laboratorium.html#v122-source-quality">Källkontroller</a>. Kontroll i webbläsaren av publicerade data, inte en oberoende serverkvittens.</p></section>
+<section class="panel" aria-labelledby="direct-market-title" id="direct-market" hidden><h2 id="direct-market-title">Direktkontroll av odds och streck</h2><p id="direct-market-status" role="status">Inväntar kontroll…</p><p class="small">Reservhämtning direkt från Svenska Spels publika API när serverobservationen är gammal. Visas separat; ändrar inte sparade prognoser, arkiv eller källchecklistans serverstatus.</p><details id="direct-market-details" hidden><summary>Visa de 13 direkt observerade matcherna (1 / X / 2)</summary><div id="direct-market-rows"></div></details><button class="button secondary" type="button" id="direct-market-retry">Kontrollera igen</button></section>
+<section class="panel" aria-labelledby="private-form-title"><h2 id="private-form-title">Privat formvy – alternativ resultatsamling</h2><p class="small">För din egen forskning. Beräknas på din enhet från källan; inga nya råresultat laddas upp till Stryktipslabbet. Påverkar inte de publicerade prognoserna. Källans deklarerade licens omfattar sammanställarens egna rättigheter, inte alla tredjepartsrättigheter.</p><p class="small">English Football League Data, compiled and maintained by Sean Elvidge · <a href="https://github.com/seanelvidge/England-football-results" rel="noopener noreferrer">Källa</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0</a>. Lokal bearbetning: endast fem senaste registrerade ligamatcher, datum och täckning. Ingen oberoende verifiering av att samtliga spelade matcher ingår.</p><button class="button secondary" type="button" id="private-form-toggle">Aktivera på denna enhet</button><p class="small">Hämtar en fil på cirka 20 MB efter aktivering och därefter högst en gång per 24 timmar vid besök. Inga konton eller nycklar. Kan stängas av och rensas när som helst.</p><p id="private-form-status" role="status">Avstängd – ingen extern hämtning.</p><div id="private-form-rows"></div></section>
 <section class="dashboard" aria-label="Omgångsstatus"><div><small>Omgång</small><strong id="dashDraw">—</strong><span id="dashPhase">Inväntar data</span></div><div><small>Officiellt spelstopp</small><strong id="dashClose">—</strong><span id="dashObs">Observation saknas</span></div><div><small>Datakvalitet</small><strong id="dashQuality">—</strong><span id="dashQualityDetail">Inväntar kontroll</span></div><div><small>Förhandsarkiv</small><strong id="dashArchives">—</strong><span id="dashArchiveDetail">Inväntar kontroll</span></div></section>
 <section class="panel quicklinks"><h2>Gå direkt till analysen</h2><div class="tips"><a class="tip" href="./matcher.html"><b>13 matcher</b><p>Odds, streck och matchfakta i en samlad vy.</p></a><a class="tip" href="./laboratorium.html#v73-v75-readiness"><b>Datastatus och arkiv</b><p>Kontrollera förhandsprognoser och informationsluckor.</p></a><a class="tip" href="./veckans-analys.html"><b>Historik och facit</b><p>Se tidigare kuponger och faktiska resultat.</p></a><a class="tip" href="./laboratorium.html"><b>Forskningslaboratorium</b><p>Alla experiment och modelljämförelser.</p></a><a class="tip" href="./laboratorium.html#v150-release"><b>Projektstatus V150</b><p>Evidens, källkvalitet och releasekontroll.</p></a></div></section>
 <section class="panel" id="round-brief"><h2>Omgångens granskningsöversikt</h2><p id="brief-status" role="status">Läser granskningsöversikt…</p><div id="brief-items"></div><details><summary>Hela observerade kuponghistoriken</summary><p id="history-status" role="status">Läser historik…</p><div id="history-items"></div></details><p class="small"><a href="./matcher.html">Matchrapporter</a> · <a href="./laboratorium.html#v73-v75-readiness">Arkiv och datakvalitet</a>. Granskningsprioritet gäller datakvalitet, inte speltips.</p></section>
@@ -58,7 +60,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px;bor
 <div class="tip"><b>Modellens chans</b><p>Vår uppskattning utifrån speloddsen. Det är ingen säker förutsägelse och inget bevis för spelvärde.</p></div>
 </div></section>
 <p class="footer">Stryktipslabbet visar analyser, men lämnar inte in några spel. Våra tips bygger på de odds och streck som verkligen hämtats före spelstopp. Uppgifterna kan vara gamla – kontrollera alltid tiden. 18+ · Spela ansvarsfullt. <a href="https://stodlinjen.se/">Stödlinjen</a>.</p>
-<section class="panel" aria-labelledby="private-form-title"><h2 id="private-form-title">Privat formvy – alternativ resultatsamling</h2><p class="small">För din egen forskning. Beräknas på din enhet från källan; inga nya råresultat laddas upp till Stryktipslabbet. Påverkar inte de publicerade prognoserna. Källans deklarerade licens omfattar sammanställarens egna rättigheter, inte alla tredjepartsrättigheter.</p><p class="small">English Football League Data, compiled and maintained by Sean Elvidge · <a href="https://github.com/seanelvidge/England-football-results" rel="noopener noreferrer">Källa</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0</a>. Lokal bearbetning: endast fem senaste registrerade ligamatcher, datum och täckning. Ingen oberoende verifiering av att samtliga spelade matcher ingår.</p><button class="button secondary" type="button" id="private-form-toggle">Aktivera på denna enhet</button><p class="small">Hämtar en fil på cirka 20 MB efter aktivering och därefter högst en gång per 24 timmar vid besök. Inga konton eller nycklar. Kan stängas av och rensas när som helst.</p><p id="private-form-status" role="status">Avstängd – ingen extern hämtning.</p><div id="private-form-rows"></div></section>
+
 </main><script>
 const el=id=>document.getElementById(id), fmt=x=>Number(x).toLocaleString('sv-SE',{maximumFractionDigits:0})+' kr';
 let analysis=null;
@@ -102,6 +104,59 @@ function scheduleEvidence(d,now){
  if(d?.schema!=='v91-actions-evidence-v1'||d.status!=='observed'||!Number.isFinite(made)||made>now||!Number.isFinite(last)||last>made)return 'Schemakörningar: aktuell körningshistorik saknas.';
  const age=Math.floor((now-last)/60000),prefix=now-made>90*60000?'Senast kända schemakörning (gammal körningshistorik): ':'Senast observerade schemakörning: ';
  return prefix+date(d.latest_scheduled_created_at)+' · '+age+' min sedan.'+(age>90?' Ingen ny schemakörning styrkt inom 90 min.':'')+' Detta visar startad körning, inte lyckad hämtning.';
+}
+
+const DIRECT_MARKET_BASE="https://api.spela.svenskaspel.se/draw/1/stryktipset/draws/";
+function directMarketParse(doc,s,now){
+ const d=doc?.draw,c=snapshotClock(s,now);
+ const fail=()=>{throw Error("Kupongidentitet, tid eller datakvalitet avviker.");};
+ if(!['current','stale'].includes(c.state)||!Number.isInteger(s.draw_number)||s.draw_number<=0||!Array.isArray(s.matches)||s.matches.length!==13||!d||String(d.drawNumber)!==String(s.draw_number)||d.productName!=="Stryktipset"||String(d.productId)!=="1"||!["Open","NotOpened","Upcoming"].includes(d.drawState)||Date.parse(d.regCloseTime)!==c.close||now>=c.close||!Array.isArray(d.drawEvents)||d.drawEvents.length!==13)fail();
+ const expected=new Map(s.matches.map(m=>[m.number,m]));
+ if(expected.size!==13)fail();
+ const num=v=>{if(typeof v!=="number"&&typeof v!=="string")fail();const raw=String(v).trim().replace(/\u00a0/g,"").replace(/ /g,"").replace(",",".");if(!/^\d+(?:\.\d+)?$/.test(raw))fail();const x=Number(raw);if(!Number.isFinite(x))fail();return x;};
+ const triple=(o,kind)=>{if(!o||typeof o!=="object")fail();const p=["one","x","two"].map(k=>num(o[k]));if(kind==="odds"?!p.every(x=>x>1&&x<10000):(!p.every(x=>x>=0&&x<=100)||p.reduce((a,b)=>a+b,0)<98.9||p.reduce((a,b)=>a+b,0)>101.1))fail();return p;};
+ const seen=new Set(),rows=[];
+ for(const e of d.drawEvents){
+  const n=e?.eventNumber,m=e?.match,prior=expected.get(n),ps=m?.participants;
+  if(!Number.isInteger(n)||n<1||n>13||seen.has(n)||!prior||!Array.isArray(ps)||e.cancelled||["Started","InProgress","Finished","Cancelled"].includes(m.sportEventStatus))fail();
+  if(m.matchStart&&(!Number.isFinite(Date.parse(m.matchStart))||Date.parse(m.matchStart)<=now))fail();
+  const names=["home","away"].map(side=>{const a=ps.filter(p=>p?.type===side);if(a.length!==1||typeof a[0].name!=="string"||!a[0].name.trim())fail();return a[0].name.trim();});
+  if(names[0]!==prior.home||names[1]!==prior.away||names[0]===names[1])fail();
+  seen.add(n);rows.push({number:n,home:names[0],away:names[1],odds:triple(e.odds,"odds"),streck:triple(e.svenskaFolket,"streck")});
+ }
+ return {draw_number:s.draw_number,observed_at:new Date(now).toISOString(),reg_close_time:d.regCloseTime,rows:rows.sort((a,b)=>a.number-b.number)};
+}
+async function directMarketDownload(s){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+ try{
+  const response=await fetch(DIRECT_MARKET_BASE+s.draw_number,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",signal:controller.signal});
+  if(!response.ok||response.redirected)throw Error("Källan svarade inte med giltig HTTP-status.");
+  const length=Number(response.headers.get("content-length"));if(length>1000000||!response.body)throw Error("Svarsstorlek eller ström avviker.");
+  const reader=response.body.getReader(),decoder=new TextDecoder("utf-8",{fatal:true});let raw="",bytes=0;
+  try{while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>1000000){await reader.cancel();throw Error("För stort svar.");}raw+=decoder.decode(value,{stream:true});}}finally{reader.releaseLock();}
+  raw+=decoder.decode();return directMarketParse(JSON.parse(raw),s,Date.now());
+ }finally{clearTimeout(timer);}
+}
+function directMarketInit(s){
+ const panel=el("direct-market"),status=el("direct-market-status"),details=el("direct-market-details"),out=el("direct-market-rows"),retry=el("direct-market-retry");
+ if(snapshotClock(s,Date.now()).state!=="stale"||!Number.isInteger(s?.draw_number)||s.draw_number<=0)return;
+ panel.hidden=false;let running=false,last=0,doc=null;
+ const render=()=>{
+  if(!doc)return;
+  const c=snapshotClock({observed_at_utc:doc.observed_at,reg_close_time:doc.reg_close_time},Date.now());
+  status.textContent=c.state==="current"?"13/13 matcher direkt observerade "+date(doc.observed_at)+". Lokalt, inte en uppdaterad modell.":"Senast direkt observerat "+date(doc.observed_at)+" – inte längre aktuell förhandsdata.";
+ };
+ async function check(){
+  if(running||Date.now()-last<60000||Date.now()>=Date.parse(s.reg_close_time))return;
+  running=true;last=Date.now();retry.disabled=true;status.textContent="Kontrollerar officiell källa direkt…";
+  try{
+   doc=await directMarketDownload(s);out.replaceChildren();
+   for(const m of doc.rows){const p=document.createElement("p");p.className="small";p.textContent=m.number+". "+m.home+" – "+m.away+" · Odds "+m.odds.join(" / ")+" · Streck "+m.streck.join(" / ")+" %";out.append(p);}
+   details.hidden=false;render();
+  }catch{doc=null;details.hidden=true;out.replaceChildren();status.textContent="Direktkontrollen misslyckades (nätverk, åtkomst eller datakvalitet). Ingen ny oddsobservation styrkt.";}
+  finally{running=false;setTimeout(()=>{retry.disabled=false;},Math.max(0,60000-(Date.now()-last)));}
+ }
+ retry.onclick=check;check();setInterval(render,60000);
 }
 
 const PRIVATE_FORM_SOURCE="https://raw.githubusercontent.com/seanelvidge/England-football-results/main/League_Results.csv";
@@ -302,6 +357,7 @@ async function initDashboard(){
  const attempts={ok:'Hämtning lyckades',updated:'Nya resultat sparade',unchanged:'Hämtning lyckades – inga nya resultat',saved:'Ny observation sparad',failed:'Hämtning misslyckades',fetch_error:'Hämtning misslyckades',error:'Insamlingsfel',rejected:'Data underkända',started:'Försök påbörjat, slutkvittens saknas',throttled:'Ordinarie intervall – återanvände data',checked:'Katalogkontroll genomförd',not_reported:'Försökskvittens saknas',no_open_draw:'Ingen öppen omgång'};
  for(const r of sc.rows){const box=document.createElement('details'),head=document.createElement('summary'),p=document.createElement('p');box.dataset.source=r.id;box.open=opened.has(r.id);const at=attempts[r.latest_attempt]||'Inte styrkt';head.textContent=r.name+' · '+(sc.state==='stale'?'Senast kända: ':'')+(labels[r.state]||'Okänt')+(Number.isInteger(r.count)&&Number.isInteger(r.total)?' · '+r.count+'/'+r.total+' '+r.unit:'')+(['failed','fetch_error','error','rejected','started'].includes(r.latest_attempt)?' · '+at:'');p.className='small';p.textContent='Senast registrerad hämtning: '+(r.recorded_fetch_at?date(r.recorded_fetch_at):'inte styrkt')+' · Senaste försök: '+(r.latest_attempt_at?date(r.latest_attempt_at):'inte styrkt')+' ('+at+') · Kontrollerat: '+(r.checked_at?date(r.checked_at):'okänt')+'. '+r.detail;box.append(head,p);list.append(box);}
  };renderDrift();setInterval(renderDrift,60000);
+ directMarketInit(s);
  privateFormInit(s);
  const good=s&&s.schema==='stryktipslabbet-live-snapshot-v7'&&Number.isInteger(s.draw_number)&&s.matches?.length===13&&Number.isFinite(Date.parse(s.reg_close_time))&&Number.isFinite(Date.parse(s.observed_at_utc))&&Date.parse(s.observed_at_utc)<Date.parse(s.reg_close_time)&&Date.parse(s.observed_at_utc)<=Date.now();
  if(good){
