@@ -44,5 +44,8 @@ class PitchCoverageTests(unittest.TestCase):
         self.assertEqual(client.get("date/2026-12-12",{"status":"upcoming"}),{})
         with self.assertRaises(ValueError):client.get("https://elsewhere.test/")
         with self.assertRaises(ValueError):Client("dummy",lambda p,q:{"error":{"code":"UNAUTHORIZED"}}).get("date/2026-12-12")
+        client.blocked=True
+        with self.assertRaises(ValueError):client.get("date/2026-12-12")
+        client.blocked=False
         client.calls=160
         with self.assertRaises(ValueError):client.get("date/2026-12-12")
