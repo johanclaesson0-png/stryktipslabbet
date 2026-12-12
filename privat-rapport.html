@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex,nofollow"><title>Privat matchfakta</title>
+<style>body{margin:0;color:#17303a;background:#f4f6f7;font:16px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:20px}section,article{border:1px solid #d5dde1;background:white;border-radius:12px;padding:16px;margin:12px 0}button,input,textarea{font:inherit;max-width:100%}button{padding:10px;border:1px solid #28644f;background:white;color:#1c523e;border-radius:8px}textarea{width:100%;height:100px;box-sizing:border-box;font:12px monospace}small{display:block;color:#54636a}h1{font-size:26px}h2{font-size:20px}h3{font-size:17px}p{overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}.warn{color:#8a570d}table{width:100%;font-size:13px;border-collapse:collapse}td,th{text-align:left;padding:5px;border-bottom:1px solid #d5dde1}*{box-sizing:border-box}</style></head>
+<body><main><h1>Privat matchfakta</h1><p>Rapporten öppnas på den här enheten. API-nyckeln finns kvar i GitHub och används aldrig i webbläsaren. Sidan gör inga nätverksanrop.</p>
+<section><h2>1. Anslut enheten</h2><p id="key-state" role="status">Kontrollerar lokal nyckel…</p><button id="generate" disabled>Skapa lokal mottagarnyckel</button> <button id="forget" disabled>Radera lokal nyckel</button><p><label for="public-key">Publik mottagarnyckel (endast denna får delas)</label></p><textarea id="public-key" readonly></textarea><small id="fingerprint"></small><small>Den privata nyckeln är inte exporterbar och sparas endast i denna webbläsares lokala databas. Rensad webbläsardata innebär att äldre rapporter inte kan öppnas.</small></section>
+<section><h2>2. Öppna krypterad rapport</h2><label for="file">Välj uppackad v177-private-envelope.json</label><p><input id="file" type="file" accept=".json,application/json" disabled></p><p id="status" role="status">Ingen rapport öppnad.</p></section><div id="report"></div></main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),schema="v177-private-facts-envelope-v1",enc=new TextEncoder(),dec=new TextDecoder("utf-8",{fatal:true});
+let pair=null,db=null,report=null;
+const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes)));
+function unb64(text,max){if(typeof text!=="string"||text.length>Math.ceil(max/3)*4+4||!/^[A-Za-z0-9+/]+={0,2}$/.test(text))throw Error("format");const out=Uint8Array.from(atob(text),c=>c.charCodeAt(0));if(out.length>max||b64(out)!==text)throw Error("size");return out;}
+const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,"0")).join("");
+function request(req){return new Promise((ok,no)=>{req.onsuccess=()=>ok(req.result);req.onerror=()=>no(Error("storage"));});}
+async function database(){const req=indexedDB.open("stryktipslabbet-v177-device",1);req.onupgradeneeded=()=>req.result.createObjectStore("keys");return request(req);}
+function transaction(mode,work){return new Promise((ok,no)=>{const tx=db.transaction("keys",mode);let value;const req=work(tx.objectStore("keys"));req.onsuccess=()=>value=req.result;tx.oncomplete=()=>ok(value);tx.onerror=tx.onabort=()=>no(Error("storage"));});}
+async function publicInfo(p){const bytes=await crypto.subtle.exportKey("spki",p.publicKey);return {pub:b64(bytes),fingerprint:hex(await crypto.subtle.digest("SHA-256",bytes))};}
+async function showKey(){const valid=pair&&pair.privateKey instanceof CryptoKey&&pair.publicKey instanceof CryptoKey&&!pair.privateKey.extractable;
+ if(!valid){pair=null;el("public-key").value="";el("fingerprint").textContent="";el("key-state").textContent="Ingen mottagarnyckel på denna enhet.";el("generate").disabled=false;el("forget").disabled=true;el("file").disabled=true;return;}
+ const info=await publicInfo(pair);el("public-key").value=info.pub;el("fingerprint").textContent="SHA-256: "+info.fingerprint;el("key-state").textContent="Lokal mottagarnyckel klar.";el("generate").disabled=true;el("forget").disabled=false;el("file").disabled=false;
+}
+async function openEnvelope(e,p){
+ const info=await publicInfo(p);
+ if(e?.schema!==schema||e.recipient_sha256!==info.fingerprint)throw Error("wrong recipient");
+ const iv=unb64(e.iv,12),wrapped=unb64(e.wrapped_key,512),ciphertext=unb64(e.ciphertext,500016);
+ if(iv.length!==12||wrapped.length!==p.privateKey.algorithm.modulusLength/8||ciphertext.length<=16)throw Error("shape");
+ const aes=await crypto.subtle.decrypt({name:"RSA-OAEP"},p.privateKey,wrapped);
+ try{const key=await crypto.subtle.importKey("raw",aes,{name:"AES-GCM"},false,["decrypt"]);
+  const raw=await crypto.subtle.decrypt({name:"AES-GCM",iv,additionalData:enc.encode(schema),tagLength:128},key,ciphertext);
+  return JSON.parse(dec.decode(raw));
+ }finally{new Uint8Array(aes).fill(0);}
+}
+const date=s=>new Date(s).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm",dateStyle:"short",timeStyle:"short"});
+const text=(tag,content,parent)=>{const x=document.createElement(tag);x.textContent=content;parent.append(x);return x;};
+const str=(v,max=180)=>typeof v==="string"&&v.length>0&&v.length<=max&&!/[\u0000-\u001f]/.test(v);
+const validTime=v=>typeof v==="string"&&Number.isFinite(Date.parse(v));
+const goal=v=>Number.isInteger(v)&&v>=0&&v<=30;
+const xg=v=>v===null||(typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=100);
+function validFacts(f,cutoff){
+ if(f===null)return true;
+ return f&&Array.isArray(f.recent)&&f.recent.length===5&&new Set(f.recent.map(x=>x.date)).size===5&&f.recent.every(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Date.parse(x.date)<Date.parse(cutoff.slice(0,10))&&str(x.opponent)&&["home","away"].includes(x.venue)&&goal(x.goals_for)&&goal(x.goals_against)&&x.outcome===(x.goals_for>x.goals_against?"V":x.goals_for<x.goals_against?"F":"O")&&xg(x.observed_xg_for)&&xg(x.observed_xg_against)&&(x.observed_xg_for===null)===(x.observed_xg_against===null))&&f.form_last5===f.recent.slice().reverse().map(x=>x.outcome).join("")&&f.points_last5===f.recent.reduce((n,x)=>n+(x.outcome==="V"?3:x.outcome==="O"?1:0),0)&&f.observed_xg_matches===f.recent.filter(x=>x.observed_xg_for!==null).length;
+}
+function validLineup(l){return l===null||(l&&["provider_confirmed","provider_predicted"].includes(l.status)&&Array.isArray(l.starters)&&l.starters.length===11&&l.starters.every(n=>str(n)));}
+function validReport(d,now=Date.now()){
+ if(d?.schema!=="v176-private-matchfacts-v1"||d.source!=="PitchAPI"||!Number.isInteger(d.draw_number)||d.draw_number<=0||!validTime(d.collected_at)||!validTime(d.reg_close_time)||!validTime(d.market_observed_at)||Date.parse(d.market_observed_at)>Date.parse(d.collected_at)||Date.parse(d.collected_at)>now||Date.parse(d.collected_at)>=Date.parse(d.reg_close_time)||!Array.isArray(d.matches)||d.matches.length!==13||new Set(d.matches.map(m=>m.number)).size!==13)return false;
+ return d.matches.every(m=>m&&Number.isInteger(m.number)&&m.number>=1&&m.number<=13&&str(m.home)&&str(m.away)&&m.home!==m.away&&validTime(m.kickoff)&&Date.parse(m.kickoff)>=Date.parse(d.reg_close_time)&&["home","away"].every(s=>validFacts(m[s+"_facts"],d.collected_at)&&validLineup(m[s+"_lineup"])));
+}
+function render(d){
+ const out=el("report");out.replaceChildren();if(!validReport(d))throw Error("invalid report");
+ report=d;const age=(Date.now()-Date.parse(d.collected_at))/60000,closed=Date.now()>=Date.parse(d.reg_close_time);
+ const sides=d.matches.flatMap(m=>["home","away"].map(s=>({facts:m[s+"_facts"],lineup:m[s+"_lineup"]})));
+ el("status").textContent="Omgång "+d.draw_number+" · hämtad "+date(d.collected_at)+" · spelstopp "+date(d.reg_close_time)+(closed?" · historisk rapport":age>60?" · observation äldre än 60 min":" · rapport inom 60 min");
+ text("p",sides.filter(s=>s.facts).length+"/26 lag med fem resultat · "+sides.filter(s=>s.facts?.observed_xg_matches===5).length+"/26 med observerad xG i fem matcher · "+sides.filter(s=>s.lineup?.status==="provider_confirmed").length+"/26 leverantörsbekräftade elvor · "+sides.filter(s=>s.lineup?.status==="provider_predicted").length+"/26 förväntade elvor.",out);
+ text("p","Skott-xG är observerad summa, inte bevis för fullständigt skottunderlag. Skador, avstängningar och expertunderlag är inte verifierade här. Ingen prognosändring.",out);
+ for(const m of d.matches.slice().sort((a,b)=>a.number-b.number)){
+  const a=document.createElement("article");out.append(a);text("h2",m.number+". "+m.home+" – "+m.away,a);text("small","Matchstart "+date(m.kickoff),a);
+  for(const s of ["home","away"]){
+   const f=m[s+"_facts"],l=m[s+"_lineup"],box=document.createElement("details");a.append(box);
+   text("summary",m[s]+(f?" · "+f.form_last5+" · "+f.points_last5+" p":" · lagform saknas"),box);
+   if(f){const table=document.createElement("table");box.append(table);const h=document.createElement("tr");table.append(h);for(const n of ["Datum","Motstånd","Mål","xG för / mot"])text("th",n,h);
+    for(const row of f.recent){const r=document.createElement("tr");table.append(r);for(const v of [row.date,row.opponent,row.goals_for+"–"+row.goals_against,row.observed_xg_for===null?"Saknas":row.observed_xg_for.toFixed(2)+" / "+row.observed_xg_against.toFixed(2)])text("td",v,r);}
+   }
+   text("h3",l?(l.status==="provider_confirmed"?"Leverantörsbekräftad startelva":"Förväntad startelva – ej bekräftad"):"Startelva saknas",box);
+   if(l)text("p",l.starters.join(", "),box);
+  }
+ }
+}
+async function init(){try{if(!window.isSecureContext||!crypto.subtle)throw Error("secure context");db=await database();pair=await transaction("readonly",s=>s.get("device"));await showKey();}catch{el("key-state").textContent="Säker lokal nyckellagring är inte tillgänglig. Ingen rapport öppnas.";}}
+el("generate").onclick=async()=>{el("generate").disabled=true;try{const p=await crypto.subtle.generateKey({name:"RSA-OAEP",modulusLength:3072,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},false,["encrypt","decrypt"]);if(p.privateKey.extractable)throw Error("key");await transaction("readwrite",s=>s.add(p,"device"));pair=p;await showKey();}catch{el("key-state").textContent="Nyckeln kunde inte sparas. Ingen rapport öppnas.";el("generate").disabled=false;}};
+el("forget").onclick=async()=>{if(!confirm("Radera lokal nyckel? Äldre krypterade rapporter kan därefter inte öppnas."))return;try{await transaction("readwrite",s=>s.delete("device"));pair=null;report=null;el("report").replaceChildren();el("file").value="";el("status").textContent="Lokal nyckel raderad.";await showKey();}catch{el("key-state").textContent="Rensning misslyckades; ingen radering bekräftad.";}};
+el("file").onchange=async()=>{report=null;el("report").replaceChildren();try{const file=el("file").files[0];if(!pair||!file||file.size>700000)throw Error("size");render(await openEnvelope(JSON.parse(await file.text()),pair));}catch{el("status").textContent="Rapporten kunde inte öppnas: fel enhet, skadad fil eller ogiltig rapport."; }};
+init();
+</script></body></html>
