@@ -101,6 +101,7 @@ def collect(base,snap,client,now,late):
     def common(m,f,side,at):
         return {"number":m["number"],"home":m["home"],"away":m["away"],"kickoff":m["kickoff"],"side":side,"team":m[side],"fixture_id":f["fixture_id"],"publisher":"API-Football","source_url":DOCS,"checked_at":at.isoformat(),"reported_at":at.isoformat(),"review_method":"provider_feed","timestamp_note":"Provider response observed at this time; original publication time not supplied."}
     for n,m in ms.items():
+        if datetime.now(timezone.utc)>=close:break
         fs=[f for f in candidates if key_team(f["home"]["name"])==key_team(m["home"]) and key_team(f["away"]["name"])==key_team(m["away"]) and instant(f["kickoff"])==instant(m["kickoff"])]
         if len(fs)!=1:errors.append({"number":n,"reason":"fixture_missing_or_ambiguous"});continue
         f=fs[0];fid=f["fixture_id"]
@@ -117,7 +118,7 @@ def collect(base,snap,client,now,late):
                         entry={**common(m,f,sides[0],at),"type":"absence","player":p["name"],"status":status,"reason":reason}
                         if valid_entry(entry,m,close,at,True):entries.append(entry)
             except (OSError,ValueError,KeyError,TypeError) as e:errors.append({"number":n,"reason":"injury_fetch_failed","class":type(e).__name__})
-        if late and instant(m["kickoff"])-now<=timedelta(minutes=90):
+        if late and timedelta(0)<instant(m["kickoff"])-datetime.now(timezone.utc)<=timedelta(minutes=90) and datetime.now(timezone.utc)<close:
             try:
                 rs=client.get("fixtures/lineups",{"fixture":fid})["response"];at=datetime.now(timezone.utc)
                 for side in ("home","away"):
@@ -129,6 +130,22 @@ def collect(base,snap,client,now,late):
             except (OSError,ValueError,KeyError,TypeError) as e:errors.append({"number":n,"reason":"lineup_fetch_failed","class":type(e).__name__})
         if datetime.now(timezone.utc)>=close:break
     return {"schema":SCHEMA,"draw_number":base["draw_number"],"reg_close_time":base["reg_close_time"],"publication_reviewed":True,"status":"provider_review","entries":entries,"errors":errors,"calls":client.calls}
+
+def collection_phase(now,close):
+    """Two bounded matchday opportunities, aligned with the half-hour scheduler.
+
+    A missed cron slot must not turn a whole matchday into no team-news attempt.
+    The late opportunity remains separate from morning and stops before cutoff.
+    Actual lineups are requested only within 90 minutes of each kickoff.
+    """
+    if now.date()!=close.date() or now>=close:
+        return None
+    remaining=close-now
+    if timedelta(minutes=2)<=remaining<=timedelta(minutes=45):
+        return "late"
+    if timedelta(minutes=45)<remaining<=timedelta(hours=12):
+        return "morning"
+    return None
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--outdir",default="data");ap.add_argument("--check-config",action="store_true");a=ap.parse_args()
@@ -143,7 +160,7 @@ def main():
     if not base:return
     path=data/"v34"/"provider"/f'{snap["draw_number"]}.json'
     old=read(path) or {}
-    phase="late" if timedelta(minutes=3)<=close-now<=timedelta(minutes=20) else "morning" if timedelta(hours=2)<=close-now<=timedelta(hours=8) else None
+    phase=collection_phase(now,close)
     if not phase or phase in old.get("attempted_phases",[]):return
     if not key or not rights:
         print("V34: provider inactive, manual input remains available");return
