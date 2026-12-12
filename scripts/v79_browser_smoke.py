@@ -5,8 +5,17 @@ from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
 import json
+import shutil
+import subprocess
+import os
+import tempfile
 
 root=Path(".site").resolve()
+# V177: copy the private viewer only into the local smoke-test build, not Pages.
+private_viewer=Path("privat-rapport.html")
+if private_viewer.is_file():
+    shutil.copy2(private_viewer,root/"_v177-test.html")
+    subprocess.run(["node","scripts/v177_seal.mjs","--selftest"],check=True)
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(root)))
 thread=Thread(target=server.serve_forever,daemon=True);thread.start()
 url=f"http://127.0.0.1:{server.server_port}"
@@ -116,7 +125,33 @@ try:
             fit()
             assert not errors,errors
             print(f"V85 {engine.name} {width}x{height}: title geometry, navigation and width OK")
+            if private_viewer.is_file() and engine.name=="webkit" and width==390:
+                page.goto(url+"/_v177-test.html")
+                page.wait_for_function("!document.getElementById('generate').disabled")
+                page.locator("#generate").click()
+                page.wait_for_function("document.getElementById('public-key').value.length>100",timeout=60000)
+                public=page.locator("#public-key").input_value()
+                assert page.evaluate("pair.privateKey.extractable===false")
+                sample={"schema":"v176-private-matchfacts-v1","source":"PitchAPI","draw_number":99999,"market_observed_at":"2020-01-01T10:00:00Z","collected_at":"2020-01-01T10:01:00Z","reg_close_time":"2020-01-01T11:00:00Z","matches":[{"number":i,"home":f"Example H{i}","away":f"Example A{i}","kickoff":"2020-01-01T12:00:00Z","home_facts":None,"away_facts":None,"home_lineup":None,"away_lineup":None} for i in range(1,14)]}
+                with tempfile.TemporaryDirectory() as tmp:
+                    target=Path(tmp)/"v177-private-envelope.json"
+                    subprocess.run(["node","scripts/v177_seal.mjs","--seal",str(target)],input=json.dumps(sample).encode(),env={**os.environ,"RECIPIENT_PUBLIC_KEY":public},check=True)
+                    envelope=json.loads(target.read_text())
+                    assert "Example H1" not in target.read_text()
+                    page.reload()
+                    page.wait_for_function("document.getElementById('public-key').value.length>100")
+                    assert page.locator("#public-key").input_value()==public
+                    page.locator("#file").set_input_files(str(target))
+                    page.wait_for_function("document.querySelectorAll('#report article').length===13")
+                    assert "historisk rapport" in page.locator("#status").inner_text()
+                    assert page.evaluate("""async e=>{try{await openEnvelope({...e,recipient_sha256:'wrong'},pair);return false;}catch{return true;}}""",envelope)
+                    assert page.evaluate("""async e=>{try{const bytes=unb64(e.ciphertext,500016);bytes[0]^=1;await openEnvelope({...e,ciphertext:b64(bytes)},pair);return false;}catch{return true;}}""",envelope)
+                    fit()
+                    assert not errors,errors
+                print("V177 real WebKit synthetic sealed file, local key reload and tamper rejection: OK")
             page.close()
             browser.close()
 finally:
     server.shutdown()
+    if private_viewer.is_file():
+        (root/"_v177-test.html").unlink(missing_ok=True)
