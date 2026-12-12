@@ -80,7 +80,7 @@ def due(old,phase,now):
     current=[a for a in attempts if a["phase"]==phase]
     if not current:return True
     # One extra attempt after an hour only when previous coverage was not full.
-    return len(current)<2 and current[-1].get("status")!="reviewed_all"
+    return len(current)<2 and (current[-1].get("status")!="reviewed_all" or current[-1].get("positive_positions",0)<13 or current[-1].get("observations",0)<200)
 
 def run(data,clock=lambda:datetime.now(timezone.utc),client_factory=lambda:Client(PER_ATTEMPT)):
     now=clock()
@@ -118,7 +118,9 @@ def run(data,clock=lambda:datetime.now(timezone.utc),client_factory=lambda:Clien
     except (OSError,ValueError,TypeError,KeyError,AttributeError,OverflowError):
         state["status"]="provider_error"
         state["errors"]=[{"reason":"unverified catalog or request"}]
-    attempt.update(status=state["status"],completed_at=clock().isoformat(),requests=client.calls)
+    attempt.update(status=state["status"],completed_at=clock().isoformat(),requests=client.calls,
+                   positive_positions=sum(r["observations"]>0 for r in state["matches"]),
+                   observations=sum(r["observations"] for r in state["matches"]))
     state["latest_attempt_finished_at"]=attempt["completed_at"]
     write_json(path,state)
     return state
