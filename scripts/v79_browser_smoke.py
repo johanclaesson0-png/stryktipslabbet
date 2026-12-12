@@ -1,10 +1,11 @@
-"""V79 browser smoke test on actual static Pages build, no external traffic."""
+"""V79 local smoke test; V169 opt-in, read-only WebKit source acceptance on its PR."""
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from functools import partial
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
 import json
+import os
 
 root=Path(".site").resolve()
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(root)))
@@ -24,6 +25,33 @@ try:
             page.wait_for_function("document.getElementById('live-drift').dataset.state")
             page.wait_for_function("document.getElementById('source-check-summary').dataset.state")
             assert page.locator("#private-form-status").inner_text()=="Avstängd – ingen extern hämtning."
+            # Single direct-source acceptance probe for the V169 PR; normal CI
+            # remains offline. Never retain or publish the external results.
+            if engine.name=="webkit" and width==390 and (os.getenv("GITHUB_HEAD_REF")=="v173-private-matchfacts" or os.getenv("V169_REAL_SOURCE_CHECK")=="1"):
+                source=page.evaluate("PRIVATE_FORM_SOURCE")
+                requests=[]
+                def direct(route):
+                    requests.append(route.request.url)
+                    route.continue_()
+                page.route(source,direct)
+                assert not requests
+                page.locator("#private-form-toggle").click()
+                page.wait_for_function("document.getElementById('private-form-status').textContent.includes('Källa hämtad') || document.getElementById('private-form-status').textContent.includes('misslyckades')",timeout=100000)
+                assert "Källa hämtad" in page.locator("#private-form-status").inner_text(),page.locator("#private-form-status").inner_text()
+                assert len(requests)==1,requests
+                assert page.evaluate("""() => {
+                    const state=JSON.parse(localStorage.getItem(PRIVATE_FORM_KEY));
+                    return state.enabled===true && privateFormValid(state.doc,Date.now()) &&
+                        Object.keys(state.doc.teams).length===92 && !('raw' in state.doc);
+                }""")
+                print("V169 real WebKit read-only:",page.locator("#private-form-status").inner_text(),flush=True)
+                page.reload()
+                page.wait_for_function("document.getElementById('private-form-status').textContent.includes('Källa hämtad')")
+                assert len(requests)==1,"Unexpected repeat request within 24h"
+                page.locator("#private-form-toggle").click()
+                assert page.locator("#private-form-status").inner_text()=="Avstängd – ingen extern hämtning."
+                assert page.evaluate("localStorage.getItem(PRIVATE_FORM_KEY)===null")
+                page.unroute(source,direct)
             assert page.evaluate("""() => {
                 const cutoff="2026-12-11",now=Date.parse(cutoff+"T12:00:00Z");
                 let lines=[PRIVATE_FORM_HEADER];
@@ -40,6 +68,54 @@ try:
                 if(privateFormCoverage(s,doc,now)?.count!==26||!privateFormCoverage(s,doc,now+86400000)?.stale)return false;
                 let rejected=false;try{privateFormParse([...lines,lines[1]].join("\\n"),cutoff);}catch{rejected=true;}
                 return rejected&&privateTeamKey("West Ham")===privateTeamKey("West Ham United")&&privateTeamKey("Bristol City")!==privateTeamKey("Bristol Rovers")&&privateFormCoverage({...s,matches:Array(13).fill(s.matches[0])},doc,now)===null;
+            }""")
+            assert page.locator("#private-cup-status").inner_text()=="Avstängd – ingen extern hämtning."
+            assert page.evaluate("""() => {
+                const cutoff="2026-12-12",now=Date.parse(cutoff+"T12:00:00Z");
+                const a="2026-12-10,2026/2027,Café,A,1-0,1,0,,,,FA Cup,Round 1,,,,H";
+                const b="2026-12-01,2026/2027,Café,B,1-1,1,1,,,,EFL Cup,Round 2,,,,D";
+                const future="2026-12-12,2026/2027,Café,C,1-0,1,0,,,,FA Cup,Round 1,,,,H";
+                const d=privateCupParse([PRIVATE_CUP_HEADER,a,b,future].join("\\n"),cutoff);
+                d.fetched_at=new Date(now).toISOString();
+                let duplicate=false;
+                try{privateCupParse([PRIVATE_CUP_HEADER,a,a].join("\\n"),cutoff);}catch{duplicate=true;}
+                return duplicate&&privateCupValid(d,now)&&d.rows===2&&d.teams.cafe.n7===1&&d.teams.cafe.n14===2&&d.teams.cafe.last==="2026-12-10"&&!d.teams.c;
+            }""")
+            if engine.name=="webkit" and width==390 and os.getenv("GITHUB_HEAD_REF")=="v173-private-matchfacts":
+                source=page.evaluate("PRIVATE_CUP_SOURCE")
+                requests=[]
+                def direct_cup(route):
+                    requests.append(route.request.url)
+                    route.continue_()
+                page.route(source,direct_cup)
+                page.locator("#private-cup-toggle").click()
+                page.wait_for_function("document.getElementById('private-cup-status').textContent.includes('Källa hämtad') || document.getElementById('private-cup-status').textContent.includes('misslyckades')",timeout=100000)
+                assert "Källa hämtad" in page.locator("#private-cup-status").inner_text(),page.locator("#private-cup-status").inner_text()
+                assert len(requests)==1,requests
+                assert page.evaluate("""() => {
+                    const state=JSON.parse(localStorage.getItem(PRIVATE_CUP_KEY));
+                    return state.enabled===true && privateCupValid(state.doc,Date.now()) && !('raw' in state.doc);
+                }""")
+                print("V173 real WebKit cup research:",page.locator("#private-cup-status").inner_text(),flush=True)
+                page.reload()
+                page.wait_for_function("document.getElementById('private-cup-status').textContent.includes('Källa hämtad')")
+                assert len(requests)==1
+                page.locator("#private-cup-toggle").click()
+                assert page.locator("#private-cup-status").inner_text()=="Avstängd – ingen extern hämtning."
+                assert page.evaluate("localStorage.getItem(PRIVATE_CUP_KEY)===null")
+                page.unroute(source,direct_cup)
+            assert page.evaluate("""async () => {
+                const encoder=new TextEncoder(),header=PRIVATE_FORM_HEADER;
+                const current="2026-12-01,2026/2027,Café,A,1-0,1,0,League,1,H,0";
+                const old="2025-12-01,2025/2026,B,C,0-0,0,0,League,1,D,0";
+                const current2="2026-12-02,2026/2027,D,E,1-1,1,1,League,2,D,0";
+                const bytes=encoder.encode("\\uFEFF"+header+"\\r\\n"+old+"\\r\\n"+current+"\\r\\n"+current2);
+                const stream=new ReadableStream({start(c){for(let i=0;i<bytes.length;i+=7)c.enqueue(bytes.slice(i,i+7));c.close();}});
+                const filtered=await privateFormReadStream(new Response(stream),"2026/2027");
+                if(filtered!==[header,current,current2].join("\\n"))return false;
+                let invalid=false;
+                try{await privateFormReadStream(new Response("wrong header\\n"+current),"2026/2027");}catch{invalid=true;}
+                return invalid;
             }""")
             assert page.evaluate("""() => {
                 const now=Date.parse('2026-12-10T12:00:00Z'),obs=new Date(now-10*60000).toISOString(),close=new Date(now+48*3600000).toISOString(),made=new Date(now-60000).toISOString();
