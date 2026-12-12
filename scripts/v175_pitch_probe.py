@@ -107,25 +107,61 @@ def recent_results(doc,fixture,team_id,season,now):
     found.sort(key=lambda t:t[0],reverse=True)
     return found[:5] if len(found)>=5 and 0<(cutoff-found[0][0].date()).days<=21 else []
 
-def has_xg(doc,fixture):
+def shot_totals(doc,fixture):
     """Presence of valid shot xG on both sides, not proof of full event capture."""
-    if doc.get("match_id")!=fixture["id"]:return False
+    if doc.get("match_id")!=fixture["id"]:return None
     try:
         h,a=teams(fixture);allowed={h[0],a[0]}
         periods=doc["periods"]
-        if not isinstance(periods,list) or not periods:return False
-        ids=set();observed=set();period_names=set()
+        if not isinstance(periods,list) or not periods:return None
+        ids=set();observed=set();period_names=set();totals={tid:0.0 for tid in allowed}
         for p in periods:
             name=p["period"]
-            if name not in ("FirstHalf","SecondHalf") or name in period_names:return False
+            if name not in ("FirstHalf","SecondHalf") or name in period_names:return None
             period_names.add(name)
-            if not isinstance(p["shots"],list):return False
+            if not isinstance(p["shots"],list):return None
             for shot in p["shots"]:
                 sid=shot["id"];tid=shot["team_id"];x=shot["expected_goals"]
-                if not ident(sid,"s") or sid in ids or tid not in allowed or type(x) not in (int,float) or not math.isfinite(x) or not 0<=x<=1:return False
-                ids.add(sid);observed.add(tid)
-        return observed==allowed and period_names=={"FirstHalf","SecondHalf"}
-    except (KeyError,TypeError,ValueError,AttributeError):return False
+                if not ident(sid,"s") or sid in ids or tid not in allowed or type(x) not in (int,float) or not math.isfinite(x) or not 0<=x<=1:return None
+                ids.add(sid);observed.add(tid);totals[tid]+=x
+        return totals if observed==allowed and period_names=={"FirstHalf","SecondHalf"} else None
+    except (KeyError,TypeError,ValueError,AttributeError):return None
+
+def has_xg(doc,fixture):
+    return shot_totals(doc,fixture) is not None
+
+def private_team_facts(recent,tid,shots):
+    """Five dated results and sums of *observed* shot xG; never impute missing data."""
+    if len(recent)!=5:return None
+    facts=[]
+    for at,f in recent:
+        h,a=teams(f)
+        if tid not in (h[0],a[0]):raise ValueError("team mismatch")
+        home=tid==h[0];opponent=a if home else h
+        gf,ga=(f["score_home"],f["score_away"]) if home else (f["score_away"],f["score_home"])
+        totals=shots.get(f["id"])
+        facts.append({"date":at.date().isoformat(),"venue":"home" if home else "away",
+                      "opponent":opponent[1],"goals_for":gf,"goals_against":ga,
+                      "outcome":"V" if gf>ga else "F" if gf<ga else "O",
+                      "observed_xg_for":round(totals[tid],3) if totals is not None else None,
+                      "observed_xg_against":round(totals[opponent[0]],3) if totals is not None else None})
+    return {"recent":facts,"form_last5":"".join(f["outcome"] for f in reversed(facts)),
+            "points_last5":sum(3 if f["outcome"]=="V" else 1 if f["outcome"]=="O" else 0 for f in facts),
+            "observed_xg_matches":sum(f["observed_xg_for"] is not None for f in facts)}
+
+def private_lineup(doc,fixture,side):
+    try:
+        if doc.get("match_id")!=fixture["id"] or teams(doc)!=teams(fixture):return None
+        row=doc[side];confirmed=row.get("confirmed");players=row["starters"]
+        if type(confirmed) is not bool or not isinstance(players,list) or len(players)!=11:return None
+        ids=[p.get("player_id") for p in players];names=[p.get("name") for p in players]
+        if not all(ident(i,"p") for i in ids) or len(set(ids))!=11:return None
+        if not all(isinstance(n,str) and 0<len(n.strip())<=180 and not any(ord(ch)<32 for ch in n) for n in names):return None
+        label=row.get("lineup_type")
+        return {"status":"provider_confirmed" if confirmed else "provider_predicted",
+                "prediction_type":label[:100] if not confirmed and isinstance(label,str) else None,
+                "starters":[n.strip() for n in names]}
+    except (KeyError,TypeError,ValueError,AttributeError):return None
 
 def lineups(doc,fixture):
     try:
@@ -140,11 +176,11 @@ def lineups(doc,fixture):
         return tuple(counts)
     except (KeyError,TypeError,ValueError,AttributeError):return (0,0)
 
-def probe(snap,client,now,clock=lambda:datetime.now(timezone.utc)):
+def probe(snap,client,now,clock=lambda:datetime.now(timezone.utc),private_rows=None):
     if not valid_snapshot(snap,now):raise ValueError("invalid official coupon")
     close=as_time(snap["reg_close_time"])
     if not now<close or now-as_time(snap["observed_at_utc"])>timedelta(minutes=60):raise ValueError("stale or closed official coupon")
-    # No provider data is returned by this function, even on partial success.
+    # Default result is aggregate only. Explicit local-only caller can supply a private list.
     result={"schema":SCHEMA,"status":"observed_partial","draw_number":snap["draw_number"],
             "checked_at":now.isoformat(),"matched_fixtures":0,"form_teams":0,
             "xg_teams_five_games":0,"confirmed_lineup_teams":0,"predicted_lineup_teams":0,
@@ -162,6 +198,12 @@ def probe(snap,client,now,clock=lambda:datetime.now(timezone.utc)):
             return {}
     days={d:get("date/"+d,{"status":"upcoming"}) for d in sorted(dates)}
     archives={};shots={};used=set()
+    private_by_number={}
+    if private_rows is not None:
+        if private_rows:raise ValueError("private sink must be empty")
+        for m in snap["matches"]:
+            row={"number":m["number"],"home":m["home"],"away":m["away"],"kickoff":m["match_start"],"home_facts":None,"away_facts":None,"home_lineup":None,"away_lineup":None}
+            private_rows.append(row);private_by_number[m["number"]]=row
     for m in snap["matches"]:
         if clock()>=close:break
         d=as_time(m["match_start"]).date().isoformat();doc=days[d];items=doc.get("matches",[])
@@ -171,19 +213,22 @@ def probe(snap,client,now,clock=lambda:datetime.now(timezone.utc)):
         used.add(fixture["id"]);result["matched_fixtures"]+=1
         l=fixture["league"]["id"]
         if l not in archives:archives[l]=get("leagues/"+l+"/matches",{"season":season,"status":"played"})
-        for tid,name in teams(fixture):
+        for side,(tid,name) in zip(("home","away"),teams(fixture)):
             try:recent=recent_results(archives[l],fixture,tid,season,now)
             except (ValueError,KeyError,TypeError,AttributeError):result["errors"]+=1;continue
             if not recent:continue
             result["form_teams"]+=1
             for _,f in recent:
                 mid=f["id"]
-                if mid not in shots:shots[mid]=has_xg(get("matches/"+mid+"/shots"),f)
-            if all(shots[f["id"]] for _,f in recent):result["xg_teams_five_games"]+=1
+                if mid not in shots:shots[mid]=shot_totals(get("matches/"+mid+"/shots"),f)
+            if all(shots[f["id"]] is not None for _,f in recent):result["xg_teams_five_games"]+=1
+            if private_rows is not None:private_by_number[m["number"]][side+"_facts"]=private_team_facts(recent,tid,shots)
         doc=get("matches/"+fixture["id"]+"/lineups")
         if clock()<close:
             confirmed,predicted=lineups(doc,fixture)
             result["confirmed_lineup_teams"]+=confirmed;result["predicted_lineup_teams"]+=predicted
+            if private_rows is not None:
+                for side in ("home","away"):private_by_number[m["number"]][side+"_lineup"]=private_lineup(doc,fixture,side)
     if client.blocked:result["status"]="authorization_or_quota_blocked"
     elif not result["matched_fixtures"]:result["status"]="no_verified_matches"
     result["calls"]=client.calls
