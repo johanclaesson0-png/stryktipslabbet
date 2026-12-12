@@ -111,6 +111,21 @@ def build(data,public,snap,source,op,now):
         if len(experts)==1:
             e=experts[0]
             rows["experts"]=row("experts","missing" if e.get("state")=="missing" else "partial",checked=h["generated_at"],detail=str(e.get("detail",""))+" Ingen separat lyckad hämtning styrkt här.")
+    from scripts.v178_expert_measurements import SCHEMA as EXPERT_SCHEMA, SOURCE as EXPERT_SOURCE
+    d=read(Path(data)/"v178"/"experts"/f'{snap["draw_number"]}.json')
+    if d.get("schema")==EXPERT_SCHEMA and d.get("draw_number")==snap["draw_number"] and timestamp(d.get("reg_close_time"))==close and d.get("source_terms")==EXPERT_SOURCE:
+        records=d.get("matches",[])
+        # Revalidate measurement clocks and counts before reporting coverage.
+        if isinstance(records,list) and len(records)<=13 and all(isinstance(r,dict) and type(r.get("number")) is int and 1<=r["number"]<=13 and clock(r.get("checked_at"),now) and timestamp(r["checked_at"])<close and type(r.get("observations")) is int and r["observations"]>=0 and isinstance(r.get("counts"),dict) and set(r["counts"])=={"1","X","2"} and all(type(v) is int and v>=0 for v in r["counts"].values()) and sum(r["counts"].values())==r["observations"] for r in records) and len({r["number"] for r in records})==len(records):
+            fresh=[r for r in records if now-timestamp(r["checked_at"])<=timedelta(hours=3)]
+            positive=[r for r in fresh if r["observations"]>0]
+            current=sum(r["observations"] for r in positive)
+            old=sum(r["observations"] for r in records)
+            state="partial" if positive else "stale" if old else "missing"
+            if d.get("status") in ("access_blocked","provider_error") and not positive:state="error"
+            rows["experts"]=row("experts",state,len(positive),13,clock(d.get("last_success_at"),now),checked,
+                f"Forecast Record: {current} aktuella arkiverade resultatobservationer över {len(positive)}/13 matcher. Senast kända totalt {old}. {len(fresh)} matchkällor kontrollerade inom tre timmar. Ingen individuell tipsåtergivning, oberoende originalgranskning eller modellpåverkan. Källa: forecastrecord.com/api/.",
+                unit="matcher",attempt="ok" if d.get("status")=="reviewed_all" else "failed" if d.get("status") in ("access_blocked","provider_error") else "started" if d.get("status")=="attempt_started" else "checked",attempted_at=clock(d.get("latest_attempt_at"),now))
     return {"schema":"v158-source-checklist-v1","status":"current_check","rows":list(rows.values()),
             "all_complete":all(r["state"]=="complete" for r in rows.values()),
             "warning":"Komplett betyder endast verifierad täckning enligt angiven kontroll. Forskningskällor och okända områden kan aldrig räknas som kompletta."}
