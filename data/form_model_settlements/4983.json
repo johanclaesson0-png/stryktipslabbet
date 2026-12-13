@@ -1,0 +1,84 @@
+{
+  "schema": "stryktipslabbet-form-model-settlement-v1",
+  "model_version": "form-overlay-preregistered-2026-11-13-v14",
+  "draw_number": 4983,
+  "source_observed_at_utc": "2026-12-12T11:30:40.686050+00:00",
+  "report_created_at_utc": "2026-12-12T11:30:42.373191+00:00",
+  "form_sha256": "4c25806664551afe4fa9da0443ecf1c7e3c306d995037a5e22320eb2a5761cea",
+  "source_snapshot_sha256": "5103e4f7052370f119a564312c6b24200607730ac8fee3ac85084d63aaf27b32",
+  "official_result_sha256": "1ff294a68a5d69e47abf79b258bd4bfaaf3f8732a66253225ada7f4220a2888b",
+  "outcome": "XX2221X211X11",
+  "payouts": {
+    "13": 312207.0,
+    "12": 3890.0,
+    "11": 232.0,
+    "10": 60.0
+  },
+  "n": 13,
+  "forecast_scores": {
+    "market_brier_sum": 8.18556706,
+    "form_brier_sum": 8.10653117,
+    "market_log_loss_sum": 13.44554873,
+    "form_log_loss_sum": 13.33467949,
+    "market_top_correct": 7,
+    "form_top_correct": 7
+  },
+  "budgets": [
+    {
+      "budget_limit": 100,
+      "market_system": {
+        "cost": 96,
+        "covered_matches": 8,
+        "row_counts": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0
+        },
+        "paid": 0.0,
+        "net": -96.0
+      },
+      "form_system": {
+        "cost": 96,
+        "covered_matches": 8,
+        "row_counts": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0
+        },
+        "paid": 0.0,
+        "net": -96.0
+      }
+    },
+    {
+      "budget_limit": 1800,
+      "market_system": {
+        "cost": 1458,
+        "covered_matches": 10,
+        "row_counts": {
+          "10": 1,
+          "11": 0,
+          "12": 0,
+          "13": 0
+        },
+        "paid": 60.0,
+        "net": -1398.0
+      },
+      "form_system": {
+        "cost": 1458,
+        "covered_matches": 10,
+        "row_counts": {
+          "10": 1,
+          "11": 0,
+          "12": 0,
+          "13": 0
+        },
+        "paid": 60.0,
+        "net": -1398.0
+      }
+    }
+  ],
+  "hypothetical": true,
+  "caution": "Ej uppdelat på lottade matcher; modellens prognosfördel ej säkerställd."
+}
