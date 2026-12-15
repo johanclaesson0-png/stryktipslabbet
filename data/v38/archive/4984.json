@@ -1,0 +1,1525 @@
+{
+  "schema": "v38-v39-review-v1",
+  "rules": "v39-descriptive-2026-12-05-v1",
+  "draw_number": 4984,
+  "source_snapshot_sha256": "44af15938e87577a3345fa9ba4ac8f53d63611a17439605ab5a0613f85c9f752",
+  "observed_at": "2026-12-15T05:41:36.994216+00:00",
+  "reg_close_time": "2026-12-19T14:59:00+00:00",
+  "generated_at": "2026-12-15T05:42:12.935207+00:00",
+  "mode": "prospective",
+  "matches": [
+    {
+      "number": 1,
+      "home": "Liverpool",
+      "away": "Tottenham",
+      "market_p": [
+        0.498680133,
+        0.247446345,
+        0.253873522
+      ],
+      "favorite": "1",
+      "market_miss_probability": 0.501319867,
+      "market_draw_probability": 0.247446345,
+      "crowd_edge_pp": 2.13,
+      "flags": [],
+      "gaps": [
+        "Lagstatistik ej komplett",
+        "Inbördes möten saknas eller inga hittade",
+        "Aktuell tabell ej verifierad",
+        "Motståndsstyrka otillräcklig",
+        "Expertunderlag otillräckligt",
+        "Truppstatus delvis eller okänd",
+        "Startelvor ej tillgängliga",
+        "xG/xGA ej verifierat i denna version",
+        "Verifierad oddsrörelse saknas",
+        "Inbördes möten ej verifierade eller inga hittade",
+        "Liverpool: fryst form saknas eller är för gammal",
+        "Tottenham: fryst form saknas eller är för gammal"
+      ],
+      "roles": [
+        {
+          "role": "Datagranskare",
+          "source": "V36",
+          "observations": [
+            "Lagstatistik ej komplett",
+            "Inbördes möten saknas eller inga hittade",
+            "Aktuell tabell ej verifierad",
+            "Motståndsstyrka otillräcklig",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Inbördes möten ej verifierade eller inga hittade",
+            "Liverpool: fryst form saknas eller är för gammal",
+            "Tottenham: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Marknadsanalytiker",
+          "source": "analysis + market_moves",
+          "observations": [
+            "Favorittecken 1: 49.9%; streckavvikelse +2.1 pp"
+          ]
+        },
+        {
+          "role": "Statistiker",
+          "source": "match_insights",
+          "observations": [
+            "Liverpool: otillräcklig eller gammal form; ingen formbaserad riskjustering",
+            "Tottenham: otillräcklig eller gammal form; ingen formbaserad riskjustering"
+          ]
+        },
+        {
+          "role": "Historiker",
+          "source": "match_insights",
+          "observations": [
+            "Otillräckligt verifierat underlag"
+          ]
+        },
+        {
+          "role": "Fotbollsanalytiker",
+          "source": "V34",
+          "observations": [
+            "Liverpool: 0 frånvarorapporter; startelva okänd",
+            "Tottenham: 0 frånvarorapporter; startelva okänd"
+          ]
+        },
+        {
+          "role": "Expertgranskare",
+          "source": "V33",
+          "observations": [
+            "0 publicistgrupper; experimentellt underlag"
+          ]
+        },
+        {
+          "role": "Skrällgranskare",
+          "source": "analysis + match_insights + market_moves",
+          "observations": [
+            "Otillräckligt verifierat underlag"
+          ]
+        },
+        {
+          "role": "Kritiker",
+          "source": "review",
+          "observations": [
+            "Streckavvikelse är inte en kalibrerad skrällrisk.",
+            "Gemensamma datakällor räknas inte som oberoende bevis.",
+            "Saknat underlag är inte en signal om att favoriten förlorar.",
+            "Lagstatistik ej komplett",
+            "Inbördes möten saknas eller inga hittade",
+            "Aktuell tabell ej verifierad",
+            "Motståndsstyrka otillräcklig",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Inbördes möten ej verifierade eller inga hittade",
+            "Liverpool: fryst form saknas eller är för gammal",
+            "Tottenham: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Huvudanalytiker",
+          "source": "review",
+          "observations": [
+            "0 beskrivande indikatorer; 12 rapporterade luckor. Ingen automatisk sannolikhetsändring."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "home": "Manchester City",
+      "away": "Hull",
+      "market_p": [
+        0.794523897,
+        0.130301919,
+        0.075174184
+      ],
+      "favorite": "1",
+      "market_miss_probability": 0.205476103,
+      "market_draw_probability": 0.130301919,
+      "crowd_edge_pp": -28.45,
+      "flags": [],
+      "gaps": [
+        "Lagstatistik ej komplett",
+        "Inbördes möten saknas eller inga hittade",
+        "Expertunderlag otillräckligt",
+        "Truppstatus delvis eller okänd",
+        "Startelvor ej tillgängliga",
+        "xG/xGA ej verifierat i denna version",
+        "Verifierad oddsrörelse saknas",
+        "Inbördes möten ej verifierade eller inga hittade",
+        "Manchester City: fryst form saknas eller är för gammal",
+        "Hull: fryst form saknas eller är för gammal"
+      ],
+      "roles": [
+        {
+          "role": "Datagranskare",
+          "source": "V36",
+          "observations": [
+            "Lagstatistik ej komplett",
+            "Inbördes möten saknas eller inga hittade",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Inbördes möten ej verifierade eller inga hittade",
+            "Manchester City: fryst form saknas eller är för gammal",
+            "Hull: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Marknadsanalytiker",
+          "source": "analysis + market_moves",
+          "observations": [
+            "Favorittecken 1: 79.5%; streckavvikelse -28.5 pp"
+          ]
+        },
+        {
+          "role": "Statistiker",
+          "source": "match_insights",
+          "observations": [
+            "Manchester City: otillräcklig eller gammal form; ingen formbaserad riskjustering",
+            "Hull: otillräcklig eller gammal form; ingen formbaserad riskjustering"
+          ]
+        },
+        {
+          "role": "Historiker",
+          "source": "match_insights",
+          "observations": [
+            "Otillräckligt verifierat underlag"
+          ]
+        },
+        {
+          "role": "Fotbollsanalytiker",
+          "source": "V34",
+          "observations": [
+            "Manchester City: 0 frånvarorapporter; startelva okänd",
+            "Hull: 0 frånvarorapporter; startelva okänd"
+          ]
+        },
+        {
+          "role": "Expertgranskare",
+          "source": "V33",
+          "observations": [
+            "0 publicistgrupper; experimentellt underlag"
+          ]
+        },
+        {
+          "role": "Skrällgranskare",
+          "source": "analysis + match_insights + market_moves",
+          "observations": [
+            "Otillräckligt verifierat underlag"
+          ]
+        },
+        {
+          "role": "Kritiker",
+          "source": "review",
+          "observations": [
+            "Streckavvikelse är inte en kalibrerad skrällrisk.",
+            "Gemensamma datakällor räknas inte som oberoende bevis.",
+            "Saknat underlag är inte en signal om att favoriten förlorar.",
+            "Lagstatistik ej komplett",
+            "Inbördes möten saknas eller inga hittade",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Inbördes möten ej verifierade eller inga hittade",
+            "Manchester City: fryst form saknas eller är för gammal",
+            "Hull: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Huvudanalytiker",
+          "source": "review",
+          "observations": [
+            "0 beskrivande indikatorer; 10 rapporterade luckor. Ingen automatisk sannolikhetsändring."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "home": "Leeds",
+      "away": "Fulham",
+      "market_p": [
+        0.533134328,
+        0.258149254,
+        0.208716418
+      ],
+      "favorite": "1",
+      "market_miss_probability": 0.466865672,
+      "market_draw_probability": 0.258149254,
+      "crowd_edge_pp": -6.31,
+      "flags": [
+        {
+          "code": "favorite_miss_ge40",
+          "source": "analysis",
+          "detail": "Minst 40 % marknadsrisk för utebliven favoritseger"
+        }
+      ],
+      "gaps": [
+        "Lagstatistik ej komplett",
+        "Expertunderlag otillräckligt",
+        "Truppstatus delvis eller okänd",
+        "Startelvor ej tillgängliga",
+        "xG/xGA ej verifierat i denna version",
+        "Verifierad oddsrörelse saknas",
+        "Leeds: fryst form saknas eller är för gammal",
+        "Fulham: fryst form saknas eller är för gammal"
+      ],
+      "roles": [
+        {
+          "role": "Datagranskare",
+          "source": "V36",
+          "observations": [
+            "Lagstatistik ej komplett",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Leeds: fryst form saknas eller är för gammal",
+            "Fulham: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Marknadsanalytiker",
+          "source": "analysis + market_moves",
+          "observations": [
+            "Favorittecken 1: 53.3%; streckavvikelse -6.3 pp"
+          ]
+        },
+        {
+          "role": "Statistiker",
+          "source": "match_insights",
+          "observations": [
+            "Leeds: otillräcklig eller gammal form; ingen formbaserad riskjustering",
+            "Fulham: otillräcklig eller gammal form; ingen formbaserad riskjustering"
+          ]
+        },
+        {
+          "role": "Historiker",
+          "source": "match_insights",
+          "observations": [
+            "Favoriten utan seger i 3/4 registrerade inbördes möten"
+          ]
+        },
+        {
+          "role": "Fotbollsanalytiker",
+          "source": "V34",
+          "observations": [
+            "Leeds: 0 frånvarorapporter; startelva okänd",
+            "Fulham: 0 frånvarorapporter; startelva okänd"
+          ]
+        },
+        {
+          "role": "Expertgranskare",
+          "source": "V33",
+          "observations": [
+            "0 publicistgrupper; experimentellt underlag"
+          ]
+        },
+        {
+          "role": "Skrällgranskare",
+          "source": "analysis + match_insights + market_moves",
+          "observations": [
+            "favorite_miss_ge40: Minst 40 % marknadsrisk för utebliven favoritseger"
+          ]
+        },
+        {
+          "role": "Kritiker",
+          "source": "review",
+          "observations": [
+            "Streckavvikelse är inte en kalibrerad skrällrisk.",
+            "Gemensamma datakällor räknas inte som oberoende bevis.",
+            "Saknat underlag är inte en signal om att favoriten förlorar.",
+            "Lagstatistik ej komplett",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Leeds: fryst form saknas eller är för gammal",
+            "Fulham: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Huvudanalytiker",
+          "source": "review",
+          "observations": [
+            "1 beskrivande indikatorer; 8 rapporterade luckor. Ingen automatisk sannolikhetsändring."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "home": "Bournemouth",
+      "away": "Coventry",
+      "market_p": [
+        0.697224015,
+        0.180761782,
+        0.122014203
+      ],
+      "favorite": "1",
+      "market_miss_probability": 0.302775985,
+      "market_draw_probability": 0.180761782,
+      "crowd_edge_pp": -20.72,
+      "flags": [],
+      "gaps": [
+        "Lagstatistik ej komplett",
+        "Expertunderlag otillräckligt",
+        "Truppstatus delvis eller okänd",
+        "Startelvor ej tillgängliga",
+        "xG/xGA ej verifierat i denna version",
+        "Verifierad oddsrörelse saknas",
+        "Bournemouth: fryst form saknas eller är för gammal",
+        "Coventry: fryst form saknas eller är för gammal"
+      ],
+      "roles": [
+        {
+          "role": "Datagranskare",
+          "source": "V36",
+          "observations": [
+            "Lagstatistik ej komplett",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Bournemouth: fryst form saknas eller är för gammal",
+            "Coventry: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Marknadsanalytiker",
+          "source": "analysis + market_moves",
+          "observations": [
+            "Favorittecken 1: 69.7%; streckavvikelse -20.7 pp"
+          ]
+        },
+        {
+          "role": "Statistiker",
+          "source": "match_insights",
+          "observations": [
+            "Bournemouth: otillräcklig eller gammal form; ingen formbaserad riskjustering",
+            "Coventry: otillräcklig eller gammal form; ingen formbaserad riskjustering"
+          ]
+        },
+        {
+          "role": "Historiker",
+          "source": "match_insights",
+          "observations": [
+            "Favoriten utan seger i 1/2 registrerade inbördes möten"
+          ]
+        },
+        {
+          "role": "Fotbollsanalytiker",
+          "source": "V34",
+          "observations": [
+            "Bournemouth: 0 frånvarorapporter; startelva okänd",
+            "Coventry: 0 frånvarorapporter; startelva okänd"
+          ]
+        },
+        {
+          "role": "Expertgranskare",
+          "source": "V33",
+          "observations": [
+            "0 publicistgrupper; experimentellt underlag"
+          ]
+        },
+        {
+          "role": "Skrällgranskare",
+          "source": "analysis + match_insights + market_moves",
+          "observations": [
+            "Otillräckligt verifierat underlag"
+          ]
+        },
+        {
+          "role": "Kritiker",
+          "source": "review",
+          "observations": [
+            "Streckavvikelse är inte en kalibrerad skrällrisk.",
+            "Gemensamma datakällor räknas inte som oberoende bevis.",
+            "Saknat underlag är inte en signal om att favoriten förlorar.",
+            "Lagstatistik ej komplett",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Bournemouth: fryst form saknas eller är för gammal",
+            "Coventry: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Huvudanalytiker",
+          "source": "review",
+          "observations": [
+            "0 beskrivande indikatorer; 8 rapporterade luckor. Ingen automatisk sannolikhetsändring."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "home": "Burnley",
+      "away": "Stoke",
+      "market_p": [
+        0.408038288,
+        0.273558064,
+        0.318403648
+      ],
+      "favorite": "1",
+      "market_miss_probability": 0.591961712,
+      "market_draw_probability": 0.273558064,
+      "crowd_edge_pp": 2.2,
+      "flags": [],
+      "gaps": [
+        "Lagstatistik ej komplett",
+        "Aktuell tabell ej verifierad",
+        "Expertunderlag otillräckligt",
+        "Truppstatus delvis eller okänd",
+        "Startelvor ej tillgängliga",
+        "xG/xGA ej verifierat i denna version",
+        "Verifierad oddsrörelse saknas",
+        "Burnley: fryst form saknas eller är för gammal",
+        "Stoke: fryst form saknas eller är för gammal"
+      ],
+      "roles": [
+        {
+          "role": "Datagranskare",
+          "source": "V36",
+          "observations": [
+            "Lagstatistik ej komplett",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Burnley: fryst form saknas eller är för gammal",
+            "Stoke: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Marknadsanalytiker",
+          "source": "analysis + market_moves",
+          "observations": [
+            "Favorittecken 1: 40.8%; streckavvikelse +2.2 pp"
+          ]
+        },
+        {
+          "role": "Statistiker",
+          "source": "match_insights",
+          "observations": [
+            "Burnley: otillräcklig eller gammal form; ingen formbaserad riskjustering",
+            "Stoke: otillräcklig eller gammal form; ingen formbaserad riskjustering"
+          ]
+        },
+        {
+          "role": "Historiker",
+          "source": "match_insights",
+          "observations": [
+            "Favoriten utan seger i 2/4 registrerade inbördes möten"
+          ]
+        },
+        {
+          "role": "Fotbollsanalytiker",
+          "source": "V34",
+          "observations": [
+            "Burnley: 0 frånvarorapporter; startelva okänd",
+            "Stoke: 0 frånvarorapporter; startelva okänd"
+          ]
+        },
+        {
+          "role": "Expertgranskare",
+          "source": "V33",
+          "observations": [
+            "0 publicistgrupper; experimentellt underlag"
+          ]
+        },
+        {
+          "role": "Skrällgranskare",
+          "source": "analysis + match_insights + market_moves",
+          "observations": [
+            "Otillräckligt verifierat underlag"
+          ]
+        },
+        {
+          "role": "Kritiker",
+          "source": "review",
+          "observations": [
+            "Streckavvikelse är inte en kalibrerad skrällrisk.",
+            "Gemensamma datakällor räknas inte som oberoende bevis.",
+            "Saknat underlag är inte en signal om att favoriten förlorar.",
+            "Lagstatistik ej komplett",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Burnley: fryst form saknas eller är för gammal",
+            "Stoke: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Huvudanalytiker",
+          "source": "review",
+          "observations": [
+            "0 beskrivande indikatorer; 9 rapporterade luckor. Ingen automatisk sannolikhetsändring."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "home": "Derby",
+      "away": "Lincoln",
+      "market_p": [
+        0.407239819,
+        0.285067873,
+        0.307692308
+      ],
+      "favorite": "1",
+      "market_miss_probability": 0.592760181,
+      "market_draw_probability": 0.285067873,
+      "crowd_edge_pp": 5.28,
+      "flags": [
+        {
+          "code": "crowd_over_5",
+          "source": "analysis",
+          "detail": "Favoritstreck minst 5 pp över oddssannolikheten; ej bevisad skrällsignal"
+        }
+      ],
+      "gaps": [
+        "Lagstatistik ej komplett",
+        "Inbördes möten saknas eller inga hittade",
+        "Aktuell tabell ej verifierad",
+        "Expertunderlag otillräckligt",
+        "Truppstatus delvis eller okänd",
+        "Startelvor ej tillgängliga",
+        "xG/xGA ej verifierat i denna version",
+        "Verifierad oddsrörelse saknas",
+        "Inbördes möten ej verifierade eller inga hittade",
+        "Derby: fryst form saknas eller är för gammal",
+        "Lincoln: fryst form saknas eller är för gammal"
+      ],
+      "roles": [
+        {
+          "role": "Datagranskare",
+          "source": "V36",
+          "observations": [
+            "Lagstatistik ej komplett",
+            "Inbördes möten saknas eller inga hittade",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Inbördes möten ej verifierade eller inga hittade",
+            "Derby: fryst form saknas eller är för gammal",
+            "Lincoln: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Marknadsanalytiker",
+          "source": "analysis + market_moves",
+          "observations": [
+            "Favorittecken 1: 40.7%; streckavvikelse +5.3 pp"
+          ]
+        },
+        {
+          "role": "Statistiker",
+          "source": "match_insights",
+          "observations": [
+            "Derby: otillräcklig eller gammal form; ingen formbaserad riskjustering",
+            "Lincoln: otillräcklig eller gammal form; ingen formbaserad riskjustering"
+          ]
+        },
+        {
+          "role": "Historiker",
+          "source": "match_insights",
+          "observations": [
+            "Otillräckligt verifierat underlag"
+          ]
+        },
+        {
+          "role": "Fotbollsanalytiker",
+          "source": "V34",
+          "observations": [
+            "Derby: 0 frånvarorapporter; startelva okänd",
+            "Lincoln: 0 frånvarorapporter; startelva okänd"
+          ]
+        },
+        {
+          "role": "Expertgranskare",
+          "source": "V33",
+          "observations": [
+            "0 publicistgrupper; experimentellt underlag"
+          ]
+        },
+        {
+          "role": "Skrällgranskare",
+          "source": "analysis + match_insights + market_moves",
+          "observations": [
+            "crowd_over_5: Favoritstreck minst 5 pp över oddssannolikheten; ej bevisad skrällsignal"
+          ]
+        },
+        {
+          "role": "Kritiker",
+          "source": "review",
+          "observations": [
+            "Streckavvikelse är inte en kalibrerad skrällrisk.",
+            "Gemensamma datakällor räknas inte som oberoende bevis.",
+            "Saknat underlag är inte en signal om att favoriten förlorar.",
+            "Lagstatistik ej komplett",
+            "Inbördes möten saknas eller inga hittade",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Inbördes möten ej verifierade eller inga hittade",
+            "Derby: fryst form saknas eller är för gammal",
+            "Lincoln: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Huvudanalytiker",
+          "source": "review",
+          "observations": [
+            "1 beskrivande indikatorer; 11 rapporterade luckor. Ingen automatisk sannolikhetsändring."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "home": "Middlesbrough",
+      "away": "Portsmouth",
+      "market_p": [
+        0.675675676,
+        0.202702703,
+        0.121621622
+      ],
+      "favorite": "1",
+      "market_miss_probability": 0.324324324,
+      "market_draw_probability": 0.202702703,
+      "crowd_edge_pp": -20.57,
+      "flags": [
+        {
+          "code": "h2h_nonwins",
+          "source": "match_insights",
+          "detail": "Minst 4 inbördes möten utan favoritseger; litet historiskt urval"
+        }
+      ],
+      "gaps": [
+        "Lagstatistik ej komplett",
+        "Aktuell tabell ej verifierad",
+        "Expertunderlag otillräckligt",
+        "Truppstatus delvis eller okänd",
+        "Startelvor ej tillgängliga",
+        "xG/xGA ej verifierat i denna version",
+        "Verifierad oddsrörelse saknas",
+        "Middlesbrough: fryst form saknas eller är för gammal",
+        "Portsmouth: fryst form saknas eller är för gammal"
+      ],
+      "roles": [
+        {
+          "role": "Datagranskare",
+          "source": "V36",
+          "observations": [
+            "Lagstatistik ej komplett",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Middlesbrough: fryst form saknas eller är för gammal",
+            "Portsmouth: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Marknadsanalytiker",
+          "source": "analysis + market_moves",
+          "observations": [
+            "Favorittecken 1: 67.6%; streckavvikelse -20.6 pp"
+          ]
+        },
+        {
+          "role": "Statistiker",
+          "source": "match_insights",
+          "observations": [
+            "Middlesbrough: otillräcklig eller gammal form; ingen formbaserad riskjustering",
+            "Portsmouth: otillräcklig eller gammal form; ingen formbaserad riskjustering"
+          ]
+        },
+        {
+          "role": "Historiker",
+          "source": "match_insights",
+          "observations": [
+            "Favoriten utan seger i 4/4 registrerade inbördes möten"
+          ]
+        },
+        {
+          "role": "Fotbollsanalytiker",
+          "source": "V34",
+          "observations": [
+            "Middlesbrough: 0 frånvarorapporter; startelva okänd",
+            "Portsmouth: 0 frånvarorapporter; startelva okänd"
+          ]
+        },
+        {
+          "role": "Expertgranskare",
+          "source": "V33",
+          "observations": [
+            "0 publicistgrupper; experimentellt underlag"
+          ]
+        },
+        {
+          "role": "Skrällgranskare",
+          "source": "analysis + match_insights + market_moves",
+          "observations": [
+            "h2h_nonwins: Minst 4 inbördes möten utan favoritseger; litet historiskt urval"
+          ]
+        },
+        {
+          "role": "Kritiker",
+          "source": "review",
+          "observations": [
+            "Streckavvikelse är inte en kalibrerad skrällrisk.",
+            "Gemensamma datakällor räknas inte som oberoende bevis.",
+            "Saknat underlag är inte en signal om att favoriten förlorar.",
+            "Lagstatistik ej komplett",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Middlesbrough: fryst form saknas eller är för gammal",
+            "Portsmouth: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Huvudanalytiker",
+          "source": "review",
+          "observations": [
+            "1 beskrivande indikatorer; 9 rapporterade luckor. Ingen automatisk sannolikhetsändring."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "home": "Norwich",
+      "away": "Wolverhampton",
+      "market_p": [
+        0.318002505,
+        0.265728121,
+        0.416269374
+      ],
+      "favorite": "2",
+      "market_miss_probability": 0.583730626,
+      "market_draw_probability": 0.265728121,
+      "crowd_edge_pp": -11.63,
+      "flags": [],
+      "gaps": [
+        "Lagstatistik ej komplett",
+        "Aktuell tabell ej verifierad",
+        "Expertunderlag otillräckligt",
+        "Truppstatus delvis eller okänd",
+        "Startelvor ej tillgängliga",
+        "xG/xGA ej verifierat i denna version",
+        "Verifierad oddsrörelse saknas",
+        "Norwich: fryst form saknas eller är för gammal",
+        "Wolverhampton: fryst form saknas eller är för gammal"
+      ],
+      "roles": [
+        {
+          "role": "Datagranskare",
+          "source": "V36",
+          "observations": [
+            "Lagstatistik ej komplett",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Norwich: fryst form saknas eller är för gammal",
+            "Wolverhampton: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Marknadsanalytiker",
+          "source": "analysis + market_moves",
+          "observations": [
+            "Favorittecken 2: 41.6%; streckavvikelse -11.6 pp"
+          ]
+        },
+        {
+          "role": "Statistiker",
+          "source": "match_insights",
+          "observations": [
+            "Norwich: otillräcklig eller gammal form; ingen formbaserad riskjustering",
+            "Wolverhampton: otillräcklig eller gammal form; ingen formbaserad riskjustering"
+          ]
+        },
+        {
+          "role": "Historiker",
+          "source": "match_insights",
+          "observations": [
+            "Favoriten utan seger i 2/2 registrerade inbördes möten"
+          ]
+        },
+        {
+          "role": "Fotbollsanalytiker",
+          "source": "V34",
+          "observations": [
+            "Norwich: 0 frånvarorapporter; startelva okänd",
+            "Wolverhampton: 0 frånvarorapporter; startelva okänd"
+          ]
+        },
+        {
+          "role": "Expertgranskare",
+          "source": "V33",
+          "observations": [
+            "0 publicistgrupper; experimentellt underlag"
+          ]
+        },
+        {
+          "role": "Skrällgranskare",
+          "source": "analysis + match_insights + market_moves",
+          "observations": [
+            "Otillräckligt verifierat underlag"
+          ]
+        },
+        {
+          "role": "Kritiker",
+          "source": "review",
+          "observations": [
+            "Streckavvikelse är inte en kalibrerad skrällrisk.",
+            "Gemensamma datakällor räknas inte som oberoende bevis.",
+            "Saknat underlag är inte en signal om att favoriten förlorar.",
+            "Lagstatistik ej komplett",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Norwich: fryst form saknas eller är för gammal",
+            "Wolverhampton: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Huvudanalytiker",
+          "source": "review",
+          "observations": [
+            "0 beskrivande indikatorer; 9 rapporterade luckor. Ingen automatisk sannolikhetsändring."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "home": "Southampton",
+      "away": "Blackburn",
+      "market_p": [
+        0.6300238,
+        0.210921011,
+        0.159055189
+      ],
+      "favorite": "1",
+      "market_miss_probability": 0.3699762,
+      "market_draw_probability": 0.210921011,
+      "crowd_edge_pp": -16.0,
+      "flags": [],
+      "gaps": [
+        "Lagstatistik ej komplett",
+        "Aktuell tabell ej verifierad",
+        "Expertunderlag otillräckligt",
+        "Truppstatus delvis eller okänd",
+        "Startelvor ej tillgängliga",
+        "xG/xGA ej verifierat i denna version",
+        "Verifierad oddsrörelse saknas",
+        "Southampton: fryst form saknas eller är för gammal",
+        "Blackburn: fryst form saknas eller är för gammal"
+      ],
+      "roles": [
+        {
+          "role": "Datagranskare",
+          "source": "V36",
+          "observations": [
+            "Lagstatistik ej komplett",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Southampton: fryst form saknas eller är för gammal",
+            "Blackburn: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Marknadsanalytiker",
+          "source": "analysis + market_moves",
+          "observations": [
+            "Favorittecken 1: 63.0%; streckavvikelse -16.0 pp"
+          ]
+        },
+        {
+          "role": "Statistiker",
+          "source": "match_insights",
+          "observations": [
+            "Southampton: otillräcklig eller gammal form; ingen formbaserad riskjustering",
+            "Blackburn: otillräcklig eller gammal form; ingen formbaserad riskjustering"
+          ]
+        },
+        {
+          "role": "Historiker",
+          "source": "match_insights",
+          "observations": [
+            "Favoriten utan seger i 2/4 registrerade inbördes möten"
+          ]
+        },
+        {
+          "role": "Fotbollsanalytiker",
+          "source": "V34",
+          "observations": [
+            "Southampton: 0 frånvarorapporter; startelva okänd",
+            "Blackburn: 0 frånvarorapporter; startelva okänd"
+          ]
+        },
+        {
+          "role": "Expertgranskare",
+          "source": "V33",
+          "observations": [
+            "0 publicistgrupper; experimentellt underlag"
+          ]
+        },
+        {
+          "role": "Skrällgranskare",
+          "source": "analysis + match_insights + market_moves",
+          "observations": [
+            "Otillräckligt verifierat underlag"
+          ]
+        },
+        {
+          "role": "Kritiker",
+          "source": "review",
+          "observations": [
+            "Streckavvikelse är inte en kalibrerad skrällrisk.",
+            "Gemensamma datakällor räknas inte som oberoende bevis.",
+            "Saknat underlag är inte en signal om att favoriten förlorar.",
+            "Lagstatistik ej komplett",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Southampton: fryst form saknas eller är för gammal",
+            "Blackburn: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Huvudanalytiker",
+          "source": "review",
+          "observations": [
+            "0 beskrivande indikatorer; 9 rapporterade luckor. Ingen automatisk sannolikhetsändring."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "home": "Wrexham",
+      "away": "Queens Park Rangers",
+      "market_p": [
+        0.379669852,
+        0.280625543,
+        0.339704605
+      ],
+      "favorite": "1",
+      "market_miss_probability": 0.620330148,
+      "market_draw_probability": 0.280625543,
+      "crowd_edge_pp": 7.03,
+      "flags": [
+        {
+          "code": "crowd_over_5",
+          "source": "analysis",
+          "detail": "Favoritstreck minst 5 pp över oddssannolikheten; ej bevisad skrällsignal"
+        }
+      ],
+      "gaps": [
+        "Lagstatistik ej komplett",
+        "Aktuell tabell ej verifierad",
+        "Expertunderlag otillräckligt",
+        "Truppstatus delvis eller okänd",
+        "Startelvor ej tillgängliga",
+        "xG/xGA ej verifierat i denna version",
+        "Verifierad oddsrörelse saknas",
+        "Wrexham: fryst form saknas eller är för gammal",
+        "Queens Park Rangers: fryst form saknas eller är för gammal"
+      ],
+      "roles": [
+        {
+          "role": "Datagranskare",
+          "source": "V36",
+          "observations": [
+            "Lagstatistik ej komplett",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Wrexham: fryst form saknas eller är för gammal",
+            "Queens Park Rangers: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Marknadsanalytiker",
+          "source": "analysis + market_moves",
+          "observations": [
+            "Favorittecken 1: 38.0%; streckavvikelse +7.0 pp"
+          ]
+        },
+        {
+          "role": "Statistiker",
+          "source": "match_insights",
+          "observations": [
+            "Wrexham: otillräcklig eller gammal form; ingen formbaserad riskjustering",
+            "Queens Park Rangers: otillräcklig eller gammal form; ingen formbaserad riskjustering"
+          ]
+        },
+        {
+          "role": "Historiker",
+          "source": "match_insights",
+          "observations": [
+            "Favoriten utan seger i 1/2 registrerade inbördes möten"
+          ]
+        },
+        {
+          "role": "Fotbollsanalytiker",
+          "source": "V34",
+          "observations": [
+            "Wrexham: 0 frånvarorapporter; startelva okänd",
+            "Queens Park Rangers: 0 frånvarorapporter; startelva okänd"
+          ]
+        },
+        {
+          "role": "Expertgranskare",
+          "source": "V33",
+          "observations": [
+            "0 publicistgrupper; experimentellt underlag"
+          ]
+        },
+        {
+          "role": "Skrällgranskare",
+          "source": "analysis + match_insights + market_moves",
+          "observations": [
+            "crowd_over_5: Favoritstreck minst 5 pp över oddssannolikheten; ej bevisad skrällsignal"
+          ]
+        },
+        {
+          "role": "Kritiker",
+          "source": "review",
+          "observations": [
+            "Streckavvikelse är inte en kalibrerad skrällrisk.",
+            "Gemensamma datakällor räknas inte som oberoende bevis.",
+            "Saknat underlag är inte en signal om att favoriten förlorar.",
+            "Lagstatistik ej komplett",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Wrexham: fryst form saknas eller är för gammal",
+            "Queens Park Rangers: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Huvudanalytiker",
+          "source": "review",
+          "observations": [
+            "1 beskrivande indikatorer; 9 rapporterade luckor. Ingen automatisk sannolikhetsändring."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "home": "Leyton Orient",
+      "away": "Notts County",
+      "market_p": [
+        0.417110152,
+        0.280148609,
+        0.302741239
+      ],
+      "favorite": "1",
+      "market_miss_probability": 0.582889848,
+      "market_draw_probability": 0.280148609,
+      "crowd_edge_pp": 3.29,
+      "flags": [],
+      "gaps": [
+        "Lagstatistik ej komplett",
+        "Inbördes möten saknas eller inga hittade",
+        "Aktuell tabell ej verifierad",
+        "Expertunderlag otillräckligt",
+        "Truppstatus delvis eller okänd",
+        "Startelvor ej tillgängliga",
+        "xG/xGA ej verifierat i denna version",
+        "Verifierad oddsrörelse saknas",
+        "Inbördes möten ej verifierade eller inga hittade",
+        "Leyton Orient: fryst form saknas eller är för gammal",
+        "Notts County: fryst form saknas eller är för gammal"
+      ],
+      "roles": [
+        {
+          "role": "Datagranskare",
+          "source": "V36",
+          "observations": [
+            "Lagstatistik ej komplett",
+            "Inbördes möten saknas eller inga hittade",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Inbördes möten ej verifierade eller inga hittade",
+            "Leyton Orient: fryst form saknas eller är för gammal",
+            "Notts County: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Marknadsanalytiker",
+          "source": "analysis + market_moves",
+          "observations": [
+            "Favorittecken 1: 41.7%; streckavvikelse +3.3 pp"
+          ]
+        },
+        {
+          "role": "Statistiker",
+          "source": "match_insights",
+          "observations": [
+            "Leyton Orient: otillräcklig eller gammal form; ingen formbaserad riskjustering",
+            "Notts County: otillräcklig eller gammal form; ingen formbaserad riskjustering"
+          ]
+        },
+        {
+          "role": "Historiker",
+          "source": "match_insights",
+          "observations": [
+            "Otillräckligt verifierat underlag"
+          ]
+        },
+        {
+          "role": "Fotbollsanalytiker",
+          "source": "V34",
+          "observations": [
+            "Leyton Orient: 0 frånvarorapporter; startelva okänd",
+            "Notts County: 0 frånvarorapporter; startelva okänd"
+          ]
+        },
+        {
+          "role": "Expertgranskare",
+          "source": "V33",
+          "observations": [
+            "0 publicistgrupper; experimentellt underlag"
+          ]
+        },
+        {
+          "role": "Skrällgranskare",
+          "source": "analysis + match_insights + market_moves",
+          "observations": [
+            "Otillräckligt verifierat underlag"
+          ]
+        },
+        {
+          "role": "Kritiker",
+          "source": "review",
+          "observations": [
+            "Streckavvikelse är inte en kalibrerad skrällrisk.",
+            "Gemensamma datakällor räknas inte som oberoende bevis.",
+            "Saknat underlag är inte en signal om att favoriten förlorar.",
+            "Lagstatistik ej komplett",
+            "Inbördes möten saknas eller inga hittade",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Inbördes möten ej verifierade eller inga hittade",
+            "Leyton Orient: fryst form saknas eller är för gammal",
+            "Notts County: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Huvudanalytiker",
+          "source": "review",
+          "observations": [
+            "0 beskrivande indikatorer; 11 rapporterade luckor. Ingen automatisk sannolikhetsändring."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "home": "Reading",
+      "away": "Leicester",
+      "market_p": [
+        0.387490095,
+        0.254486738,
+        0.358023167
+      ],
+      "favorite": "1",
+      "market_miss_probability": 0.612509905,
+      "market_draw_probability": 0.254486738,
+      "crowd_edge_pp": 6.25,
+      "flags": [
+        {
+          "code": "crowd_over_5",
+          "source": "analysis",
+          "detail": "Favoritstreck minst 5 pp över oddssannolikheten; ej bevisad skrällsignal"
+        }
+      ],
+      "gaps": [
+        "Lagstatistik ej komplett",
+        "Inbördes möten saknas eller inga hittade",
+        "Aktuell tabell ej verifierad",
+        "Expertunderlag otillräckligt",
+        "Truppstatus delvis eller okänd",
+        "Startelvor ej tillgängliga",
+        "xG/xGA ej verifierat i denna version",
+        "Verifierad oddsrörelse saknas",
+        "Inbördes möten ej verifierade eller inga hittade",
+        "Reading: fryst form saknas eller är för gammal",
+        "Leicester: fryst form saknas eller är för gammal"
+      ],
+      "roles": [
+        {
+          "role": "Datagranskare",
+          "source": "V36",
+          "observations": [
+            "Lagstatistik ej komplett",
+            "Inbördes möten saknas eller inga hittade",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Inbördes möten ej verifierade eller inga hittade",
+            "Reading: fryst form saknas eller är för gammal",
+            "Leicester: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Marknadsanalytiker",
+          "source": "analysis + market_moves",
+          "observations": [
+            "Favorittecken 1: 38.7%; streckavvikelse +6.3 pp"
+          ]
+        },
+        {
+          "role": "Statistiker",
+          "source": "match_insights",
+          "observations": [
+            "Reading: otillräcklig eller gammal form; ingen formbaserad riskjustering",
+            "Leicester: otillräcklig eller gammal form; ingen formbaserad riskjustering"
+          ]
+        },
+        {
+          "role": "Historiker",
+          "source": "match_insights",
+          "observations": [
+            "Otillräckligt verifierat underlag"
+          ]
+        },
+        {
+          "role": "Fotbollsanalytiker",
+          "source": "V34",
+          "observations": [
+            "Reading: 0 frånvarorapporter; startelva okänd",
+            "Leicester: 0 frånvarorapporter; startelva okänd"
+          ]
+        },
+        {
+          "role": "Expertgranskare",
+          "source": "V33",
+          "observations": [
+            "0 publicistgrupper; experimentellt underlag"
+          ]
+        },
+        {
+          "role": "Skrällgranskare",
+          "source": "analysis + match_insights + market_moves",
+          "observations": [
+            "crowd_over_5: Favoritstreck minst 5 pp över oddssannolikheten; ej bevisad skrällsignal"
+          ]
+        },
+        {
+          "role": "Kritiker",
+          "source": "review",
+          "observations": [
+            "Streckavvikelse är inte en kalibrerad skrällrisk.",
+            "Gemensamma datakällor räknas inte som oberoende bevis.",
+            "Saknat underlag är inte en signal om att favoriten förlorar.",
+            "Lagstatistik ej komplett",
+            "Inbördes möten saknas eller inga hittade",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Inbördes möten ej verifierade eller inga hittade",
+            "Reading: fryst form saknas eller är för gammal",
+            "Leicester: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Huvudanalytiker",
+          "source": "review",
+          "observations": [
+            "1 beskrivande indikatorer; 11 rapporterade luckor. Ingen automatisk sannolikhetsändring."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "home": "Wigan",
+      "away": "Peterborough",
+      "market_p": [
+        0.427285183,
+        0.25406146,
+        0.318653357
+      ],
+      "favorite": "1",
+      "market_miss_probability": 0.572714817,
+      "market_draw_probability": 0.25406146,
+      "crowd_edge_pp": 1.27,
+      "flags": [],
+      "gaps": [
+        "Lagstatistik ej komplett",
+        "Aktuell tabell ej verifierad",
+        "Expertunderlag otillräckligt",
+        "Truppstatus delvis eller okänd",
+        "Startelvor ej tillgängliga",
+        "xG/xGA ej verifierat i denna version",
+        "Verifierad oddsrörelse saknas",
+        "Wigan: fryst form saknas eller är för gammal",
+        "Peterborough: fryst form saknas eller är för gammal"
+      ],
+      "roles": [
+        {
+          "role": "Datagranskare",
+          "source": "V36",
+          "observations": [
+            "Lagstatistik ej komplett",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Wigan: fryst form saknas eller är för gammal",
+            "Peterborough: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Marknadsanalytiker",
+          "source": "analysis + market_moves",
+          "observations": [
+            "Favorittecken 1: 42.7%; streckavvikelse +1.3 pp"
+          ]
+        },
+        {
+          "role": "Statistiker",
+          "source": "match_insights",
+          "observations": [
+            "Wigan: otillräcklig eller gammal form; ingen formbaserad riskjustering",
+            "Peterborough: otillräcklig eller gammal form; ingen formbaserad riskjustering"
+          ]
+        },
+        {
+          "role": "Historiker",
+          "source": "match_insights",
+          "observations": [
+            "Favoriten utan seger i 1/3 registrerade inbördes möten"
+          ]
+        },
+        {
+          "role": "Fotbollsanalytiker",
+          "source": "V34",
+          "observations": [
+            "Wigan: 0 frånvarorapporter; startelva okänd",
+            "Peterborough: 0 frånvarorapporter; startelva okänd"
+          ]
+        },
+        {
+          "role": "Expertgranskare",
+          "source": "V33",
+          "observations": [
+            "0 publicistgrupper; experimentellt underlag"
+          ]
+        },
+        {
+          "role": "Skrällgranskare",
+          "source": "analysis + match_insights + market_moves",
+          "observations": [
+            "Otillräckligt verifierat underlag"
+          ]
+        },
+        {
+          "role": "Kritiker",
+          "source": "review",
+          "observations": [
+            "Streckavvikelse är inte en kalibrerad skrällrisk.",
+            "Gemensamma datakällor räknas inte som oberoende bevis.",
+            "Saknat underlag är inte en signal om att favoriten förlorar.",
+            "Lagstatistik ej komplett",
+            "Aktuell tabell ej verifierad",
+            "Expertunderlag otillräckligt",
+            "Truppstatus delvis eller okänd",
+            "Startelvor ej tillgängliga",
+            "xG/xGA ej verifierat i denna version",
+            "Verifierad oddsrörelse saknas",
+            "Wigan: fryst form saknas eller är för gammal",
+            "Peterborough: fryst form saknas eller är för gammal"
+          ]
+        },
+        {
+          "role": "Huvudanalytiker",
+          "source": "review",
+          "observations": [
+            "0 beskrivande indikatorer; 9 rapporterade luckor. Ingen automatisk sannolikhetsändring."
+          ]
+        }
+      ]
+    }
+  ],
+  "model_effect": 0,
+  "review_engine": "deterministic_roles_v1",
+  "warning": "Regelbaserade granskningsroller, inte oberoende AI-agenter eller kalibrerad skrällmodell."
+}
