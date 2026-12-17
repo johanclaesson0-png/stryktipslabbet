@@ -174,6 +174,10 @@ ALIASES = {
     "cypern":"cyprus",
     "luxemburg":"luxembourg",
     "psg":"paris saint germain",
+    # Kupongens korta namn måste möta ligakällornas fullständiga namn.
+    "tottenham":"tottenham hotspur",
+    "bristol c":"bristol city",
+    "queens pr":"queens park rangers",
 }
 
 
