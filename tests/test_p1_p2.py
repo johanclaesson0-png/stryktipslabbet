@@ -1,7 +1,8 @@
 import json, tempfile, unittest
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
+from scripts import form_elvidge
 from scripts.league_history import key_team
 from scripts.p1_fingerprint import build_post, build_pre
 from scripts.p2_strength_backtest import features
@@ -52,6 +53,30 @@ class StrengthTests(unittest.TestCase):
     def test_coupon_short_name_meets_league_name(self):
         self.assertEqual(key_team("Tottenham"), key_team("Tottenham Hotspur"))
 
+
+
+class ElvidgeFormTests(unittest.TestCase):
+    now = datetime(2026, 12, 17, 12, tzinfo=timezone.utc)
+
+    def rows(self, data, primary):
+        rows = [{"league": "en.3", "date": "2026-12-12", "home": f"h{i}", "away": f"a{i}", "score": [1, 0]}
+                for i in range(20)]
+        form_elvidge.path(data).parent.mkdir(parents=True)
+        form_elvidge.path(data).write_text(json.dumps({
+            "schema": form_elvidge.SCHEMA, "source": form_elvidge.REFERENCE,
+            "license": form_elvidge.LICENSE, "season": "2026-27",
+            "fetched_at": "2026-12-17T01:00:00+00:00", "rows": rows}), encoding="utf-8")
+        return form_elvidge.current(data, self.now, primary, key_team)
+
+    def test_consistent_source_is_used(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            known = {"date": "2026-12-12", "home": "h0", "away": "a0", "home_goals": 1, "away_goals": 0}
+            self.assertEqual(len(self.rows(Path(tmp), {"en.3": [known]})["en.3"]), 20)
+
+    def test_conflicting_score_keeps_primary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            known = {"date": "2026-12-12", "home": "h0", "away": "a0", "home_goals": 0, "away_goals": 0}
+            self.assertEqual(self.rows(Path(tmp), {"en.3": [known]}), {})
 
 if __name__ == "__main__":
     unittest.main()

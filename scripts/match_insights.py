@@ -189,7 +189,10 @@ def build(base,db,source_files,created=None):
             {"name":"martj42/international_results","license":"CC0-1.0",
              "url":"https://github.com/martj42/international_results"}
         ] + ([{"name":"OpenLigaDB","license":"ODbL-1.0","url":"https://www.openligadb.de"}]
-             if any(g.get("source")=="OpenLigaDB" for g in db) else []),
+             if any(g.get("source")=="OpenLigaDB" for g in db) else [])
+          + ([{"name":"English Football League Data, Sean Elvidge","license":"CC-BY-4.0",
+               "url":"https://github.com/seanelvidge/England-football-results"}]
+             if any(g.get("source")=="Elvidge" for g in db) else []),
         "matches":out,
         "notes":[
             "Matcher från observationsdagen och senare ingår aldrig.",

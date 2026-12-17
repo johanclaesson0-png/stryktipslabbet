@@ -79,3 +79,17 @@ Frysta analyser har därför legat upp till flera timmar före spelstopp
 
 Den publicerade webbplatsen och Svenska Spels API gick inte att nå från denna
 miljö. Privata kupongbilder och expertfiler har inte lästs.
+
+## Beslut 17 december kl. 21.38: Elvidge-data i publicerad lagform
+
+Projektägaren godkände publicering. `scripts/form_elvidge.py` ersätter de
+engelska 2026-27-ligorna i lagformen, inklusive League One och Two, när källan
+är högst tre dagar gammal och innehåller varje tidigare känd match med samma
+datum och resultat. Annars behålls den ordinarie källan för ligan.
+Källangivelse finns på sidorna som visar form. Detta ändrar V168:s tidigare
+regel att inte spara League One/Two-rader i repositoryt.
+
+Följd: den förregistrerade formmodellen (V14, vikt 0,25) får underlag igen.
+Vid torrkörningen ändrades sannolikheter med högst 4,6 procentenheter och två
+matchval i vardera experimentsystemet. Oddsbaslinjen och de tre ordinarie
+systemen är oförändrade. Cupmatcher ingår inte i formen.
