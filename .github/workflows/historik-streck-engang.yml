@@ -1,0 +1,36 @@
+name: Engångshämtning – historiska streck och öppningsodds (privat analys)
+# Körs bara vid push av just den här grenen eller manuellt. Ingen cron. Råfilen publiceras aldrig:
+# den krypteras med en publik nyckel och privata nyckeln finns bara hos användarens analysmiljö.
+on:
+  push:
+    branches: [claude/historik-streck]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Hämta omgångar 4631–4984 (långsamt, en i taget)
+        run: python -m scripts.fetch_history_streck --start 4631 --end 4984 --out raw.csv
+      - name: Kryptera råfilen (rådata lämnar aldrig jobbet okrypterad)
+        run: |
+          gzip -9 raw.csv
+          openssl rand -hex 32 > k.txt
+          openssl enc -aes-256-cbc -pbkdf2 -in raw.csv.gz -out data.enc -pass file:k.txt
+          openssl pkeyutl -encrypt -pubin -inkey .github/keys/history-streck-public.pem \
+            -pkeyopt rsa_padding_mode:oaep -in k.txt -out k.enc
+          shred -u k.txt raw.csv.gz
+          sha256sum data.enc k.enc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historik-streck-krypterad
+          path: |
+            data.enc
+            k.enc
+          retention-days: 2
