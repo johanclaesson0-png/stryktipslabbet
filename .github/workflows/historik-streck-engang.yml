@@ -23,7 +23,7 @@ jobs:
           gzip -9 raw.csv
           openssl rand -hex 32 > k.txt
           openssl enc -aes-256-cbc -pbkdf2 -in raw.csv.gz -out data.enc -pass file:k.txt
-          openssl pkeyutl -encrypt -pubin -inkey .github/keys/history-streck-public.pem \
+          openssl pkeyutl -encrypt -pubin -inkey .github/keys/history-streck-public.key.txt \
             -pkeyopt rsa_padding_mode:oaep -in k.txt -out k.enc
           shred -u k.txt raw.csv.gz
           sha256sum data.enc k.enc
