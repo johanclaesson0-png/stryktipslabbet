@@ -1,11 +1,10 @@
-import json, tempfile, unittest
+import importlib.util, json, tempfile, unittest
 from datetime import date, datetime, timezone
 from pathlib import Path
 
 from scripts import form_elvidge
 from scripts.league_history import key_team
 from scripts.p1_fingerprint import build_post, build_pre
-from scripts.p2_strength_backtest import features
 
 
 class FingerprintTests(unittest.TestCase):
@@ -40,12 +39,15 @@ class FingerprintTests(unittest.TestCase):
         self.assertEqual(build_post(self.data, pre)["matches"][1]["outcome"], "X")
 
 
+@unittest.skipUnless(importlib.util.find_spec("numpy") and importlib.util.find_spec("scipy"),
+                     "forskningstestet kräver numpy och scipy, som produktionen inte installerar")
 class StrengthTests(unittest.TestCase):
     def match(self, day, hg, ag):
         return {"date": date(2026, 1, day), "season": "2025/2026", "tier": 1,
                 "home": "A", "away": "B", "hg": hg, "ag": ag}
 
     def test_features_ignore_own_and_later_results(self):
+        from scripts.p2_strength_backtest import features
         a = features([self.match(1, 1, 0), self.match(8, 5, 0)])
         b = features([self.match(1, 1, 0), self.match(8, 0, 5)])
         self.assertEqual(a[1]["f"], b[1]["f"])
