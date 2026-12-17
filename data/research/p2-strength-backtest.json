@@ -1,0 +1,330 @@
+{
+ "test_matches": 22978,
+ "test_seasons": [
+  "2015/2016",
+  "2016/2017",
+  "2017/2018",
+  "2018/2019",
+  "2019/2020",
+  "2020/2021",
+  "2021/2022",
+  "2022/2023",
+  "2023/2024",
+  "2024/2025",
+  "2025/2026",
+  "2026/2027"
+ ],
+ "models": {
+  "elo": {
+   "brier": 0.62391,
+   "log_loss": 1.03781,
+   "brier_minus_elo": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "seasons_better_than_elo": 0
+  },
+  "elo+form": {
+   "brier": 0.624,
+   "log_loss": 1.03797,
+   "brier_minus_elo": 9e-05,
+   "ci95": [
+    2e-05,
+    0.00017
+   ],
+   "seasons_better_than_elo": 2
+  },
+  "elo+hemma_borta": {
+   "brier": 0.62393,
+   "log_loss": 1.03782,
+   "brier_minus_elo": 1e-05,
+   "ci95": [
+    -1e-05,
+    4e-05
+   ],
+   "seasons_better_than_elo": 5
+  },
+  "elo+vila": {
+   "brier": 0.62397,
+   "log_loss": 1.03789,
+   "brier_minus_elo": 5e-05,
+   "ci95": [
+    -1e-05,
+    0.00012
+   ],
+   "seasons_better_than_elo": 6
+  },
+  "elo+målmiljö": {
+   "brier": 0.62387,
+   "log_loss": 1.0378,
+   "brier_minus_elo": -4e-05,
+   "ci95": [
+    -0.00018,
+    0.00011
+   ],
+   "seasons_better_than_elo": 6
+  },
+  "elo+inbördes": {
+   "brier": 0.62396,
+   "log_loss": 1.03789,
+   "brier_minus_elo": 5e-05,
+   "ci95": [
+    -1e-05,
+    0.00011
+   ],
+   "seasons_better_than_elo": 6
+  },
+  "elo+allt": {
+   "brier": 0.62409,
+   "log_loss": 1.03813,
+   "brier_minus_elo": 0.00018,
+   "ci95": [
+    -3e-05,
+    0.00038
+   ],
+   "seasons_better_than_elo": 1
+  },
+  "basfrekvens": {
+   "brier": 0.6513,
+   "log_loss": 1.07614,
+   "brier_minus_elo": 0.02738,
+   "ci95": [
+    0.02478,
+    0.03
+   ],
+   "seasons_better_than_elo": 0
+  }
+ },
+ "favourite_calibration": [
+  {
+   "from": 0,
+   "to": 0.4,
+   "n": 5163,
+   "predicted": 0.38,
+   "observed": 0.379
+  },
+  {
+   "from": 0.4,
+   "to": 0.45,
+   "n": 5899,
+   "predicted": 0.424,
+   "observed": 0.423
+  },
+  {
+   "from": 0.45,
+   "to": 0.5,
+   "n": 4642,
+   "predicted": 0.474,
+   "observed": 0.46
+  },
+  {
+   "from": 0.5,
+   "to": 0.55,
+   "n": 3104,
+   "predicted": 0.523,
+   "observed": 0.525
+  },
+  {
+   "from": 0.55,
+   "to": 0.6,
+   "n": 1837,
+   "predicted": 0.573,
+   "observed": 0.566
+  },
+  {
+   "from": 0.6,
+   "to": 0.7,
+   "n": 1637,
+   "predicted": 0.642,
+   "observed": 0.643
+  },
+  {
+   "from": 0.7,
+   "to": 1.01,
+   "n": 696,
+   "predicted": 0.772,
+   "observed": 0.756
+  }
+ ],
+ "draw_calibration": [
+  {
+   "from": 0,
+   "to": 0.2,
+   "n": 911,
+   "predicted": 0.159,
+   "observed": 0.157
+  },
+  {
+   "from": 0.2,
+   "to": 0.23,
+   "n": 1005,
+   "predicted": 0.217,
+   "observed": 0.212
+  },
+  {
+   "from": 0.23,
+   "to": 0.25,
+   "n": 1540,
+   "predicted": 0.241,
+   "observed": 0.253
+  },
+  {
+   "from": 0.25,
+   "to": 0.27,
+   "n": 3813,
+   "predicted": 0.262,
+   "observed": 0.246
+  },
+  {
+   "from": 0.27,
+   "to": 0.29,
+   "n": 15654,
+   "predicted": 0.28,
+   "observed": 0.274
+  },
+  {
+   "from": 0.29,
+   "to": 1.01,
+   "n": 55,
+   "predicted": 0.29,
+   "observed": 0.182
+  }
+ ],
+ "by_tier": {
+  "1": {
+   "n": 4330,
+   "1": 0.442,
+   "X": 0.239,
+   "2": 0.318
+  },
+  "2": {
+   "n": 6323,
+   "1": 0.433,
+   "X": 0.267,
+   "2": 0.3
+  },
+  "3": {
+   "n": 6139,
+   "1": 0.433,
+   "X": 0.259,
+   "2": 0.308
+  },
+  "4": {
+   "n": 6186,
+   "1": 0.422,
+   "X": 0.269,
+   "2": 0.308
+  }
+ },
+ "by_season": {
+  "2015/2016": {
+   "n": 2036,
+   "1": 0.411,
+   "X": 0.274,
+   "2": 0.315
+  },
+  "2016/2017": {
+   "n": 2036,
+   "1": 0.451,
+   "X": 0.251,
+   "2": 0.298
+  },
+  "2017/2018": {
+   "n": 2036,
+   "1": 0.437,
+   "X": 0.265,
+   "2": 0.298
+  },
+  "2018/2019": {
+   "n": 2035,
+   "1": 0.44,
+   "X": 0.259,
+   "2": 0.301
+  },
+  "2019/2020": {
+   "n": 1772,
+   "1": 0.435,
+   "X": 0.274,
+   "2": 0.291
+  },
+  "2020/2021": {
+   "n": 2036,
+   "1": 0.401,
+   "X": 0.248,
+   "2": 0.351
+  },
+  "2021/2022": {
+   "n": 2036,
+   "1": 0.436,
+   "X": 0.258,
+   "2": 0.306
+  },
+  "2022/2023": {
+   "n": 2036,
+   "1": 0.433,
+   "X": 0.263,
+   "2": 0.304
+  },
+  "2023/2024": {
+   "n": 2036,
+   "1": 0.444,
+   "X": 0.234,
+   "2": 0.322
+  },
+  "2024/2025": {
+   "n": 2036,
+   "1": 0.431,
+   "X": 0.265,
+   "2": 0.304
+  },
+  "2025/2026": {
+   "n": 2036,
+   "1": 0.431,
+   "X": 0.258,
+   "2": 0.31
+  },
+  "2026/2027": {
+   "n": 847,
+   "1": 0.434,
+   "X": 0.294,
+   "2": 0.272
+  }
+ },
+ "coupon_history": {
+  "english_coupon_matches": 2465,
+  "linked_league_matches": 2292,
+  "by_tier": {
+   "1": {
+    "n": 853,
+    "draw_rate": 0.232,
+    "elo_fav_predicted": 0.532,
+    "elo_fav_observed": 0.511
+   },
+   "2": {
+    "n": 1115,
+    "draw_rate": 0.261,
+    "elo_fav_predicted": 0.457,
+    "elo_fav_observed": 0.449
+   },
+   "3": {
+    "n": 236,
+    "draw_rate": 0.292,
+    "elo_fav_predicted": 0.454,
+    "elo_fav_observed": 0.403
+   },
+   "4": {
+    "n": 88,
+    "draw_rate": 0.273,
+    "elo_fav_predicted": 0.439,
+    "elo_fav_observed": 0.364
+   }
+  }
+ },
+ "source": {
+  "credit": "English Football League Data, compiled and maintained by Sean Elvidge",
+  "license": "CC BY 4.0",
+  "last_match": "2026-12-15",
+  "sha256": "1b4a08d7c247dceb63cf65de44c2eb6a0c2cb29c6bcb8ca7ab31606be76f14b5"
+ }
+}

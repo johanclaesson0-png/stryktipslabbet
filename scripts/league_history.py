@@ -174,6 +174,17 @@ ALIASES = {
     "cypern":"cyprus",
     "luxemburg":"luxembourg",
     "psg":"paris saint germain",
+    # Kupongens korta namn måste möta ligakällornas fullständiga namn.
+    "tottenham":"tottenham hotspur",
+    "bristol c":"bristol city",
+    "queens pr":"queens park rangers",
+    # League One/Two med kupongens korta namn.
+    "rotherham":"rotherham united", "stockport":"stockport county", "bradford":"bradford city",
+    "wycombe":"wycombe wanderers", "exeter":"exeter city", "burton":"burton albion",
+    "shrewsbury":"shrewsbury town", "mansfield":"mansfield town", "fleetwood":"fleetwood town",
+    "salford":"salford city", "doncaster":"doncaster rovers", "tranmere":"tranmere rovers",
+    "newport":"newport county", "accrington":"accrington stanley", "crewe":"crewe alexandra",
+    "cheltenham":"cheltenham town", "colchester":"colchester united",
 }
 
 
@@ -297,6 +308,7 @@ def update_nationals(data, now):
 def read_db(data, *, current_asof=None):
     matches = []
     files = sorted((data / "form" / "leagues").glob("*/*.json"))
+    replacement, season_now, primary = {}, None, {}
     for f in files:
         try:
             x = json.loads(f.read_text(encoding="utf-8"))
@@ -309,11 +321,23 @@ def read_db(data, *, current_asof=None):
                 season=f"{year}-{str(year+1)[-2:]}"
                 if x["season"]==season and x["league"] in LEAGUES:
                     selected,_=choose(data,selected,season,x["league"],current_asof.date().isoformat(),current_asof)
+                if x["season"]==season and x["league"].startswith("en."):
+                    primary[x["league"]]=(x["season"],selected)
+                    continue
             for m in selected:
                 matches.append({**m, "home": key_team(m["home"]), "away": key_team(m["away"]),
                                 "season": x["season"], "league": x["league"]})
         except (ValueError, OSError, TypeError):
             continue
+    if current_asof is not None:
+        from scripts.form_elvidge import current, season_of
+        season_now = season_of(current_asof)
+        replacement = current(data, current_asof,
+                              {k: v[1] for k, v in primary.items()}, key_team)
+        for league in sorted(set(primary) | set(replacement)):
+            for m in replacement.get(league) or primary[league][1]:
+                matches.append({**m, "home": key_team(m["home"]), "away": key_team(m["away"]),
+                                "season": season_now, "league": league})
     matches.extend(read_nationals(data / "form" / "national_team_results.csv"))
     # Cross-source duplicates are removed by team/date/score, not by league.
     seen = set()
@@ -514,7 +538,9 @@ def build_features(analysis, db, source_files, created=None):
         "source_snapshot_sha256": analysis.get("source_snapshot_sha256"),
         "created_at_utc": now.isoformat(),
         "cutoff_date_exclusive": cutoff,
-        "source": SOURCE + ("; OpenLigaDB (ODbL 1.0; https://www.openligadb.de)" if any(m.get("source")=="OpenLigaDB" for m in db) else ""),
+        "source": SOURCE + ("; OpenLigaDB (ODbL 1.0; https://www.openligadb.de)" if any(m.get("source")=="OpenLigaDB" for m in db) else "")
+                  + ("; English Football League Data, Sean Elvidge (CC BY 4.0; https://github.com/seanelvidge/England-football-results)"
+                     if any(m.get("source")=="Elvidge" for m in db) else ""),
         "league_files_read": source_files,
         "freshness_gate_version":"v36-21-days",
         "coverage_definition":"Aktuell: minst fem matcher, senaste match 1–21 dagar före observationen.",
@@ -538,6 +564,8 @@ def main():
     got = update_leagues(data, now, max(0, min(30, args.limit)))
     from scripts.v37_upstream import refresh as refresh_upstream
     refresh_upstream(data,now)
+    from scripts.form_elvidge import refresh as refresh_elvidge, SOURCE as ELVIDGE
+    refresh_elvidge(data,now)
     db, nfiles = read_db(data,current_asof=now)
     created = 0
     for f in sorted((data / "analysis").glob("*.json")):
