@@ -1,0 +1,32 @@
+name: Engångstest – API-Football historik och frånvaro (krypterad utdata)
+on:
+  push:
+    branches: [claude/apifootball-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m scripts.apifootball_probe
+      - name: Kryptera
+        run: |
+          gzip -9 probe.json
+          openssl rand -hex 32 > k.txt
+          openssl enc -aes-256-cbc -pbkdf2 -in probe.json.gz -out data.enc -pass file:k.txt
+          openssl pkeyutl -encrypt -pubin -inkey .github/keys/history-streck-public.key.txt -pkeyopt rsa_padding_mode:oaep -in k.txt -out k.enc
+          shred -u k.txt probe.json.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apifootball-probe-krypterad
+          path: |
+            data.enc
+            k.enc
+          retention-days: 1
