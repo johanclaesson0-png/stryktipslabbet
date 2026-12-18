@@ -1,0 +1,57 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skrällsystem · Stryktipslabbet</title>
+<style>body{background:#101d2b;color:#f0f5fa;font:16px/1.5 system-ui,sans-serif;margin:0 auto;padding:20px;max-width:1050px}a{color:#72dfb3}h1{font-size:1.7rem}h2{font-size:1.2rem}section{background:#172b3b;border:1px solid #334858;border-radius:12px;padding:16px;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{padding:6px 8px;border-bottom:1px solid #2c4253;text-align:left}td.s{font-weight:700;letter-spacing:.15em}.muted{color:#b9ccda}.warn{color:#ffd3a5}.ok{color:#9be7c4}.wrap{overflow-x:auto}</style></head>
+<body><nav><a href="index.html">Startsida</a> · <a href="matcher.html">Matcher</a> · <a href="truppkoll.html">Truppkoll</a> · <a href="laboratorium.html">Laboratorium</a></nav>
+<h1>Skrällsystem – marknad mot folkets streck</h1>
+<p class="muted">Experimentellt och förregistrerat. Systemet räknas om automatiskt från senaste publicerade odds och streck. Inget spel lämnas in automatiskt. Okänt visas som okänt.</p>
+<p id="status" role="status">Hämtar odds och streck…</p>
+
+<section><h2>Veckans system (1 728 rader: 3 hel- och 6 halvgarderingar)</h2>
+<div class="wrap"><table><thead><tr><th>#</th><th>Match</th><th>Odds-% 1/X/2</th><th>Streck-% 1/X/2</th><th>Skräll (E)</th><th>Marknad (A)</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="summary"></p>
+<p class="muted"><b>A marknad:</b> garderar de matcher där favoriten är svagast och väljer tecken efter marknadens sannolikhet. <b>E skräll:</b> väljer tecken efter sannolikhet² / streck, alltså tecken som marknaden tror på men folket underspelar, och garderar där det näst bästa tecknet ligger nära det bästa. Odds räknas om till sannolikheter med proportionell borttagning av spelbolagets marginal.</p></section>
+
+<section><h2>Vad historiken visar (Svenska Spels egna data 2022–2026)</h2>
+<ul>
+<li>3 376 matcher i 263 omgångar med Svenska Spels öppningsodds, folkets slutliga streck och facit.</li>
+<li><b>Folket träffar sämre än oddsen:</b> Brier 0,618 för streck mot 0,608 för odds, stabilt över omgångarna.</li>
+<li><b>Folket överspelar hemmaseger</b> (46 % av strecken, 44 % utfall) och underspelar kryss (24 % mot 25 %).</li>
+<li><b>Underspelade tecken träffar så ofta som oddsen säger</b>, men delar potten med färre. Där oddsen var 1,2–1,5 gånger strecken var andelen av potten per träff ungefär 1,4 gånger så stor.</li>
+<li><b>Streck räcker för att uppskatta utdelningen.</b> Uppskattat och verkligt antal vinnare korrelerar 0,96–0,99 i alla vinstklasser (241 omgångar).</li>
+<li><b>Kronologiskt test</b> (regel fastställd på 2022–23, prövad på 2024–26, 147 kuponger, 1 728 rader): E gav 0,88 kr tillbaka per krona mot 0,51 för A och vann även träningsperioden (0,63 mot 0,45). E får ca 0,4 färre rätt per kupong, och 13 rätt kommer ca 27 % mer sällan. Ingen av reglerna var lönsam över 1 kr per krona.</li>
+</ul>
+<p class="muted">Resultat i kronor styrs av få stora vinster. Detta är en hypotes som utvärderas på nya omgångar, inte ett bevis.</p></section>
+
+<section id="franvaro"><h2>Manuell frånvarokoll omgång 4984 (granskad 18 dec kväll)</h2>
+<p class="muted">Sammanfattning av offentliga presskonferenser och förhandsartiklar. Inga licensierade spelardata. Kontrollera startelvorna före avspark. Oddsen tar normalt redan hänsyn till kända skador.</p>
+<ul>
+<li><b>Liverpool–Tottenham:</b> van Dijk osäker (knä), Gravenberch, Ekitike och Endo borta. Tottenham saknar Tosin och Williams-Barnett, men van Hecke och Tonali är tillbaka. <a href="https://www.fantasyfootballscout.co.uk/2026/12/18/fpl-gameweek-16-team-news-fridays-live-injury-updates-3">Källa</a></li>
+<li><b>Man City–Hull:</b> alla utom Kovacic tillgängliga. Haaland vilade i ligacupen i veckan och väntas spela. Hull saknar McBurnie och Giles. <a href="https://www.mancity.com/news/mens/enzo-maresca-on-importance-of-erling-haaland-rest-63933187">Källa</a></li>
+<li><b>Burnley–Stoke:</b> Burnley har en skadekris med upp till nio spelare borta. <a href="https://www.livescore.com/en/news/football/england-championship/predictions/championship-predictions-all-12-matchday-22-games/">Källa</a></li>
+<li><b>Norwich–Wolves:</b> fem spelare borta hos Norwich, fyra hos Wolves. <a href="https://www.livescore.com/en/news/football/england-championship/predictions/norwich-vs-wolves-predictions-19-12-2026/">Källa</a></li>
+<li><b>Derby–Lincoln:</b> Derby saknar Ryan Hedges. Övriga matcher: inga större uppgifter hittade (okänt, inte skadefritt).</li>
+</ul>
+<h3>Nyckelspelare: Man City utan Haaland</h3>
+<p>Sedan 2022/23 har City vunnit 14 av 18 Premier League-matcher utan Haaland (78 %), alltså ungefär lika ofta som med honom. Det finns en felkälla: han vilas oftast mot svagare motstånd. Därför ändras inte tecknet. <a href="https://theanalyst.com/articles/leeds-0-1-man-city-stats-semenyo-winner-two-points-top">Källa</a></p></section>
+
+<section><h2>API-Football (gratisplan)</h2><p>Testat 18 december: planen ger bara säsongerna 2022–2024. Säsongen 2026/27 är spärrad, så aktuell frånvaro kan inte hämtas automatiskt. Historisk spelarpåverkan går att bygga för 2022–2024 med högst 100 anrop per dag.</p></section>
+
+<script>
+const S="1X2";
+function devig(o){const q=o.map(x=>1/x),t=q.reduce((a,b)=>a+b,0);return q.map(x=>x/t)}
+function build(M,lam,mode){const sc=M.map(({q,s})=>q.map((v,k)=>Math.pow(v,1+lam)/Math.pow(s[k],lam)));const rk=sc.map(x=>[0,1,2].sort((a,b)=>x[b]-x[a]));
+ let order=[...M.keys()];if(mode==="q")order.sort((a,b)=>Math.max(...M[a].q)-Math.max(...M[b].q));else order.sort((a,b)=>sc[b][rk[b][1]]/sc[b][rk[b][0]]-sc[a][rk[a][1]]/sc[a][rk[a][0]]);
+ const full=new Set(order.slice(0,3)),half=new Set(order.slice(3,9));return rk.map((r,i)=>full.has(i)?r:half.has(i)?r.slice(0,2):r.slice(0,1))}
+function fmt(set){return [...set].sort().map(k=>S[k]).join(" ")}
+fetch("./data/latest.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{
+ const ms=d.matches||[];if(ms.length!==13)throw Error("Kupongen har inte 13 matcher");
+ const M=ms.map(m=>{if(!m.odds||m.odds.length!==3||!m.streck||m.streck.length!==3)throw Error("Odds eller streck saknas för match "+m.number);
+  const q=devig(m.odds),t=m.streck.reduce((a,b)=>a+b,0);return {q,s:m.streck.map(v=>Math.max(v/t,.005))}});
+ const E=build(M,1,"s"),A=build(M,0,"q");let pE=1,pA=1,vE=1,vA=1;
+ document.getElementById("rows").innerHTML=ms.map((m,i)=>{const {q,s}=M[i];pE*=E[i].reduce((a,k)=>a+q[k],0);pA*=A[i].reduce((a,k)=>a+q[k],0);vE*=E[i].reduce((a,k)=>a+q[k]/s[k],0);vA*=A[i].reduce((a,k)=>a+q[k]/s[k],0);
+  return `<tr><td>${m.number}</td><td>${m.home}–${m.away}</td><td>${q.map(v=>Math.round(100*v)).join("/")}</td><td>${s.map(v=>Math.round(100*v)).join("/")}</td><td class="s">${fmt(E[i])}</td><td class="s muted">${fmt(A[i])}</td></tr>`}).join("");
+ document.getElementById("summary").innerHTML=`Chans till 13 rätt enligt oddsen: <b>E ${(100*pE).toFixed(1)} %</b> mot A ${(100*pA).toFixed(1)} %. Förväntad utdelning vid 13 rätt enligt strecken: E ≈ <b>${(vE/vA).toFixed(2)} ×</b> A.`;
+ const when=new Date(d.observed_at_utc).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm"});
+ const close=new Date(d.reg_close_time).toLocaleString("sv-SE",{timeZone:"Europe/Stockholm"});
+ document.getElementById("status").innerHTML=`Omgång ${d.draw_number} · odds och streck från ${when} · spelstopp ${close}`;
+}).catch(e=>{document.getElementById("status").innerHTML=`<span class="warn">Kunde inte räkna systemet: ${String(e.message||e)}. Inget system visas hellre än ett felaktigt.</span>`});
+</script></body></html>
