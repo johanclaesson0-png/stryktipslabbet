@@ -103,6 +103,7 @@ def main(test_now=None):
 
     shutil.copy2(root/"infor-spelstopp.html",dest/"infor-spelstopp.html")
     shutil.copy2(root/"truppkoll.html",dest/"truppkoll.html")
+    shutil.copy2(root/"skrallsystem.html",dest/"skrallsystem.html")
 
     # Only validated aggregate market-audit counters go into public Pages.
     # Never copy feed records, raw player responses, or unreviewed credentials.
