@@ -1,0 +1,392 @@
+{
+  "schema": "v44-experiment-v1",
+  "rules": "v44-first-30-to-120m-v1",
+  "model_rules": "v42-fixed-2026-12-06",
+  "mode": "prospective",
+  "draw_number": 4984,
+  "observed_at": "2026-12-19T14:08:51.704234+00:00",
+  "reg_close_time": "2026-12-19T14:59:00+00:00",
+  "generated_at": "2026-12-19T14:09:22.025170+00:00",
+  "source_snapshot_sha256": "a6e1ab79d2a60e9ff80e6eda870866a38ae0afb10bc37676ca9f932a0dc33ee2",
+  "training": [
+    {
+      "draw": 4979,
+      "result_seen": "2026-11-15T00:20:12.549216+00:00",
+      "record_sha256": "9749085c6e9bae5dcfd05f30a74f828460a37d2c11871c1b33c2d31c79e451fc"
+    },
+    {
+      "draw": 4980,
+      "result_seen": "2026-11-21T21:39:16.049194+00:00",
+      "record_sha256": "78dd9b872bd2ccecf781dbd2de0c819c7862ddb108c8ac81d0c408da2e6fc57b"
+    },
+    {
+      "draw": 4981,
+      "result_seen": "2026-11-28T20:13:47.872185+00:00",
+      "record_sha256": "8b9be1fffd8485579988c359ed14065f29fe48cc276e21c6cd3c2c53555b4601"
+    },
+    {
+      "draw": 4982,
+      "result_seen": "2026-12-05T22:43:16.356640+00:00",
+      "record_sha256": "fe1288bcb3723239a88f2f60e0fba5d56d36e143fdf25b79ea5dcfdef5da2185"
+    },
+    {
+      "draw": 4983,
+      "result_seen": "2026-12-13T03:19:24.769383+00:00",
+      "record_sha256": "e5102778c0df5fbea143695964e407771d2d75622a92fd0fd3e6da73a8beae14"
+    }
+  ],
+  "weights": {
+    "indicators": {
+      "1:movement": [
+        -0.0014252741636363666,
+        -0.006303771418181816,
+        0.0077290455454545465
+      ]
+    },
+    "form": {}
+  },
+  "matches": [
+    {
+      "number": 1,
+      "home": "Liverpool",
+      "away": "Tottenham",
+      "market_p": [
+        0.50442993,
+        0.244648516,
+        0.250921555
+      ],
+      "categories": {
+        "indicators": null,
+        "form": "even"
+      },
+      "predictions": {
+        "indicators": [
+          0.50442993,
+          0.244648516,
+          0.250921555
+        ],
+        "form": [
+          0.50442993,
+          0.244648516,
+          0.250921555
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "home": "Manchester City",
+      "away": "Hull",
+      "market_p": [
+        0.794523897,
+        0.130301919,
+        0.075174184
+      ],
+      "categories": {
+        "indicators": "1:movement",
+        "form": "away"
+      },
+      "predictions": {
+        "indicators": [
+          0.7930986228652036,
+          0.12399814758632718,
+          0.08290322954846921
+        ],
+        "form": [
+          0.794523897,
+          0.130301919,
+          0.075174184
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "home": "Leeds",
+      "away": "Fulham",
+      "market_p": [
+        0.502392344,
+        0.279904306,
+        0.217703349
+      ],
+      "categories": {
+        "indicators": "1:movement",
+        "form": "home"
+      },
+      "predictions": {
+        "indicators": [
+          0.5009670703555477,
+          0.2736005348653678,
+          0.2254323947790845
+        ],
+        "form": [
+          0.502392344,
+          0.279904306,
+          0.217703349
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "home": "Bournemouth",
+      "away": "Coventry",
+      "market_p": [
+        0.682283375,
+        0.187627928,
+        0.130088697
+      ],
+      "categories": {
+        "indicators": "1:movement",
+        "form": "even"
+      },
+      "predictions": {
+        "indicators": [
+          0.6808581008611221,
+          0.18132415658841178,
+          0.13781774255046608
+        ],
+        "form": [
+          0.682283375,
+          0.187627928,
+          0.130088697
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "home": "Burnley",
+      "away": "Stoke",
+      "market_p": [
+        0.366904799,
+        0.275702749,
+        0.357392452
+      ],
+      "categories": {
+        "indicators": null,
+        "form": "away"
+      },
+      "predictions": {
+        "indicators": [
+          0.366904799,
+          0.275702749,
+          0.357392452
+        ],
+        "form": [
+          0.366904799,
+          0.275702749,
+          0.357392452
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "home": "Derby",
+      "away": "Lincoln",
+      "market_p": [
+        0.411998863,
+        0.280636906,
+        0.307364231
+      ],
+      "categories": {
+        "indicators": null,
+        "form": "even"
+      },
+      "predictions": {
+        "indicators": [
+          0.411998863,
+          0.280636906,
+          0.307364231
+        ],
+        "form": [
+          0.411998863,
+          0.280636906,
+          0.307364231
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "home": "Middlesbrough",
+      "away": "Portsmouth",
+      "market_p": [
+        0.668709947,
+        0.20200613,
+        0.129283923
+      ],
+      "categories": {
+        "indicators": "1:combined",
+        "form": "home"
+      },
+      "predictions": {
+        "indicators": [
+          0.668709947,
+          0.20200613,
+          0.129283923
+        ],
+        "form": [
+          0.668709947,
+          0.20200613,
+          0.129283923
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "home": "Norwich",
+      "away": "Wolverhampton",
+      "market_p": [
+        0.307564422,
+        0.261845387,
+        0.430590191
+      ],
+      "categories": {
+        "indicators": "2:movement",
+        "form": "away"
+      },
+      "predictions": {
+        "indicators": [
+          0.307564422,
+          0.261845387,
+          0.430590191
+        ],
+        "form": [
+          0.307564422,
+          0.261845387,
+          0.430590191
+        ]
+      }
+    },
+    {
+      "number": 9,
+      "home": "Southampton",
+      "away": "Blackburn",
+      "market_p": [
+        0.631541041,
+        0.210056042,
+        0.158402917
+      ],
+      "categories": {
+        "indicators": "1:movement",
+        "form": "even"
+      },
+      "predictions": {
+        "indicators": [
+          0.630115766859277,
+          0.20375227058922737,
+          0.1661319625514957
+        ],
+        "form": [
+          0.631541041,
+          0.210056042,
+          0.158402917
+        ]
+      }
+    },
+    {
+      "number": 10,
+      "home": "Wrexham",
+      "away": "Queens Park Rangers",
+      "market_p": [
+        0.405514459,
+        0.288096839,
+        0.306388702
+      ],
+      "categories": {
+        "indicators": null,
+        "form": "even"
+      },
+      "predictions": {
+        "indicators": [
+          0.405514459,
+          0.288096839,
+          0.306388702
+        ],
+        "form": [
+          0.405514459,
+          0.288096839,
+          0.306388702
+        ]
+      }
+    },
+    {
+      "number": 11,
+      "home": "Leyton Orient",
+      "away": "Notts County",
+      "market_p": [
+        0.383679313,
+        0.280601288,
+        0.335719399
+      ],
+      "categories": {
+        "indicators": null,
+        "form": "home"
+      },
+      "predictions": {
+        "indicators": [
+          0.383679313,
+          0.280601288,
+          0.335719399
+        ],
+        "form": [
+          0.383679313,
+          0.280601288,
+          0.335719399
+        ]
+      }
+    },
+    {
+      "number": 12,
+      "home": "Reading",
+      "away": "Leicester",
+      "market_p": [
+        0.386143951,
+        0.257076658,
+        0.356779392
+      ],
+      "categories": {
+        "indicators": null,
+        "form": "away"
+      },
+      "predictions": {
+        "indicators": [
+          0.386143951,
+          0.257076658,
+          0.356779392
+        ],
+        "form": [
+          0.386143951,
+          0.257076658,
+          0.356779392
+        ]
+      }
+    },
+    {
+      "number": 13,
+      "home": "Wigan",
+      "away": "Peterborough",
+      "market_p": [
+        0.414995465,
+        0.263025295,
+        0.32197924
+      ],
+      "categories": {
+        "indicators": null,
+        "form": "home"
+      },
+      "predictions": {
+        "indicators": [
+          0.414995465,
+          0.263025295,
+          0.32197924
+        ],
+        "form": [
+          0.414995465,
+          0.263025295,
+          0.32197924
+        ]
+      }
+    }
+  ],
+  "model_effect": 0,
+  "status": "experimental",
+  "warning": "Experiment; inte ordinarie tipsmodell. Första verifierade körning inom 30–120 min före stopp.",
+  "report_sha256": "9788ff54a93e18c00d27c9abf826bfa71bdabd1cf33936c07c1b2faba800a2b7"
+}
