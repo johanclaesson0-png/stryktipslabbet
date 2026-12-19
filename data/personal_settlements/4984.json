@@ -1,0 +1,56 @@
+{
+  "schema": "stryktipslabbet-personal-settlement-v1",
+  "draw_number": 4984,
+  "source_observed_at_utc": "2026-12-19T14:40:53.971029+00:00",
+  "source_snapshot_sha256": "5190b70e4cf8b76240d85fa13b74a158d47c464c62706b4744835292476ecf84",
+  "result_sha256": "29c7738b01710600271fc3956178f70cb835fb1a0b7a32f0a3156609e0068d8b",
+  "outcome": "111XXX111121X",
+  "payouts": {
+    "13": 90187.0,
+    "12": 1171.0,
+    "11": 70.0,
+    "10": 20.0
+  },
+  "hypothetical": true,
+  "systems": [
+    {
+      "key": "balanserad",
+      "name": "Balanserad",
+      "cost": 96,
+      "count_by_correct": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0
+      },
+      "paid": 0.0,
+      "net": -96.0
+    },
+    {
+      "key": "varde",
+      "name": "Streckvärde – experiment",
+      "cost": 96,
+      "count_by_correct": {
+        "10": 2,
+        "11": 0,
+        "12": 0,
+        "13": 0
+      },
+      "paid": 40.0,
+      "net": -56.0
+    },
+    {
+      "key": "skrall",
+      "name": "Skräll – experiment",
+      "cost": 96,
+      "count_by_correct": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0
+      },
+      "paid": 0.0,
+      "net": -96.0
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema": "stryktipslabbet-evidence-gate-v19",
-  "generated_at_utc": "2026-12-19T18:51:36.971457+00:00",
+  "generated_at_utc": "2026-12-19T22:07:49.996161+00:00",
   "source_rule": "Latest verified market snapshot at least 30 minutes before draw close",
   "period_rule": "All model outputs must have been generated before close, from exactly the selected market snapshot",
   "factors": [
@@ -90,11 +90,11 @@
       "baseline_top1": null,
       "factor_top1": null,
       "brier_gain_ci95": null,
-      "system_rounds": 5,
+      "system_rounds": 6,
       "system_deltas": {
         "100": {
-          "rounds": 5,
-          "changed_systems": 4,
+          "rounds": 6,
+          "changed_systems": 5,
           "baseline_10plus": 1,
           "factor_10plus": 1,
           "baseline_13": 0,
@@ -102,10 +102,10 @@
           "total_net_difference": 0.0
         },
         "1800": {
-          "rounds": 5,
-          "changed_systems": 4,
-          "baseline_10plus": 5,
-          "factor_10plus": 3,
+          "rounds": 6,
+          "changed_systems": 5,
+          "baseline_10plus": 6,
+          "factor_10plus": 4,
           "baseline_13": 0,
           "factor_13": 0,
           "total_net_difference": -1548.0
@@ -114,10 +114,10 @@
     }
   ],
   "coverage": {
-    "frozen_draws_with_result": 5,
+    "frozen_draws_with_result": 6,
     "draws_with_form_inputs": 3,
     "draws_with_player_inputs": 0,
-    "draws_with_value_inputs": 5
+    "draws_with_value_inputs": 6
   },
   "policy": {
     "min_draws_for_review": 30,

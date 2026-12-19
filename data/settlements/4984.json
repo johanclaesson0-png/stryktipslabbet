@@ -1,0 +1,157 @@
+{
+  "schema": "stryktipslabbet-settlement-v1",
+  "draw_number": 4984,
+  "forecast_observed_at_utc": "2026-12-19T14:40:53.971029+00:00",
+  "result_observed_at_utc": "2026-12-19T22:07:38.876551+00:00",
+  "source_snapshot_sha256": "5190b70e4cf8b76240d85fa13b74a158d47c464c62706b4744835292476ecf84",
+  "official_result_sha256": "29c7738b01710600271fc3956178f70cb835fb1a0b7a32f0a3156609e0068d8b",
+  "outcome": "111XXX111121X",
+  "payouts": {
+    "13": 90187.0,
+    "12": 1171.0,
+    "11": 70.0,
+    "10": 20.0
+  },
+  "systems": [
+    {
+      "key": "balanserad",
+      "name": "Balanserad",
+      "cost": 1458,
+      "correct_rows": {
+        "10": 72,
+        "11": 13,
+        "12": 1,
+        "13": 0
+      },
+      "paid": 3521.0,
+      "net": 2063.0
+    },
+    {
+      "key": "varde",
+      "name": "Streckvärde – experiment",
+      "cost": 1728,
+      "correct_rows": {
+        "10": 4,
+        "11": 0,
+        "12": 0,
+        "13": 0
+      },
+      "paid": 80.0,
+      "net": -1648.0
+    },
+    {
+      "key": "skrall",
+      "name": "Skräll – experiment",
+      "cost": 1728,
+      "correct_rows": {
+        "10": 4,
+        "11": 0,
+        "12": 0,
+        "13": 0
+      },
+      "paid": 80.0,
+      "net": -1648.0
+    }
+  ],
+  "forecast_quality": {
+    "n": 13,
+    "top_pick_correct": 7,
+    "mean_brier": 0.5543352,
+    "mean_log_loss": 0.9331508,
+    "matches": [
+      {
+        "number": 1,
+        "outcome": "1",
+        "predicted": "1",
+        "brier": 0.36840422,
+        "log_loss": 0.68432634
+      },
+      {
+        "number": 2,
+        "outcome": "1",
+        "predicted": "1",
+        "brier": 0.05892437,
+        "log_loss": 0.21859476
+      },
+      {
+        "number": 3,
+        "outcome": "1",
+        "predicted": "1",
+        "brier": 0.38581288,
+        "log_loss": 0.70426166
+      },
+      {
+        "number": 4,
+        "outcome": "X",
+        "predicted": "1",
+        "brier": 1.15735795,
+        "log_loss": 1.68545302
+      },
+      {
+        "number": 5,
+        "outcome": "X",
+        "predicted": "1",
+        "brier": 0.77950057,
+        "log_loss": 1.27577292
+      },
+      {
+        "number": 6,
+        "outcome": "X",
+        "predicted": "1",
+        "brier": 0.77164677,
+        "log_loss": 1.25502798
+      },
+      {
+        "number": 7,
+        "outcome": "1",
+        "predicted": "1",
+        "brier": 0.16883217,
+        "log_loss": 0.404529
+      },
+      {
+        "number": 8,
+        "outcome": "1",
+        "predicted": "2",
+        "brier": 0.73502712,
+        "log_loss": 1.18265122
+      },
+      {
+        "number": 9,
+        "outcome": "1",
+        "predicted": "1",
+        "brier": 0.20838124,
+        "log_loss": 0.4646451
+      },
+      {
+        "number": 10,
+        "outcome": "1",
+        "predicted": "1",
+        "brier": 0.52730288,
+        "log_loss": 0.89835303
+      },
+      {
+        "number": 11,
+        "outcome": "2",
+        "predicted": "1",
+        "brier": 0.66721561,
+        "log_loss": 1.09147959
+      },
+      {
+        "number": 12,
+        "outcome": "1",
+        "predicted": "1",
+        "brier": 0.57019919,
+        "log_loss": 0.95154505
+      },
+      {
+        "number": 13,
+        "outcome": "X",
+        "predicted": "1",
+        "brier": 0.80775228,
+        "log_loss": 1.31432086
+      }
+    ]
+  },
+  "hypothetical": true,
+  "note": "Rättat experiment: hypotetiska matematiska system, inga bekräftade spelade insatser."
+}
