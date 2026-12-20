@@ -1,0 +1,2464 @@
+{
+  "schema": "stryktipslabbet-team-form-v1",
+  "draw_number": 4985,
+  "source_observed_at_utc": "2026-12-20T20:46:46.546735+00:00",
+  "reg_close_time": "2026-12-26T14:59:00+00:00",
+  "source_snapshot_sha256": "55457139f4086d6da597b2f445ff879c73d31b244a8b01ac786d628f64db3896",
+  "created_at_utc": "2026-12-20T20:46:53.942421+00:00",
+  "cutoff_date_exclusive": "2026-12-20",
+  "source": "OpenFootball football.json · CC0 1.0; OpenLigaDB (ODbL 1.0; https://www.openligadb.de); English Football League Data, Sean Elvidge (CC BY 4.0; https://github.com/seanelvidge/England-football-results)",
+  "league_files_read": 79,
+  "freshness_gate_version": "v36-21-days",
+  "coverage_definition": "Aktuell: minst fem matcher, senaste match 1–21 dagar före observationen.",
+  "historical_complete_matches": 13,
+  "complete_matches": 13,
+  "partial_matches": 0,
+  "missing_matches": 0,
+  "matches": [
+    {
+      "number": 1,
+      "home": "Newcastle",
+      "away": "Manchester City",
+      "market_p": [
+        0.242348219,
+        0.230807827,
+        0.526843954
+      ],
+      "streck": [
+        50.0,
+        22.0,
+        28.0
+      ],
+      "home_form": {
+        "canonical_name": "newcastle united",
+        "games_available": 202,
+        "last5": {
+          "n": 5,
+          "points_per_game": 2.4,
+          "goals_for_per_game": 2.0,
+          "goals_against_per_game": 0.6,
+          "wins": 4,
+          "draws": 0,
+          "losses": 1
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 1.7,
+          "goals_for_per_game": 1.5,
+          "goals_against_per_game": 0.8,
+          "wins": 5,
+          "draws": 2,
+          "losses": 3
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "brentford",
+            "goals_for": 4,
+            "goals_against": 1,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-12",
+            "opponent": "ipswich town",
+            "goals_for": 3,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-06",
+            "opponent": "sunderland",
+            "goals_for": 0,
+            "goals_against": 1,
+            "outcome": "F",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-02",
+            "opponent": "manchester united",
+            "goals_for": 2,
+            "goals_against": 1,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-11-29",
+            "opponent": "brighton hove albion",
+            "goals_for": 1,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.1"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 0.8,
+          "goals_for_per_game": 0.8,
+          "goals_against_per_game": 1.2,
+          "wins": 1,
+          "draws": 1,
+          "losses": 3
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "VVFVV"
+      },
+      "away_form": {
+        "canonical_name": "manchester city",
+        "games_available": 205,
+        "last5": {
+          "n": 5,
+          "points_per_game": 1.8,
+          "goals_for_per_game": 2.0,
+          "goals_against_per_game": 1.4,
+          "wins": 2,
+          "draws": 3,
+          "losses": 0
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 1.3,
+          "goals_for_per_game": 1.6,
+          "goals_against_per_game": 1.6,
+          "wins": 3,
+          "draws": 4,
+          "losses": 3
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "hull",
+            "goals_for": 2,
+            "goals_against": 1,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-12",
+            "opponent": "chelsea",
+            "goals_for": 3,
+            "goals_against": 3,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "brentford",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-02",
+            "opponent": "leeds united",
+            "goals_for": 2,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-11-29",
+            "opponent": "arsenal",
+            "goals_for": 2,
+            "goals_against": 2,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.1"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 1.0,
+          "goals_for_per_game": 1.6,
+          "goals_against_per_game": 1.6,
+          "wins": 1,
+          "draws": 2,
+          "losses": 2
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "OVOOV"
+      },
+      "h2h_last5": 5,
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      }
+    },
+    {
+      "number": 2,
+      "home": "Hull",
+      "away": "Liverpool",
+      "market_p": [
+        0.176040318,
+        0.222579713,
+        0.601379969
+      ],
+      "streck": [
+        47.0,
+        26.0,
+        27.0
+      ],
+      "home_form": {
+        "canonical_name": "hull",
+        "games_available": 245,
+        "last5": {
+          "n": 5,
+          "points_per_game": 2.0,
+          "goals_for_per_game": 1.8,
+          "goals_against_per_game": 1.0,
+          "wins": 3,
+          "draws": 1,
+          "losses": 1
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 1.5,
+          "goals_for_per_game": 1.4,
+          "goals_against_per_game": 1.0,
+          "wins": 4,
+          "draws": 3,
+          "losses": 3
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "manchester city",
+            "goals_for": 1,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-14",
+            "opponent": "tottenham hotspur",
+            "goals_for": 2,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "bournemouth",
+            "goals_for": 2,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-02",
+            "opponent": "nottingham forest",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-11-29",
+            "opponent": "crystal palace",
+            "goals_for": 3,
+            "goals_against": 2,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.1"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 1.8,
+          "goals_for_per_game": 1.6,
+          "goals_against_per_game": 0.8,
+          "wins": 2,
+          "draws": 3,
+          "losses": 0
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "VOVVF"
+      },
+      "away_form": {
+        "canonical_name": "liverpool",
+        "games_available": 204,
+        "last5": {
+          "n": 5,
+          "points_per_game": 1.6,
+          "goals_for_per_game": 1.0,
+          "goals_against_per_game": 1.2,
+          "wins": 2,
+          "draws": 2,
+          "losses": 1
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 2.0,
+          "goals_for_per_game": 1.6,
+          "goals_against_per_game": 0.9,
+          "wins": 6,
+          "draws": 2,
+          "losses": 2
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "tottenham hotspur",
+            "goals_for": 2,
+            "goals_against": 1,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-12",
+            "opponent": "leeds united",
+            "goals_for": 0,
+            "goals_against": 0,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "chelsea",
+            "goals_for": 0,
+            "goals_against": 3,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-02",
+            "opponent": "sunderland",
+            "goals_for": 2,
+            "goals_against": 1,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-11-29",
+            "opponent": "everton",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.1"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 2.0,
+          "goals_for_per_game": 1.4,
+          "goals_against_per_game": 1.2,
+          "wins": 3,
+          "draws": 1,
+          "losses": 1
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "OVFOV"
+      },
+      "h2h_last5": 0,
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      }
+    },
+    {
+      "number": 3,
+      "home": "Everton",
+      "away": "Sunderland",
+      "market_p": [
+        0.519219916,
+        0.269705901,
+        0.211074183
+      ],
+      "streck": [
+        46.0,
+        25.0,
+        29.0
+      ],
+      "home_form": {
+        "canonical_name": "everton",
+        "games_available": 203,
+        "last5": {
+          "n": 5,
+          "points_per_game": 0.4,
+          "goals_for_per_game": 1.0,
+          "goals_against_per_game": 2.2,
+          "wins": 0,
+          "draws": 2,
+          "losses": 3
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 0.9,
+          "goals_for_per_game": 1.1,
+          "goals_against_per_game": 1.8,
+          "wins": 2,
+          "draws": 3,
+          "losses": 5
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-13",
+            "opponent": "brighton hove albion",
+            "goals_for": 1,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-06",
+            "opponent": "fulham",
+            "goals_for": 2,
+            "goals_against": 2,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-02",
+            "opponent": "aston villa",
+            "goals_for": 1,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-11-29",
+            "opponent": "liverpool",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-11-23",
+            "opponent": "brentford",
+            "goals_for": 0,
+            "goals_against": 4,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.1"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 1.6,
+          "goals_for_per_game": 1.4,
+          "goals_against_per_game": 1.2,
+          "wins": 2,
+          "draws": 2,
+          "losses": 1
+        },
+        "last_match_date": "2026-12-13",
+        "form_last5": "FOFOF"
+      },
+      "away_form": {
+        "canonical_name": "sunderland",
+        "games_available": 192,
+        "last5": {
+          "n": 5,
+          "points_per_game": 1.0,
+          "goals_for_per_game": 0.8,
+          "goals_against_per_game": 1.2,
+          "wins": 1,
+          "draws": 2,
+          "losses": 2
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 0.9,
+          "goals_for_per_game": 0.6,
+          "goals_against_per_game": 1.3,
+          "wins": 2,
+          "draws": 3,
+          "losses": 5
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-13",
+            "opponent": "nottingham forest",
+            "goals_for": 2,
+            "goals_against": 2,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-06",
+            "opponent": "newcastle united",
+            "goals_for": 1,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-02",
+            "opponent": "liverpool",
+            "goals_for": 1,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-11-29",
+            "opponent": "tottenham hotspur",
+            "goals_for": 0,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-11-21",
+            "opponent": "aston villa",
+            "goals_for": 0,
+            "goals_against": 0,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.1"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 0.8,
+          "goals_for_per_game": 0.6,
+          "goals_against_per_game": 1.4,
+          "wins": 1,
+          "draws": 1,
+          "losses": 3
+        },
+        "last_match_date": "2026-12-13",
+        "form_last5": "OFFVO"
+      },
+      "h2h_last5": 2,
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 7,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 7,
+        "sample_size": 5
+      }
+    },
+    {
+      "number": 4,
+      "home": "Fulham",
+      "away": "Brighton",
+      "market_p": [
+        0.260981912,
+        0.260981912,
+        0.478036176
+      ],
+      "streck": [
+        46.0,
+        25.0,
+        29.0
+      ],
+      "home_form": {
+        "canonical_name": "fulham",
+        "games_available": 212,
+        "last5": {
+          "n": 5,
+          "points_per_game": 0.4,
+          "goals_for_per_game": 0.8,
+          "goals_against_per_game": 2.0,
+          "wins": 0,
+          "draws": 2,
+          "losses": 3
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 1.1,
+          "goals_for_per_game": 0.9,
+          "goals_against_per_game": 1.3,
+          "wins": 2,
+          "draws": 5,
+          "losses": 3
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "leeds united",
+            "goals_for": 0,
+            "goals_against": 3,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-12",
+            "opponent": "brentford",
+            "goals_for": 0,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-06",
+            "opponent": "everton",
+            "goals_for": 2,
+            "goals_against": 2,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-03",
+            "opponent": "tottenham hotspur",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-11-29",
+            "opponent": "bournemouth",
+            "goals_for": 1,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "home",
+            "competition": "en.1"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 1.0,
+          "goals_for_per_game": 0.8,
+          "goals_against_per_game": 1.2,
+          "wins": 1,
+          "draws": 2,
+          "losses": 2
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "FOOFF"
+      },
+      "away_form": {
+        "canonical_name": "brighton hove albion",
+        "games_available": 203,
+        "last5": {
+          "n": 5,
+          "points_per_game": 1.0,
+          "goals_for_per_game": 0.4,
+          "goals_against_per_game": 0.8,
+          "wins": 1,
+          "draws": 2,
+          "losses": 2
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 1.7,
+          "goals_for_per_game": 1.2,
+          "goals_against_per_game": 0.6,
+          "wins": 5,
+          "draws": 2,
+          "losses": 3
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-13",
+            "opponent": "everton",
+            "goals_for": 2,
+            "goals_against": 1,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "nottingham forest",
+            "goals_for": 0,
+            "goals_against": 0,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-02",
+            "opponent": "bournemouth",
+            "goals_for": 0,
+            "goals_against": 0,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-11-29",
+            "opponent": "newcastle united",
+            "goals_for": 0,
+            "goals_against": 1,
+            "outcome": "F",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-11-22",
+            "opponent": "hull",
+            "goals_for": 0,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.1"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 1.0,
+          "goals_for_per_game": 0.2,
+          "goals_against_per_game": 0.8,
+          "wins": 1,
+          "draws": 2,
+          "losses": 2
+        },
+        "last_match_date": "2026-12-13",
+        "form_last5": "FFOOV"
+      },
+      "h2h_last5": 5,
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 7,
+        "sample_size": 5
+      }
+    },
+    {
+      "number": 5,
+      "home": "Tottenham",
+      "away": "Bournemouth",
+      "market_p": [
+        0.444029511,
+        0.258129156,
+        0.297841333
+      ],
+      "streck": [
+        43.0,
+        28.0,
+        29.0
+      ],
+      "home_form": {
+        "canonical_name": "tottenham hotspur",
+        "games_available": 205,
+        "last5": {
+          "n": 5,
+          "points_per_game": 1.0,
+          "goals_for_per_game": 1.0,
+          "goals_against_per_game": 1.2,
+          "wins": 1,
+          "draws": 2,
+          "losses": 2
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 1.7,
+          "goals_for_per_game": 1.4,
+          "goals_against_per_game": 0.8,
+          "wins": 5,
+          "draws": 2,
+          "losses": 3
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "liverpool",
+            "goals_for": 1,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-14",
+            "opponent": "hull",
+            "goals_for": 0,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-06",
+            "opponent": "arsenal",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-03",
+            "opponent": "fulham",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-11-29",
+            "opponent": "sunderland",
+            "goals_for": 2,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.1"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 2.2,
+          "goals_for_per_game": 1.8,
+          "goals_against_per_game": 0.6,
+          "wins": 3,
+          "draws": 2,
+          "losses": 0
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "VOOFF"
+      },
+      "away_form": {
+        "canonical_name": "bournemouth",
+        "games_available": 209,
+        "last5": {
+          "n": 5,
+          "points_per_game": 1.0,
+          "goals_for_per_game": 0.8,
+          "goals_against_per_game": 1.6,
+          "wins": 1,
+          "draws": 2,
+          "losses": 2
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 2.0,
+          "goals_for_per_game": 1.5,
+          "goals_against_per_game": 0.9,
+          "wins": 6,
+          "draws": 2,
+          "losses": 2
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "coventry",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-13",
+            "opponent": "arsenal",
+            "goals_for": 1,
+            "goals_against": 4,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "hull",
+            "goals_for": 0,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-02",
+            "opponent": "brighton hove albion",
+            "goals_for": 0,
+            "goals_against": 0,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-11-29",
+            "opponent": "fulham",
+            "goals_for": 2,
+            "goals_against": 1,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.1"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 1.8,
+          "goals_for_per_game": 1.8,
+          "goals_against_per_game": 2.2,
+          "wins": 3,
+          "draws": 0,
+          "losses": 2
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "VOFFO"
+      },
+      "h2h_last5": 5,
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      }
+    },
+    {
+      "number": 6,
+      "home": "Ipswich",
+      "away": "Brentford",
+      "market_p": [
+        0.230158484,
+        0.235772106,
+        0.53406941
+      ],
+      "streck": [
+        44.0,
+        25.0,
+        31.0
+      ],
+      "home_form": {
+        "canonical_name": "ipswich town",
+        "games_available": 142,
+        "last5": {
+          "n": 5,
+          "points_per_game": 0.2,
+          "goals_for_per_game": 0.6,
+          "goals_against_per_game": 2.2,
+          "wins": 0,
+          "draws": 1,
+          "losses": 4
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 0.6,
+          "goals_for_per_game": 1.1,
+          "goals_against_per_game": 2.0,
+          "wins": 1,
+          "draws": 3,
+          "losses": 6
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-12",
+            "opponent": "newcastle united",
+            "goals_for": 0,
+            "goals_against": 3,
+            "outcome": "F",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "leeds united",
+            "goals_for": 1,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-01",
+            "opponent": "coventry",
+            "goals_for": 0,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-11-28",
+            "opponent": "aston villa",
+            "goals_for": 2,
+            "goals_against": 2,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-11-21",
+            "opponent": "tottenham hotspur",
+            "goals_for": 0,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.1"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 1.0,
+          "goals_for_per_game": 1.2,
+          "goals_against_per_game": 1.8,
+          "wins": 1,
+          "draws": 2,
+          "losses": 2
+        },
+        "last_match_date": "2026-12-12",
+        "form_last5": "FOFFF"
+      },
+      "away_form": {
+        "canonical_name": "brentford",
+        "games_available": 202,
+        "last5": {
+          "n": 5,
+          "points_per_game": 1.6,
+          "goals_for_per_game": 1.8,
+          "goals_against_per_game": 1.2,
+          "wins": 2,
+          "draws": 2,
+          "losses": 1
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 1.5,
+          "goals_for_per_game": 1.7,
+          "goals_against_per_game": 1.1,
+          "wins": 4,
+          "draws": 3,
+          "losses": 3
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "newcastle united",
+            "goals_for": 1,
+            "goals_against": 4,
+            "outcome": "F",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-12",
+            "opponent": "fulham",
+            "goals_for": 2,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "manchester city",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-12-02",
+            "opponent": "arsenal",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.1"
+          },
+          {
+            "date": "2026-11-28",
+            "opponent": "manchester united",
+            "goals_for": 4,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.1"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 1.6,
+          "goals_for_per_game": 1.8,
+          "goals_against_per_game": 1.0,
+          "wins": 2,
+          "draws": 2,
+          "losses": 1
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "VOOVF"
+      },
+      "h2h_last5": 2,
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 8,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      }
+    },
+    {
+      "number": 7,
+      "home": "Blackburn",
+      "away": "Birmingham",
+      "market_p": [
+        0.28125,
+        0.26953125,
+        0.44921875
+      ],
+      "streck": [
+        44.0,
+        27.0,
+        29.0
+      ],
+      "home_form": {
+        "canonical_name": "blackburn rovers",
+        "games_available": 248,
+        "last5": {
+          "n": 5,
+          "points_per_game": 0.8,
+          "goals_for_per_game": 1.2,
+          "goals_against_per_game": 1.8,
+          "wins": 1,
+          "draws": 1,
+          "losses": 3
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 1.1,
+          "goals_for_per_game": 1.2,
+          "goals_against_per_game": 1.8,
+          "wins": 3,
+          "draws": 2,
+          "losses": 5
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "southampton",
+            "goals_for": 2,
+            "goals_against": 3,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-12",
+            "opponent": "derby county",
+            "goals_for": 0,
+            "goals_against": 1,
+            "outcome": "F",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-08",
+            "opponent": "norwich",
+            "goals_for": 2,
+            "goals_against": 2,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "bolton wanderers",
+            "goals_for": 1,
+            "goals_against": 3,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-11-28",
+            "opponent": "charlton athletic",
+            "goals_for": 1,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 1.4,
+          "goals_for_per_game": 1.2,
+          "goals_against_per_game": 1.2,
+          "wins": 2,
+          "draws": 1,
+          "losses": 2
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "VFOFF"
+      },
+      "away_form": {
+        "canonical_name": "birmingham city",
+        "games_available": 251,
+        "last5": {
+          "n": 5,
+          "points_per_game": 0.8,
+          "goals_for_per_game": 1.4,
+          "goals_against_per_game": 2.2,
+          "wins": 1,
+          "draws": 1,
+          "losses": 3
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 1.6,
+          "goals_for_per_game": 1.7,
+          "goals_against_per_game": 1.4,
+          "wins": 5,
+          "draws": 1,
+          "losses": 4
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "west ham united",
+            "goals_for": 0,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-12",
+            "opponent": "portsmouth",
+            "goals_for": 1,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-08",
+            "opponent": "watford",
+            "goals_for": 3,
+            "goals_against": 3,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "charlton athletic",
+            "goals_for": 1,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-11-28",
+            "opponent": "bolton wanderers",
+            "goals_for": 2,
+            "goals_against": 4,
+            "outcome": "F",
+            "venue": "home",
+            "competition": "en.2"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 1.8,
+          "goals_for_per_game": 1.4,
+          "goals_against_per_game": 0.8,
+          "wins": 3,
+          "draws": 0,
+          "losses": 2
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "FFOVF"
+      },
+      "h2h_last5": 5,
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      }
+    },
+    {
+      "number": 8,
+      "home": "Cardiff",
+      "away": "Millwall",
+      "market_p": [
+        0.446776423,
+        0.245444263,
+        0.307779314
+      ],
+      "streck": [
+        44.0,
+        28.0,
+        28.0
+      ],
+      "home_form": {
+        "canonical_name": "cardiff city",
+        "games_available": 227,
+        "last5": {
+          "n": 5,
+          "points_per_game": 2.0,
+          "goals_for_per_game": 2.4,
+          "goals_against_per_game": 1.6,
+          "wins": 3,
+          "draws": 1,
+          "losses": 1
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 1.4,
+          "goals_for_per_game": 2.1,
+          "goals_against_per_game": 2.4,
+          "wins": 4,
+          "draws": 2,
+          "losses": 4
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "bristol city",
+            "goals_for": 4,
+            "goals_against": 1,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-12",
+            "opponent": "southampton",
+            "goals_for": 4,
+            "goals_against": 1,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-08",
+            "opponent": "west bromwich albion",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "lincoln city",
+            "goals_for": 3,
+            "goals_against": 2,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-11-29",
+            "opponent": "swansea city",
+            "goals_for": 0,
+            "goals_against": 3,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.2"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 2.0,
+          "goals_for_per_game": 3.0,
+          "goals_against_per_game": 2.8,
+          "wins": 3,
+          "draws": 1,
+          "losses": 1
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "FVOVV"
+      },
+      "away_form": {
+        "canonical_name": "millwall",
+        "games_available": 250,
+        "last5": {
+          "n": 5,
+          "points_per_game": 1.2,
+          "goals_for_per_game": 1.2,
+          "goals_against_per_game": 1.2,
+          "wins": 1,
+          "draws": 3,
+          "losses": 1
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 0.9,
+          "goals_for_per_game": 1.1,
+          "goals_against_per_game": 1.6,
+          "wins": 2,
+          "draws": 3,
+          "losses": 5
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "charlton athletic",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-12",
+            "opponent": "wolverhampton wanderers",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-08",
+            "opponent": "sheffield united",
+            "goals_for": 2,
+            "goals_against": 2,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "watford",
+            "goals_for": 2,
+            "goals_against": 1,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-11-28",
+            "opponent": "burnley",
+            "goals_for": 0,
+            "goals_against": 1,
+            "outcome": "F",
+            "venue": "home",
+            "competition": "en.2"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 0.8,
+          "goals_for_per_game": 0.8,
+          "goals_against_per_game": 2.0,
+          "wins": 1,
+          "draws": 1,
+          "losses": 3
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "FVOOO"
+      },
+      "h2h_last5": 5,
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      }
+    },
+    {
+      "number": 9,
+      "home": "Charlton",
+      "away": "Southampton",
+      "market_p": [
+        0.215565257,
+        0.242510914,
+        0.54192383
+      ],
+      "streck": [
+        44.0,
+        26.0,
+        30.0
+      ],
+      "home_form": {
+        "canonical_name": "charlton athletic",
+        "games_available": 112,
+        "last5": {
+          "n": 5,
+          "points_per_game": 1.0,
+          "goals_for_per_game": 0.8,
+          "goals_against_per_game": 1.2,
+          "wins": 1,
+          "draws": 2,
+          "losses": 2
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 1.1,
+          "goals_for_per_game": 1.1,
+          "goals_against_per_game": 1.3,
+          "wins": 3,
+          "draws": 2,
+          "losses": 5
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "millwall",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-12",
+            "opponent": "swansea city",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-08",
+            "opponent": "wrexham",
+            "goals_for": 0,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "birmingham city",
+            "goals_for": 2,
+            "goals_against": 1,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-11-28",
+            "opponent": "blackburn rovers",
+            "goals_for": 0,
+            "goals_against": 1,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.2"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 2.0,
+          "goals_for_per_game": 1.8,
+          "goals_against_per_game": 0.8,
+          "wins": 3,
+          "draws": 1,
+          "losses": 1
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "FVFOO"
+      },
+      "away_form": {
+        "canonical_name": "southampton",
+        "games_available": 229,
+        "last5": {
+          "n": 5,
+          "points_per_game": 1.4,
+          "goals_for_per_game": 1.6,
+          "goals_against_per_game": 2.2,
+          "wins": 2,
+          "draws": 1,
+          "losses": 2
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 1.5,
+          "goals_for_per_game": 1.6,
+          "goals_against_per_game": 1.5,
+          "wins": 4,
+          "draws": 3,
+          "losses": 3
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "blackburn rovers",
+            "goals_for": 3,
+            "goals_against": 2,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-12",
+            "opponent": "cardiff city",
+            "goals_for": 1,
+            "goals_against": 4,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-09",
+            "opponent": "burnley",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "wolverhampton wanderers",
+            "goals_for": 1,
+            "goals_against": 4,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-11-27",
+            "opponent": "middlesbrough",
+            "goals_for": 2,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 0.4,
+          "goals_for_per_game": 0.8,
+          "goals_against_per_game": 2.2,
+          "wins": 0,
+          "draws": 2,
+          "losses": 3
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "VFOFV"
+      },
+      "h2h_last5": 2,
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      }
+    },
+    {
+      "number": 10,
+      "home": "Lincoln",
+      "away": "West Bromwich",
+      "market_p": [
+        0.255006864,
+        0.276864595,
+        0.468128542
+      ],
+      "streck": [
+        45.0,
+        26.0,
+        29.0
+      ],
+      "home_form": {
+        "canonical_name": "lincoln city",
+        "games_available": 90,
+        "last5": {
+          "n": 5,
+          "points_per_game": 1.2,
+          "goals_for_per_game": 1.4,
+          "goals_against_per_game": 1.2,
+          "wins": 1,
+          "draws": 3,
+          "losses": 1
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 0.6,
+          "goals_for_per_game": 0.9,
+          "goals_against_per_game": 1.7,
+          "wins": 1,
+          "draws": 3,
+          "losses": 6
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "derby county",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-13",
+            "opponent": "norwich",
+            "goals_for": 2,
+            "goals_against": 2,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-09",
+            "opponent": "stoke",
+            "goals_for": 2,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "cardiff city",
+            "goals_for": 2,
+            "goals_against": 3,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-11-28",
+            "opponent": "wolverhampton wanderers",
+            "goals_for": 0,
+            "goals_against": 0,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.2"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 1.0,
+          "goals_for_per_game": 1.0,
+          "goals_against_per_game": 1.2,
+          "wins": 1,
+          "draws": 2,
+          "losses": 2
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "OFVOO"
+      },
+      "away_form": {
+        "canonical_name": "west bromwich albion",
+        "games_available": 248,
+        "last5": {
+          "n": 5,
+          "points_per_game": 2.0,
+          "goals_for_per_game": 1.2,
+          "goals_against_per_game": 0.4,
+          "wins": 3,
+          "draws": 1,
+          "losses": 1
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 2.1,
+          "goals_for_per_game": 1.8,
+          "goals_against_per_game": 0.7,
+          "wins": 6,
+          "draws": 3,
+          "losses": 1
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-18",
+            "opponent": "sheffield united",
+            "goals_for": 2,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-12",
+            "opponent": "stoke",
+            "goals_for": 0,
+            "goals_against": 1,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-08",
+            "opponent": "cardiff city",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "portsmouth",
+            "goals_for": 2,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-11-28",
+            "opponent": "bristol city",
+            "goals_for": 1,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 2.0,
+          "goals_for_per_game": 2.0,
+          "goals_against_per_game": 1.0,
+          "wins": 3,
+          "draws": 1,
+          "losses": 1
+        },
+        "last_match_date": "2026-12-18",
+        "form_last5": "VVOFV"
+      },
+      "h2h_last5": 0,
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 2,
+        "sample_size": 5
+      }
+    },
+    {
+      "number": 11,
+      "home": "Stoke",
+      "away": "Wrexham",
+      "market_p": [
+        0.427082756,
+        0.290671249,
+        0.282245995
+      ],
+      "streck": [
+        46.0,
+        25.0,
+        29.0
+      ],
+      "home_form": {
+        "canonical_name": "stoke",
+        "games_available": 248,
+        "last5": {
+          "n": 5,
+          "points_per_game": 1.4,
+          "goals_for_per_game": 1.0,
+          "goals_against_per_game": 1.2,
+          "wins": 2,
+          "draws": 1,
+          "losses": 2
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 2.2,
+          "goals_for_per_game": 1.4,
+          "goals_against_per_game": 0.9,
+          "wins": 7,
+          "draws": 1,
+          "losses": 2
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "burnley",
+            "goals_for": 3,
+            "goals_against": 3,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-12",
+            "opponent": "west bromwich albion",
+            "goals_for": 1,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-09",
+            "opponent": "lincoln city",
+            "goals_for": 0,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "queens park rangers",
+            "goals_for": 1,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-11-28",
+            "opponent": "west ham united",
+            "goals_for": 0,
+            "goals_against": 1,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.2"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 3.0,
+          "goals_for_per_game": 1.4,
+          "goals_against_per_game": 0.2,
+          "wins": 5,
+          "draws": 0,
+          "losses": 0
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "FVFVO"
+      },
+      "away_form": {
+        "canonical_name": "wrexham",
+        "games_available": 112,
+        "last5": {
+          "n": 5,
+          "points_per_game": 2.0,
+          "goals_for_per_game": 1.2,
+          "goals_against_per_game": 0.6,
+          "wins": 3,
+          "draws": 1,
+          "losses": 1
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 1.8,
+          "goals_for_per_game": 1.1,
+          "goals_against_per_game": 0.6,
+          "wins": 5,
+          "draws": 3,
+          "losses": 2
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "queens park rangers",
+            "goals_for": 2,
+            "goals_against": 1,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-11",
+            "opponent": "bolton wanderers",
+            "goals_for": 0,
+            "goals_against": 1,
+            "outcome": "F",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-08",
+            "opponent": "charlton athletic",
+            "goals_for": 2,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "norwich",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-11-28",
+            "opponent": "portsmouth",
+            "goals_for": 1,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 1.0,
+          "goals_for_per_game": 0.6,
+          "goals_against_per_game": 0.8,
+          "wins": 1,
+          "draws": 2,
+          "losses": 2
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "VOVFV"
+      },
+      "h2h_last5": 2,
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      }
+    },
+    {
+      "number": 12,
+      "home": "Preston",
+      "away": "Derby",
+      "market_p": [
+        0.411608498,
+        0.276365706,
+        0.312025797
+      ],
+      "streck": [
+        45.0,
+        26.0,
+        29.0
+      ],
+      "home_form": {
+        "canonical_name": "preston north end",
+        "games_available": 250,
+        "last5": {
+          "n": 5,
+          "points_per_game": 0.6,
+          "goals_for_per_game": 0.8,
+          "goals_against_per_game": 1.4,
+          "wins": 0,
+          "draws": 3,
+          "losses": 2
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 1.0,
+          "goals_for_per_game": 1.2,
+          "goals_against_per_game": 1.3,
+          "wins": 2,
+          "draws": 4,
+          "losses": 4
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "swansea city",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-12",
+            "opponent": "middlesbrough",
+            "goals_for": 1,
+            "goals_against": 3,
+            "outcome": "F",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-09",
+            "opponent": "portsmouth",
+            "goals_for": 0,
+            "goals_against": 1,
+            "outcome": "F",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-06",
+            "opponent": "burnley",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-11-28",
+            "opponent": "norwich",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.2"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 0.8,
+          "goals_for_per_game": 1.0,
+          "goals_against_per_game": 1.6,
+          "wins": 1,
+          "draws": 1,
+          "losses": 3
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "OOFFO"
+      },
+      "away_form": {
+        "canonical_name": "derby county",
+        "games_available": 160,
+        "last5": {
+          "n": 5,
+          "points_per_game": 1.8,
+          "goals_for_per_game": 1.2,
+          "goals_against_per_game": 0.4,
+          "wins": 2,
+          "draws": 3,
+          "losses": 0
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 1.2,
+          "goals_for_per_game": 1.0,
+          "goals_against_per_game": 1.6,
+          "wins": 3,
+          "draws": 3,
+          "losses": 4
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "lincoln city",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-12",
+            "opponent": "blackburn rovers",
+            "goals_for": 1,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-09",
+            "opponent": "bristol city",
+            "goals_for": 3,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "middlesbrough",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-11-28",
+            "opponent": "watford",
+            "goals_for": 0,
+            "goals_against": 0,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.2"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 0.8,
+          "goals_for_per_game": 0.6,
+          "goals_against_per_game": 2.0,
+          "wins": 1,
+          "draws": 1,
+          "losses": 3
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "OOVVO"
+      },
+      "h2h_last5": 5,
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      }
+    },
+    {
+      "number": 13,
+      "home": "West Ham",
+      "away": "Norwich",
+      "market_p": [
+        0.559286707,
+        0.230372858,
+        0.210340435
+      ],
+      "streck": [
+        44.0,
+        29.0,
+        27.0
+      ],
+      "home_form": {
+        "canonical_name": "west ham united",
+        "games_available": 210,
+        "last5": {
+          "n": 5,
+          "points_per_game": 2.0,
+          "goals_for_per_game": 1.2,
+          "goals_against_per_game": 0.6,
+          "wins": 3,
+          "draws": 1,
+          "losses": 1
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 1.2,
+          "goals_for_per_game": 1.2,
+          "goals_against_per_game": 1.3,
+          "wins": 3,
+          "draws": 3,
+          "losses": 4
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "birmingham city",
+            "goals_for": 2,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-12",
+            "opponent": "bristol city",
+            "goals_for": 2,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-08",
+            "opponent": "middlesbrough",
+            "goals_for": 0,
+            "goals_against": 2,
+            "outcome": "F",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-04",
+            "opponent": "sheffield united",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-11-28",
+            "opponent": "stoke",
+            "goals_for": 1,
+            "goals_against": 0,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 1.4,
+          "goals_for_per_game": 1.0,
+          "goals_against_per_game": 1.2,
+          "wins": 2,
+          "draws": 1,
+          "losses": 2
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "VOFVV"
+      },
+      "away_form": {
+        "canonical_name": "norwich",
+        "games_available": 246,
+        "last5": {
+          "n": 5,
+          "points_per_game": 1.4,
+          "goals_for_per_game": 1.8,
+          "goals_against_per_game": 1.4,
+          "wins": 1,
+          "draws": 4,
+          "losses": 0
+        },
+        "last10": {
+          "n": 10,
+          "points_per_game": 2.0,
+          "goals_for_per_game": 2.4,
+          "goals_against_per_game": 1.1,
+          "wins": 5,
+          "draws": 5,
+          "losses": 0
+        },
+        "last5_matches": [
+          {
+            "date": "2026-12-19",
+            "opponent": "wolverhampton wanderers",
+            "goals_for": 3,
+            "goals_against": 1,
+            "outcome": "V",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-13",
+            "opponent": "lincoln city",
+            "goals_for": 2,
+            "goals_against": 2,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-08",
+            "opponent": "blackburn rovers",
+            "goals_for": 2,
+            "goals_against": 2,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-12-05",
+            "opponent": "wrexham",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "home",
+            "competition": "en.2"
+          },
+          {
+            "date": "2026-11-28",
+            "opponent": "preston north end",
+            "goals_for": 1,
+            "goals_against": 1,
+            "outcome": "O",
+            "venue": "away",
+            "competition": "en.2"
+          }
+        ],
+        "venue5": {
+          "n": 5,
+          "points_per_game": 1.8,
+          "goals_for_per_game": 2.8,
+          "goals_against_per_game": 1.0,
+          "wins": 2,
+          "draws": 3,
+          "losses": 0
+        },
+        "last_match_date": "2026-12-19",
+        "form_last5": "OOOOV"
+      },
+      "h2h_last5": 2,
+      "coverage": "båda",
+      "historical_coverage": "båda",
+      "home_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      },
+      "away_quality": {
+        "state": "current",
+        "age_days": 1,
+        "sample_size": 5
+      }
+    }
+  ],
+  "note": "Hemma-/bortaform enbart från tidigare daterade ligamatcher; inga skador, lineups eller oddsmodeller är bekräftade."
+}
