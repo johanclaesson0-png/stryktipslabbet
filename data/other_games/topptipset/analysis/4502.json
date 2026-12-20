@@ -50,13 +50,21 @@
       "number": 3,
       "home": "Notts County",
       "away": "Blackpool",
-      "odds": null,
-      "streck": [
-        42.0,
-        27.0,
-        31.0
+      "odds": [
+        1.85,
+        3.65,
+        3.3
       ],
-      "p": null,
+      "streck": [
+        43.0,
+        27.0,
+        30.0
+      ],
+      "p": [
+        0.483686377,
+        0.245156109,
+        0.271157514
+      ],
       "match_start": "2026-12-22T20:00:00+01:00"
     },
     {
@@ -165,11 +173,44 @@
       "match_start": "2026-12-22T19:00:00+01:00"
     }
   ],
-  "observed_at_utc": "2026-12-20T22:21:48.758423+00:00",
-  "source_snapshot_sha256": "98ac7ac1054e3a721fe86708e6c27614dba7c01120b6810dcb6d5e9429c542b6",
+  "observed_at_utc": "2026-12-20T23:56:59.119209+00:00",
+  "source_snapshot_sha256": "b0bb97a5344b142e8968ee0ec81a77446a1a770882fed3c417eb7942a1a721cd",
   "reg_close_time": "2026-12-22T17:59:00+00:00",
-  "created_at_utc": "2026-12-20T22:21:48.759454+00:00",
-  "systems": [],
-  "complete_odds": false,
-  "note": "Verklig kupong men otillräckliga odds för systemförslag."
+  "created_at_utc": "2026-12-20T23:56:59.119964+00:00",
+  "systems": [
+    {
+      "budget_limit": 100,
+      "profile": "balanserad",
+      "cost": 81,
+      "choices": [
+        "1",
+        "1X2",
+        "1X2",
+        "2",
+        "1",
+        "1",
+        "1X2",
+        "1X2"
+      ],
+      "estimated_all_correct": 0.1742442454
+    },
+    {
+      "budget_limit": 100,
+      "profile": "streckvarde",
+      "cost": 81,
+      "choices": [
+        "1",
+        "1X2",
+        "1X2",
+        "2",
+        "1",
+        "1",
+        "1X2",
+        "1X2"
+      ],
+      "estimated_all_correct": 0.1742442454
+    }
+  ],
+  "complete_odds": true,
+  "note": "Hypotetiska matematiska system; ej inlämnade och ingen bevisad överavkastning."
 }
