@@ -15,8 +15,8 @@
       ],
       "streck": [
         47.0,
-        32.0,
-        21.0
+        33.0,
+        20.0
       ],
       "p": [
         0.519306004,
@@ -30,19 +30,19 @@
       "home": "Arbroath",
       "away": "Inverness",
       "odds": [
-        4.5,
-        3.6,
-        1.66
+        4.25,
+        3.55,
+        1.7
       ],
       "streck": [
-        21.0,
+        22.0,
         26.0,
-        53.0
+        52.0
       ],
       "p": [
-        0.201578628,
-        0.251973285,
-        0.546448087
+        0.212893553,
+        0.254872564,
+        0.532233883
       ],
       "match_start": "2026-12-23T20:30:00+01:00"
     },
@@ -56,9 +56,9 @@
         5.0
       ],
       "streck": [
-        58.0,
+        59.0,
         26.0,
-        16.0
+        15.0
       ],
       "p": [
         0.56675063,
@@ -77,9 +77,9 @@
         12.5
       ],
       "streck": [
-        83.0,
-        10.0,
-        7.0
+        86.0,
+        8.0,
+        6.0
       ],
       "p": [
         0.798831424,
@@ -98,9 +98,9 @@
         3.35
       ],
       "streck": [
-        46.0,
-        31.0,
-        23.0
+        44.0,
+        32.0,
+        24.0
       ],
       "p": [
         0.457006737,
@@ -119,8 +119,8 @@
         4.7
       ],
       "streck": [
-        76.0,
-        15.0,
+        75.0,
+        16.0,
         9.0
       ],
       "p": [
@@ -134,13 +134,21 @@
       "number": 7,
       "home": "Portimonense",
       "away": "Lusitania FC Lourosa",
-      "odds": null,
-      "streck": [
-        35.0,
-        32.0,
-        33.0
+      "odds": [
+        2.32,
+        2.95,
+        2.85
       ],
-      "p": null,
+      "streck": [
+        33.0,
+        31.0,
+        36.0
+      ],
+      "p": [
+        0.384545018,
+        0.302421845,
+        0.313033137
+      ],
       "match_start": "2026-12-23T19:00:00+01:00"
     },
     {
@@ -148,28 +156,61 @@
       "home": "Tondela",
       "away": "Benfica B",
       "odds": [
-        1.81,
-        3.35,
+        1.78,
+        3.45,
         3.7
       ],
       "streck": [
-        39.0,
-        27.0,
+        38.0,
+        28.0,
         34.0
       ],
       "p": [
-        0.492735187,
-        0.266224086,
-        0.241040727
+        0.500745332,
+        0.258355563,
+        0.240899106
       ],
       "match_start": "2026-12-23T21:15:00+01:00"
     }
   ],
-  "observed_at_utc": "2026-12-23T03:19:25.843588+00:00",
-  "source_snapshot_sha256": "648018f826f6b3ad8512ed4038ce78411fdf685a234c0806d37f018fcd0a68ff",
+  "observed_at_utc": "2026-12-23T09:56:29.310491+00:00",
+  "source_snapshot_sha256": "f68e1725b8d5ab98908ce916159bccffd3c0153ff3e777336ed1eab12671033f",
   "reg_close_time": "2026-12-23T17:59:00+00:00",
-  "created_at_utc": "2026-12-23T03:19:25.844430+00:00",
-  "systems": [],
-  "complete_odds": false,
-  "note": "Verklig kupong men otillräckliga odds för systemförslag."
+  "created_at_utc": "2026-12-23T09:56:29.311382+00:00",
+  "systems": [
+    {
+      "budget_limit": 100,
+      "profile": "balanserad",
+      "cost": 81,
+      "choices": [
+        "1X2",
+        "2",
+        "1",
+        "1",
+        "1X2",
+        "1",
+        "1X2",
+        "1X2"
+      ],
+      "estimated_all_correct": 0.136125254
+    },
+    {
+      "budget_limit": 100,
+      "profile": "streckvarde",
+      "cost": 81,
+      "choices": [
+        "1",
+        "1X2",
+        "1",
+        "1",
+        "1X2",
+        "1X2",
+        "1X2",
+        "1"
+      ],
+      "estimated_all_correct": 0.1177300707
+    }
+  ],
+  "complete_odds": true,
+  "note": "Hypotetiska matematiska system; ej inlämnade och ingen bevisad överavkastning."
 }
