@@ -2,10 +2,10 @@
   "schema": "stryktipslabbet-spikvakt-v1",
   "version": "spikvakt-fixed-2026-11-13-v1",
   "draw_number": 4985,
-  "source_observed_at_utc": "2026-12-24T22:12:24.415480+00:00",
+  "source_observed_at_utc": "2026-12-25T02:34:43.642808+00:00",
   "reg_close_time": "2026-12-26T14:59:00+00:00",
-  "source_snapshot_sha256": "0e4d38ad52057ad571187429c2aceb818fde02400bde7c2051504e237b52e3b7",
-  "created_at_utc": "2026-12-24T22:12:24.886523+00:00",
+  "source_snapshot_sha256": "3daba3f0625f84d1c0b401b0d73b4c00916482d46aa6536b7f17427276a7e49d",
+  "created_at_utc": "2026-12-25T02:34:44.081659+00:00",
   "spike_threshold": 0.55,
   "x_threshold": 0.27,
   "safe_penalty": 0.85,
@@ -29,22 +29,11 @@
         "1X2",
         "1"
       ],
-      "baseline_p13": 0.02165261,
+      "baseline_p13": 0.022188481,
       "baseline_miss_risk_spikes": 3,
       "baseline_x_included": 7,
       "risk_report": {
         "spikes": [
-          {
-            "number": 4,
-            "home": "Fulham",
-            "away": "Brighton",
-            "chosen": "2",
-            "estimated_miss_probability": 0.492908,
-            "high_risk": true,
-            "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.254204,
-            "cost_if_added_without_rebalancing": 2916
-          },
           {
             "number": 9,
             "home": "Charlton",
@@ -54,6 +43,17 @@
             "high_risk": true,
             "suggested_second_sign": "X",
             "extra_outcome_probability": 0.252185,
+            "cost_if_added_without_rebalancing": 2916
+          },
+          {
+            "number": 4,
+            "home": "Fulham",
+            "away": "Brighton",
+            "chosen": "2",
+            "estimated_miss_probability": 0.480359,
+            "high_risk": true,
+            "suggested_second_sign": "X",
+            "extra_outcome_probability": 0.250494,
             "cost_if_added_without_rebalancing": 2916
           },
           {
@@ -112,18 +112,18 @@
             "2",
             "2",
             "1",
+            "2",
+            "1X2",
+            "2",
+            "1X2",
+            "1X2",
             "X2",
-            "1X2",
-            "2",
-            "1X2",
-            "1X2",
-            "2",
             "1X2",
             "1X2",
             "1X2",
             "1"
           ],
-          "estimated_p13": 0.021533699,
+          "estimated_p13": 0.021952094,
           "miss_risk_spikes": 3,
           "x_included": 7
         },
@@ -146,7 +146,7 @@
             "1X2",
             "1"
           ],
-          "estimated_p13": 0.02165261,
+          "estimated_p13": 0.022188481,
           "miss_risk_spikes": 3,
           "x_included": 7
         }
@@ -170,7 +170,7 @@
         "1X2",
         "1"
       ],
-      "baseline_p13": 0.003211883,
+      "baseline_p13": 0.003291372,
       "baseline_miss_risk_spikes": 6,
       "baseline_x_included": 4,
       "risk_report": {
@@ -198,17 +198,6 @@
             "cost_if_added_without_rebalancing": 162
           },
           {
-            "number": 4,
-            "home": "Fulham",
-            "away": "Brighton",
-            "chosen": "2",
-            "estimated_miss_probability": 0.492908,
-            "high_risk": true,
-            "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.254204,
-            "cost_if_added_without_rebalancing": 162
-          },
-          {
             "number": 9,
             "home": "Charlton",
             "away": "Southampton",
@@ -217,6 +206,17 @@
             "high_risk": true,
             "suggested_second_sign": "X",
             "extra_outcome_probability": 0.252185,
+            "cost_if_added_without_rebalancing": 162
+          },
+          {
+            "number": 4,
+            "home": "Fulham",
+            "away": "Brighton",
+            "chosen": "2",
+            "estimated_miss_probability": 0.480359,
+            "high_risk": true,
+            "suggested_second_sign": "X",
+            "extra_outcome_probability": 0.250494,
             "cost_if_added_without_rebalancing": 162
           },
           {
@@ -308,7 +308,7 @@
             "1X2",
             "1"
           ],
-          "estimated_p13": 0.003211883,
+          "estimated_p13": 0.003291372,
           "miss_risk_spikes": 6,
           "x_included": 4
         },
@@ -331,7 +331,7 @@
             "1X2",
             "1"
           ],
-          "estimated_p13": 0.003211883,
+          "estimated_p13": 0.003291372,
           "miss_risk_spikes": 6,
           "x_included": 4
         }
