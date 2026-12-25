@@ -2,10 +2,10 @@
   "schema": "stryktipslabbet-spikvakt-v1",
   "version": "spikvakt-fixed-2026-11-13-v1",
   "draw_number": 4985,
-  "source_observed_at_utc": "2026-12-25T09:31:24.683406+00:00",
+  "source_observed_at_utc": "2026-12-25T13:43:26.104001+00:00",
   "reg_close_time": "2026-12-26T14:59:00+00:00",
-  "source_snapshot_sha256": "125932f349c0c0d837d1b88f1c95be570625563be957676cf8cae77d8c32b5a2",
-  "created_at_utc": "2026-12-25T09:31:24.998711+00:00",
+  "source_snapshot_sha256": "14c17f12a5b426bd1c47016d2c84e165f01245ed131859e5640b3e2a5c049783",
+  "created_at_utc": "2026-12-25T13:43:26.402386+00:00",
   "spike_threshold": 0.55,
   "x_threshold": 0.27,
   "safe_penalty": 0.85,
@@ -29,7 +29,7 @@
         "1X2",
         "1"
       ],
-      "baseline_p13": 0.0220249,
+      "baseline_p13": 0.02152391,
       "baseline_miss_risk_spikes": 3,
       "baseline_x_included": 7,
       "risk_report": {
@@ -39,10 +39,10 @@
             "home": "Charlton",
             "away": "Southampton",
             "chosen": "2",
-            "estimated_miss_probability": 0.488993,
+            "estimated_miss_probability": 0.497587,
             "high_risk": true,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.252185,
+            "extra_outcome_probability": 0.255173,
             "cost_if_added_without_rebalancing": 2916
           },
           {
@@ -83,10 +83,10 @@
             "home": "Ipswich",
             "away": "Brentford",
             "chosen": "2",
-            "estimated_miss_probability": 0.432798,
+            "estimated_miss_probability": 0.426042,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.22955,
+            "extra_outcome_probability": 0.226914,
             "cost_if_added_without_rebalancing": 2916
           },
           {
@@ -94,10 +94,10 @@
             "home": "Hull",
             "away": "Liverpool",
             "chosen": "2",
-            "estimated_miss_probability": 0.366201,
+            "estimated_miss_probability": 0.377438,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.209019,
+            "extra_outcome_probability": 0.217205,
             "cost_if_added_without_rebalancing": 2916
           }
         ],
@@ -111,21 +111,21 @@
           "choices": [
             "2",
             "2",
-            "1X",
+            "1",
             "2",
             "1X2",
             "2",
             "1X2",
+            "12",
             "1X2",
-            "2",
             "1X2",
             "1X2",
             "1X2",
             "1"
           ],
-          "estimated_p13": 0.0220249,
+          "estimated_p13": 0.021431339,
           "miss_risk_spikes": 3,
-          "x_included": 7
+          "x_included": 6
         },
         {
           "key": "draw",
@@ -146,7 +146,7 @@
             "1X2",
             "1"
           ],
-          "estimated_p13": 0.0220249,
+          "estimated_p13": 0.02152391,
           "miss_risk_spikes": 3,
           "x_included": 7
         }
@@ -170,7 +170,7 @@
         "1X2",
         "1"
       ],
-      "baseline_p13": 0.003251861,
+      "baseline_p13": 0.003168166,
       "baseline_miss_risk_spikes": 6,
       "baseline_x_included": 4,
       "risk_report": {
@@ -191,10 +191,10 @@
             "home": "Lincoln",
             "away": "West Bromwich",
             "chosen": "2",
-            "estimated_miss_probability": 0.519726,
+            "estimated_miss_probability": 0.521196,
             "high_risk": true,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.277187,
+            "extra_outcome_probability": 0.276339,
             "cost_if_added_without_rebalancing": 162
           },
           {
@@ -202,10 +202,10 @@
             "home": "Charlton",
             "away": "Southampton",
             "chosen": "2",
-            "estimated_miss_probability": 0.488993,
+            "estimated_miss_probability": 0.497587,
             "high_risk": true,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.252185,
+            "extra_outcome_probability": 0.255173,
             "cost_if_added_without_rebalancing": 162
           },
           {
@@ -257,10 +257,10 @@
             "home": "Ipswich",
             "away": "Brentford",
             "chosen": "2",
-            "estimated_miss_probability": 0.432798,
+            "estimated_miss_probability": 0.426042,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.22955,
+            "extra_outcome_probability": 0.226914,
             "cost_if_added_without_rebalancing": 162
           },
           {
@@ -268,10 +268,10 @@
             "home": "Hull",
             "away": "Liverpool",
             "chosen": "2",
-            "estimated_miss_probability": 0.366201,
+            "estimated_miss_probability": 0.377438,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.209019,
+            "extra_outcome_probability": 0.217205,
             "cost_if_added_without_rebalancing": 162
           }
         ],
@@ -280,9 +280,9 @@
             "number": 10,
             "home": "Lincoln",
             "away": "West Bromwich",
-            "x_probability": 0.277187,
+            "x_probability": 0.276339,
             "crowd_x_percentage": 23.0,
-            "x_minus_crowd_percentage_points": 4.719,
+            "x_minus_crowd_percentage_points": 4.634,
             "extra_row_cost_to_include_x_alone": 162,
             "requires_rebalancing": true
           },
@@ -318,7 +318,7 @@
             "1X2",
             "1"
           ],
-          "estimated_p13": 0.003251861,
+          "estimated_p13": 0.003168166,
           "miss_risk_spikes": 6,
           "x_included": 4
         },
@@ -341,7 +341,7 @@
             "1X2",
             "1"
           ],
-          "estimated_p13": 0.003251861,
+          "estimated_p13": 0.003168166,
           "miss_risk_spikes": 6,
           "x_included": 4
         }
