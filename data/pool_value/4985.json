@@ -2,27 +2,27 @@
   "schema": "stryktipslabbet-pool-value-v15",
   "version": "relative-pool-value-2026-11-14-v1",
   "draw_number": 4985,
-  "observed_at_utc": "2026-12-26T09:06:14.186624+00:00",
-  "source_snapshot_sha256": "437acc97be9abfdf949c8fd8b3ee169661100d8f6ba72b693b0094b01648071d",
+  "observed_at_utc": "2026-12-26T12:59:28.437138+00:00",
+  "source_snapshot_sha256": "0326c2e4bda4066dadd9147dc688849a7b173db92f4a8426460cef473dde7016",
   "reg_close_time": "2026-12-26T14:59:00+00:00",
-  "created_at_utc": "2026-12-26T09:06:16.680453+00:00",
+  "created_at_utc": "2026-12-26T12:59:30.579424+00:00",
   "crowd_exponent": 0.45,
   "budget_proposals": [
     {
       "budget_limit": 100,
-      "cost": 81,
+      "cost": 96,
       "baseline_choices": [
         "2",
         "2",
         "1",
         "2",
-        "1X2",
+        "12",
         "2",
-        "1X2",
-        "1",
+        "12",
+        "12",
         "2",
-        "2",
-        "1X2",
+        "X2",
+        "1X",
         "1X2",
         "1"
       ],
@@ -31,40 +31,40 @@
         "2",
         "1",
         "2",
-        "1X2",
+        "12",
         "2",
+        "12",
+        "12",
         "2",
-        "1",
-        "2",
+        "12",
         "1X2",
-        "1X2",
-        "1X2",
+        "12",
         "1"
       ],
-      "changes": 2,
+      "changes": 3,
       "baseline": {
-        "probability_cover_all_13": 0.003211796982,
-        "modelled_crowd_cover_mass": 0.009658873224,
-        "relative_concentration_ratio": 0.33252
+        "probability_cover_all_13": 0.00328898446,
+        "modelled_crowd_cover_mass": 0.00909212521,
+        "relative_concentration_ratio": 0.36174
       },
       "value": {
-        "probability_cover_all_13": 0.003014154991,
-        "modelled_crowd_cover_mass": 0.007205826056,
-        "relative_concentration_ratio": 0.41829
+        "probability_cover_all_13": 0.003096120238,
+        "modelled_crowd_cover_mass": 0.006922858472,
+        "relative_concentration_ratio": 0.44723
       }
     },
     {
       "budget_limit": 1800,
       "cost": 1458,
       "baseline_choices": [
+        "1X2",
         "2",
-        "2",
-        "1X",
+        "1",
         "2",
         "1X2",
         "2",
         "1X2",
-        "1X2",
+        "12",
         "2",
         "1X2",
         "1X2",
@@ -88,14 +88,14 @@
       ],
       "changes": 2,
       "baseline": {
-        "probability_cover_all_13": 0.022401456034,
-        "modelled_crowd_cover_mass": 0.0377391872,
-        "relative_concentration_ratio": 0.59359
+        "probability_cover_all_13": 0.023234471232,
+        "modelled_crowd_cover_mass": 0.047375868197,
+        "relative_concentration_ratio": 0.49043
       },
       "value": {
-        "probability_cover_all_13": 0.021449671011,
-        "modelled_crowd_cover_mass": 0.0325929344,
-        "relative_concentration_ratio": 0.65811
+        "probability_cover_all_13": 0.02185811213,
+        "modelled_crowd_cover_mass": 0.037171835047,
+        "relative_concentration_ratio": 0.58803
       }
     }
   ],
@@ -105,24 +105,24 @@
       "home": "Newcastle",
       "away": "Manchester City",
       "p_market": [
-        0.25736103,
-        0.238529735,
-        0.504109234
+        0.265893983,
+        0.248849497,
+        0.48525652
       ],
       "p_crowd": [
-        0.24,
+        0.23,
         0.26,
-        0.5
+        0.51
       ],
       "market_minus_crowd_pp": [
-        1.74,
-        -2.15,
-        0.41
+        3.59,
+        -1.12,
+        -2.47
       ],
       "relative_underbetting": [
-        1.072,
-        0.917,
-        1.008
+        1.156,
+        0.957,
+        0.951
       ]
     },
     {
@@ -130,24 +130,24 @@
       "home": "Hull",
       "away": "Liverpool",
       "p_market": [
-        0.149434572,
-        0.194264943,
-        0.656300485
+        0.145257202,
+        0.192252179,
+        0.662490618
       ],
       "p_crowd": [
-        0.15,
-        0.21,
-        0.64
+        0.13,
+        0.2,
+        0.67
       ],
       "market_minus_crowd_pp": [
-        -0.06,
-        -1.57,
-        1.63
+        1.53,
+        -0.77,
+        -0.75
       ],
       "relative_underbetting": [
-        0.996,
-        0.925,
-        1.025
+        1.117,
+        0.961,
+        0.989
       ]
     },
     {
@@ -155,9 +155,9 @@
       "home": "Everton",
       "away": "Sunderland",
       "p_market": [
-        0.513581018,
-        0.278801124,
-        0.207617858
+        0.515812097,
+        0.280012281,
+        0.204175622
       ],
       "p_crowd": [
         0.65,
@@ -165,14 +165,14 @@
         0.12
       ],
       "market_minus_crowd_pp": [
-        -13.64,
-        4.88,
-        8.76
+        -13.42,
+        5.0,
+        8.42
       ],
       "relative_underbetting": [
-        0.79,
-        1.212,
-        1.73
+        0.794,
+        1.217,
+        1.701
       ]
     },
     {
@@ -180,24 +180,24 @@
       "home": "Fulham",
       "away": "Brighton",
       "p_market": [
-        0.22252899,
-        0.251058347,
-        0.526412663
+        0.212451362,
+        0.250583658,
+        0.536964981
       ],
       "p_crowd": [
-        0.17,
+        0.16,
         0.22,
-        0.61
+        0.62
       ],
       "market_minus_crowd_pp": [
         5.25,
-        3.11,
-        -8.36
+        3.06,
+        -8.3
       ],
       "relative_underbetting": [
-        1.309,
-        1.141,
-        0.863
+        1.328,
+        1.139,
+        0.866
       ]
     },
     {
@@ -205,24 +205,24 @@
       "home": "Tottenham",
       "away": "Bournemouth",
       "p_market": [
-        0.42828904,
-        0.271249725,
-        0.300461234
+        0.429421152,
+        0.264616277,
+        0.305962571
       ],
       "p_crowd": [
-        0.5,
+        0.49,
         0.27,
-        0.23
+        0.24
       ],
       "market_minus_crowd_pp": [
-        -7.17,
-        0.12,
-        7.05
+        -6.06,
+        -0.54,
+        6.6
       ],
       "relative_underbetting": [
-        0.857,
-        1.005,
-        1.306
+        0.876,
+        0.98,
+        1.275
       ]
     },
     {
@@ -230,24 +230,24 @@
       "home": "Ipswich",
       "away": "Brentford",
       "p_market": [
-        0.198290598,
-        0.223361823,
-        0.578347578
+        0.198795181,
+        0.221385542,
+        0.579819277
       ],
       "p_crowd": [
-        0.16,
+        0.15,
         0.19,
-        0.65
+        0.66
       ],
       "market_minus_crowd_pp": [
-        3.83,
-        3.34,
-        -7.17
+        4.88,
+        3.14,
+        -8.02
       ],
       "relative_underbetting": [
-        1.239,
-        1.176,
-        0.89
+        1.325,
+        1.165,
+        0.879
       ]
     },
     {
@@ -260,19 +260,19 @@
         0.445242207
       ],
       "p_crowd": [
+        0.25,
         0.26,
-        0.27,
-        0.47
+        0.49
       ],
       "market_minus_crowd_pp": [
-        2.13,
-        0.34,
-        -2.48
+        3.13,
+        1.34,
+        -4.48
       ],
       "relative_underbetting": [
-        1.082,
-        1.013,
-        0.947
+        1.125,
+        1.052,
+        0.909
       ]
     },
     {
@@ -280,24 +280,24 @@
       "home": "Cardiff",
       "away": "Millwall",
       "p_market": [
-        0.466249868,
-        0.241284306,
-        0.292465826
+        0.467809972,
+        0.237327986,
+        0.294862043
       ],
       "p_crowd": [
-        0.55,
+        0.54,
         0.24,
-        0.21
+        0.22
       ],
       "market_minus_crowd_pp": [
-        -8.38,
-        0.13,
-        8.25
+        -7.22,
+        -0.27,
+        7.49
       ],
       "relative_underbetting": [
-        0.848,
-        1.005,
-        1.393
+        0.866,
+        0.989,
+        1.34
       ]
     },
     {
@@ -305,24 +305,24 @@
       "home": "Charlton",
       "away": "Southampton",
       "p_market": [
-        0.242414226,
-        0.25517287,
-        0.502412904
+        0.242185853,
+        0.245251496,
+        0.512562651
       ],
       "p_crowd": [
-        0.21,
+        0.2,
         0.27,
-        0.52
+        0.53
       ],
       "market_minus_crowd_pp": [
-        3.24,
-        -1.48,
-        -1.76
+        4.22,
+        -2.47,
+        -1.74
       ],
       "relative_underbetting": [
-        1.154,
-        0.945,
-        0.966
+        1.211,
+        0.908,
+        0.967
       ]
     },
     {
@@ -335,19 +335,19 @@
         0.474437307
       ],
       "p_crowd": [
-        0.15,
+        0.14,
         0.22,
-        0.63
+        0.64
       ],
       "market_minus_crowd_pp": [
-        9.5,
+        10.5,
         6.05,
-        -15.56
+        -16.56
       ],
       "relative_underbetting": [
-        1.634,
+        1.75,
         1.275,
-        0.753
+        0.741
       ]
     },
     {
@@ -360,18 +360,18 @@
         0.276854101
       ],
       "p_crowd": [
-        0.56,
-        0.25,
+        0.54,
+        0.27,
         0.19
       ],
       "market_minus_crowd_pp": [
-        -13.5,
-        4.82,
+        -11.5,
+        2.82,
         8.69
       ],
       "relative_underbetting": [
-        0.759,
-        1.193,
+        0.787,
+        1.104,
         1.457
       ]
     },
@@ -385,19 +385,19 @@
         0.34078643
       ],
       "p_crowd": [
-        0.38,
+        0.37,
         0.32,
-        0.3
+        0.31
       ],
       "market_minus_crowd_pp": [
-        -0.64,
+        0.36,
         -3.43,
-        4.08
+        3.08
       ],
       "relative_underbetting": [
-        0.983,
+        1.01,
         0.893,
-        1.136
+        1.099
       ]
     },
     {
@@ -410,18 +410,18 @@
         0.205629965
       ],
       "p_crowd": [
-        0.65,
-        0.22,
+        0.66,
+        0.21,
         0.13
       ],
       "market_minus_crowd_pp": [
-        -9.14,
-        1.57,
+        -10.14,
+        2.57,
         7.56
       ],
       "relative_underbetting": [
-        0.859,
-        1.071,
+        0.846,
+        1.122,
         1.582
       ]
     }

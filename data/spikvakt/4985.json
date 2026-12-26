@@ -2,10 +2,10 @@
   "schema": "stryktipslabbet-spikvakt-v1",
   "version": "spikvakt-fixed-2026-11-13-v1",
   "draw_number": 4985,
-  "source_observed_at_utc": "2026-12-26T09:06:14.186624+00:00",
+  "source_observed_at_utc": "2026-12-26T12:59:28.437138+00:00",
   "reg_close_time": "2026-12-26T14:59:00+00:00",
-  "source_snapshot_sha256": "437acc97be9abfdf949c8fd8b3ee169661100d8f6ba72b693b0094b01648071d",
-  "created_at_utc": "2026-12-26T09:06:14.603125+00:00",
+  "source_snapshot_sha256": "0326c2e4bda4066dadd9147dc688849a7b173db92f4a8426460cef473dde7016",
+  "created_at_utc": "2026-12-26T12:59:28.900362+00:00",
   "spike_threshold": 0.55,
   "x_threshold": 0.27,
   "safe_penalty": 0.85,
@@ -15,23 +15,23 @@
       "budget": 1800,
       "baseline_cost": 1458,
       "baseline_choices": [
+        "1X2",
         "2",
-        "2",
-        "1X",
+        "1",
         "2",
         "1X2",
         "2",
         "1X2",
-        "1X2",
+        "12",
         "2",
         "1X2",
         "1X2",
         "1X2",
         "1"
       ],
-      "baseline_p13": 0.022401456,
+      "baseline_p13": 0.023234471,
       "baseline_miss_risk_spikes": 3,
-      "baseline_x_included": 7,
+      "baseline_x_included": 6,
       "risk_report": {
         "spikes": [
           {
@@ -39,207 +39,33 @@
             "home": "Charlton",
             "away": "Southampton",
             "chosen": "2",
-            "estimated_miss_probability": 0.497587,
+            "estimated_miss_probability": 0.487437,
             "high_risk": true,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.255173,
+            "extra_outcome_probability": 0.245251,
             "cost_if_added_without_rebalancing": 2916
-          },
-          {
-            "number": 1,
-            "home": "Newcastle",
-            "away": "Manchester City",
-            "chosen": "2",
-            "estimated_miss_probability": 0.495891,
-            "high_risk": true,
-            "suggested_second_sign": "1",
-            "extra_outcome_probability": 0.257361,
-            "cost_if_added_without_rebalancing": 2916
-          },
-          {
-            "number": 4,
-            "home": "Fulham",
-            "away": "Brighton",
-            "chosen": "2",
-            "estimated_miss_probability": 0.473587,
-            "high_risk": true,
-            "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.251058,
-            "cost_if_added_without_rebalancing": 2916
-          },
-          {
-            "number": 13,
-            "home": "West Ham",
-            "away": "Norwich",
-            "chosen": "1",
-            "estimated_miss_probability": 0.441352,
-            "high_risk": false,
-            "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.235722,
-            "cost_if_added_without_rebalancing": 2916
-          },
-          {
-            "number": 6,
-            "home": "Ipswich",
-            "away": "Brentford",
-            "chosen": "2",
-            "estimated_miss_probability": 0.421652,
-            "high_risk": false,
-            "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.223362,
-            "cost_if_added_without_rebalancing": 2916
-          },
-          {
-            "number": 2,
-            "home": "Hull",
-            "away": "Liverpool",
-            "chosen": "2",
-            "estimated_miss_probability": 0.3437,
-            "high_risk": false,
-            "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.194265,
-            "cost_if_added_without_rebalancing": 2916
-          }
-        ],
-        "possible_draws": []
-      },
-      "experiments": [
-        {
-          "key": "safe",
-          "name": "Färre osäkra spikar (test)",
-          "cost": 1458,
-          "choices": [
-            "2",
-            "2",
-            "1X",
-            "2",
-            "1X2",
-            "2",
-            "1X2",
-            "1X2",
-            "2",
-            "1X2",
-            "1X2",
-            "1X2",
-            "1"
-          ],
-          "estimated_p13": 0.022401456,
-          "miss_risk_spikes": 3,
-          "x_included": 7
-        },
-        {
-          "key": "draw",
-          "name": "Titta extra på kryss (test)",
-          "cost": 1458,
-          "choices": [
-            "2",
-            "2",
-            "1X",
-            "2",
-            "1X2",
-            "2",
-            "1X2",
-            "1X2",
-            "2",
-            "1X2",
-            "1X2",
-            "1X2",
-            "1"
-          ],
-          "estimated_p13": 0.022401456,
-          "miss_risk_spikes": 3,
-          "x_included": 7
-        }
-      ]
-    },
-    {
-      "budget": 100,
-      "baseline_cost": 81,
-      "baseline_choices": [
-        "2",
-        "2",
-        "1",
-        "2",
-        "1X2",
-        "2",
-        "1X2",
-        "1",
-        "2",
-        "2",
-        "1X2",
-        "1X2",
-        "1"
-      ],
-      "baseline_p13": 0.003211797,
-      "baseline_miss_risk_spikes": 6,
-      "baseline_x_included": 4,
-      "risk_report": {
-        "spikes": [
-          {
-            "number": 8,
-            "home": "Cardiff",
-            "away": "Millwall",
-            "chosen": "1",
-            "estimated_miss_probability": 0.53375,
-            "high_risk": true,
-            "suggested_second_sign": "2",
-            "extra_outcome_probability": 0.292466,
-            "cost_if_added_without_rebalancing": 162
-          },
-          {
-            "number": 10,
-            "home": "Lincoln",
-            "away": "West Bromwich",
-            "chosen": "2",
-            "estimated_miss_probability": 0.525563,
-            "high_risk": true,
-            "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.280537,
-            "cost_if_added_without_rebalancing": 162
-          },
-          {
-            "number": 9,
-            "home": "Charlton",
-            "away": "Southampton",
-            "chosen": "2",
-            "estimated_miss_probability": 0.497587,
-            "high_risk": true,
-            "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.255173,
-            "cost_if_added_without_rebalancing": 162
-          },
-          {
-            "number": 1,
-            "home": "Newcastle",
-            "away": "Manchester City",
-            "chosen": "2",
-            "estimated_miss_probability": 0.495891,
-            "high_risk": true,
-            "suggested_second_sign": "1",
-            "extra_outcome_probability": 0.257361,
-            "cost_if_added_without_rebalancing": 162
           },
           {
             "number": 3,
             "home": "Everton",
             "away": "Sunderland",
             "chosen": "1",
-            "estimated_miss_probability": 0.486419,
+            "estimated_miss_probability": 0.484188,
             "high_risk": true,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.278801,
-            "cost_if_added_without_rebalancing": 162
+            "extra_outcome_probability": 0.280012,
+            "cost_if_added_without_rebalancing": 2916
           },
           {
             "number": 4,
             "home": "Fulham",
             "away": "Brighton",
             "chosen": "2",
-            "estimated_miss_probability": 0.473587,
+            "estimated_miss_probability": 0.463035,
             "high_risk": true,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.251058,
-            "cost_if_added_without_rebalancing": 162
+            "extra_outcome_probability": 0.250584,
+            "cost_if_added_without_rebalancing": 2916
           },
           {
             "number": 13,
@@ -250,50 +76,40 @@
             "high_risk": false,
             "suggested_second_sign": "X",
             "extra_outcome_probability": 0.235722,
-            "cost_if_added_without_rebalancing": 162
+            "cost_if_added_without_rebalancing": 2916
           },
           {
             "number": 6,
             "home": "Ipswich",
             "away": "Brentford",
             "chosen": "2",
-            "estimated_miss_probability": 0.421652,
+            "estimated_miss_probability": 0.420181,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.223362,
-            "cost_if_added_without_rebalancing": 162
+            "extra_outcome_probability": 0.221386,
+            "cost_if_added_without_rebalancing": 2916
           },
           {
             "number": 2,
             "home": "Hull",
             "away": "Liverpool",
             "chosen": "2",
-            "estimated_miss_probability": 0.3437,
+            "estimated_miss_probability": 0.337509,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.194265,
-            "cost_if_added_without_rebalancing": 162
+            "extra_outcome_probability": 0.192252,
+            "cost_if_added_without_rebalancing": 2916
           }
         ],
         "possible_draws": [
           {
-            "number": 10,
-            "home": "Lincoln",
-            "away": "West Bromwich",
-            "x_probability": 0.280537,
-            "crowd_x_percentage": 22.0,
-            "x_minus_crowd_percentage_points": 6.054,
-            "extra_row_cost_to_include_x_alone": 162,
-            "requires_rebalancing": true
-          },
-          {
             "number": 3,
             "home": "Everton",
             "away": "Sunderland",
-            "x_probability": 0.278801,
+            "x_probability": 0.280012,
             "crowd_x_percentage": 23.0,
-            "x_minus_crowd_percentage_points": 4.88,
-            "extra_row_cost_to_include_x_alone": 162,
+            "x_minus_crowd_percentage_points": 5.001,
+            "extra_row_cost_to_include_x_alone": 2916,
             "requires_rebalancing": true
           }
         ]
@@ -302,48 +118,221 @@
         {
           "key": "safe",
           "name": "Färre osäkra spikar (test)",
-          "cost": 81,
+          "cost": 1458,
           "choices": [
-            "2",
+            "1X2",
             "2",
             "1",
             "2",
             "1X2",
             "2",
             "1X2",
-            "1",
+            "12",
             "2",
-            "2",
+            "1X2",
             "1X2",
             "1X2",
             "1"
           ],
-          "estimated_p13": 0.003211797,
-          "miss_risk_spikes": 6,
-          "x_included": 4
+          "estimated_p13": 0.023234471,
+          "miss_risk_spikes": 3,
+          "x_included": 6
         },
         {
           "key": "draw",
           "name": "Titta extra på kryss (test)",
-          "cost": 81,
+          "cost": 1458,
+          "choices": [
+            "1X2",
+            "2",
+            "1",
+            "2",
+            "1X2",
+            "2",
+            "1X2",
+            "12",
+            "2",
+            "1X2",
+            "1X2",
+            "1X2",
+            "1"
+          ],
+          "estimated_p13": 0.023234471,
+          "miss_risk_spikes": 3,
+          "x_included": 6
+        }
+      ]
+    },
+    {
+      "budget": 100,
+      "baseline_cost": 96,
+      "baseline_choices": [
+        "2",
+        "2",
+        "1",
+        "2",
+        "12",
+        "2",
+        "12",
+        "12",
+        "2",
+        "X2",
+        "1X",
+        "1X2",
+        "1"
+      ],
+      "baseline_p13": 0.003288984,
+      "baseline_miss_risk_spikes": 4,
+      "baseline_x_included": 3,
+      "risk_report": {
+        "spikes": [
+          {
+            "number": 1,
+            "home": "Newcastle",
+            "away": "Manchester City",
+            "chosen": "2",
+            "estimated_miss_probability": 0.514743,
+            "high_risk": true,
+            "suggested_second_sign": "1",
+            "extra_outcome_probability": 0.265894,
+            "cost_if_added_without_rebalancing": 192
+          },
+          {
+            "number": 9,
+            "home": "Charlton",
+            "away": "Southampton",
+            "chosen": "2",
+            "estimated_miss_probability": 0.487437,
+            "high_risk": true,
+            "suggested_second_sign": "X",
+            "extra_outcome_probability": 0.245251,
+            "cost_if_added_without_rebalancing": 192
+          },
+          {
+            "number": 3,
+            "home": "Everton",
+            "away": "Sunderland",
+            "chosen": "1",
+            "estimated_miss_probability": 0.484188,
+            "high_risk": true,
+            "suggested_second_sign": "X",
+            "extra_outcome_probability": 0.280012,
+            "cost_if_added_without_rebalancing": 192
+          },
+          {
+            "number": 4,
+            "home": "Fulham",
+            "away": "Brighton",
+            "chosen": "2",
+            "estimated_miss_probability": 0.463035,
+            "high_risk": true,
+            "suggested_second_sign": "X",
+            "extra_outcome_probability": 0.250584,
+            "cost_if_added_without_rebalancing": 192
+          },
+          {
+            "number": 13,
+            "home": "West Ham",
+            "away": "Norwich",
+            "chosen": "1",
+            "estimated_miss_probability": 0.441352,
+            "high_risk": false,
+            "suggested_second_sign": "X",
+            "extra_outcome_probability": 0.235722,
+            "cost_if_added_without_rebalancing": 192
+          },
+          {
+            "number": 6,
+            "home": "Ipswich",
+            "away": "Brentford",
+            "chosen": "2",
+            "estimated_miss_probability": 0.420181,
+            "high_risk": false,
+            "suggested_second_sign": "X",
+            "extra_outcome_probability": 0.221386,
+            "cost_if_added_without_rebalancing": 192
+          },
+          {
+            "number": 2,
+            "home": "Hull",
+            "away": "Liverpool",
+            "chosen": "2",
+            "estimated_miss_probability": 0.337509,
+            "high_risk": false,
+            "suggested_second_sign": "X",
+            "extra_outcome_probability": 0.192252,
+            "cost_if_added_without_rebalancing": 192
+          }
+        ],
+        "possible_draws": [
+          {
+            "number": 3,
+            "home": "Everton",
+            "away": "Sunderland",
+            "x_probability": 0.280012,
+            "crowd_x_percentage": 23.0,
+            "x_minus_crowd_percentage_points": 5.001,
+            "extra_row_cost_to_include_x_alone": 192,
+            "requires_rebalancing": true
+          },
+          {
+            "number": 7,
+            "home": "Blackburn",
+            "away": "Birmingham",
+            "x_probability": 0.273416,
+            "crowd_x_percentage": 26.0,
+            "x_minus_crowd_percentage_points": 1.342,
+            "extra_row_cost_to_include_x_alone": 144,
+            "requires_rebalancing": true
+          }
+        ]
+      },
+      "experiments": [
+        {
+          "key": "safe",
+          "name": "Färre osäkra spikar (test)",
+          "cost": 96,
           "choices": [
             "2",
             "2",
             "1",
             "2",
-            "1X2",
+            "12",
             "2",
-            "1X2",
-            "1",
+            "12",
+            "12",
             "2",
-            "2",
-            "1X2",
+            "X2",
+            "1X",
             "1X2",
             "1"
           ],
-          "estimated_p13": 0.003211797,
-          "miss_risk_spikes": 6,
-          "x_included": 4
+          "estimated_p13": 0.003288984,
+          "miss_risk_spikes": 4,
+          "x_included": 3
+        },
+        {
+          "key": "draw",
+          "name": "Titta extra på kryss (test)",
+          "cost": 96,
+          "choices": [
+            "2",
+            "2",
+            "1",
+            "2",
+            "12",
+            "2",
+            "12",
+            "12",
+            "2",
+            "X2",
+            "1X",
+            "1X2",
+            "1"
+          ],
+          "estimated_p13": 0.003288984,
+          "miss_risk_spikes": 4,
+          "x_included": 3
         }
       ]
     }
