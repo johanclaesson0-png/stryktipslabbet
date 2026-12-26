@@ -2,10 +2,10 @@
   "schema": "stryktipslabbet-frozen-analysis-v1",
   "model_version": "market-no-vig-v1",
   "draw_number": 4985,
-  "observed_at_utc": "2026-12-26T02:20:18.428395+00:00",
+  "observed_at_utc": "2026-12-26T05:51:02.189958+00:00",
   "reg_close_time": "2026-12-26T14:59:00+00:00",
   "source": "Svenska Spel publikt API",
-  "source_snapshot_sha256": "7ad77d2c91bfd276284c1efdfd27f0da347c9dadce361976bd4129c29a7e4a0a",
+  "source_snapshot_sha256": "d4ad52096637008b38931dd3a8b6ef295f7b40d3d4dbd2eaaa87ebe346246f74",
   "budget_limit": 1800,
   "p_definition": "1/odds normaliserat per match, inte validerad egen matchmodell",
   "system_profiles_note": "Streck- och skrällval är heuristiska experiment, inte bevisat värde eller förväntad avkastning.",
@@ -41,8 +41,8 @@
       "away": "Liverpool",
       "odds": [
         6.5,
-        4.8,
-        1.5
+        5.0,
+        1.49
       ],
       "streck": [
         16.0,
@@ -50,14 +50,14 @@
         62.0
       ],
       "p": [
-        0.14953271,
-        0.202492212,
-        0.647975078
+        0.150095699,
+        0.195124408,
+        0.654779893
       ],
       "edge": [
-        -0.010467,
-        -0.017508,
-        0.027975
+        -0.009904,
+        -0.024876,
+        0.03478
       ]
     },
     {
@@ -70,9 +70,9 @@
         4.8
       ],
       "streck": [
-        64.0,
+        65.0,
         23.0,
-        13.0
+        12.0
       ],
       "p": [
         0.523826846,
@@ -80,9 +80,9 @@
         0.204074209
       ],
       "edge": [
-        -0.116173,
+        -0.126173,
         0.042099,
-        0.074074
+        0.084074
       ]
     },
     {
@@ -171,8 +171,8 @@
       ],
       "streck": [
         28.0,
-        27.0,
-        45.0
+        26.0,
+        46.0
       ],
       "p": [
         0.281341452,
@@ -181,8 +181,8 @@
       ],
       "edge": [
         0.001341,
-        0.003416,
-        -0.004758
+        0.013416,
+        -0.014758
       ]
     },
     {
@@ -245,9 +245,9 @@
         2.02
       ],
       "streck": [
-        16.0,
+        15.0,
         22.0,
-        62.0
+        63.0
       ],
       "p": [
         0.244856965,
@@ -255,9 +255,9 @@
         0.478804461
       ],
       "edge": [
-        0.084857,
+        0.094857,
         0.056339,
-        -0.141196
+        -0.151196
       ]
     },
     {
@@ -358,7 +358,7 @@
         "1X2",
         "1"
       ],
-      "p13_estimate": 0.02255472,
+      "p13_estimate": 0.022791582,
       "spikes": 6,
       "half": 1,
       "full": 6
@@ -384,7 +384,7 @@
         "1X2",
         "1"
       ],
-      "p13_estimate": 0.021500271,
+      "p13_estimate": 0.021726059,
       "spikes": 6,
       "half": 1,
       "full": 6
@@ -402,7 +402,7 @@
         "12",
         "12",
         "2",
-        "12",
+        "X2",
         "12",
         "2",
         "1X2",
@@ -410,7 +410,7 @@
         "12",
         "12"
       ],
-      "p13_estimate": 0.016133293,
+      "p13_estimate": 0.0161249,
       "spikes": 4,
       "half": 6,
       "full": 3

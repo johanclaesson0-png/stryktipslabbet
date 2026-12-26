@@ -1,10 +1,10 @@
 {
   "schema": "stryktipslabbet-decision-studio-v19",
   "draw_number": 4985,
-  "observed_at_utc": "2026-12-26T02:20:18.428395+00:00",
+  "observed_at_utc": "2026-12-26T05:51:02.189958+00:00",
   "reg_close_time": "2026-12-26T14:59:00+00:00",
-  "source_snapshot_sha256": "7ad77d2c91bfd276284c1efdfd27f0da347c9dadce361976bd4129c29a7e4a0a",
-  "created_at_utc": "2026-12-26T02:20:26.594491+00:00",
+  "source_snapshot_sha256": "d4ad52096637008b38931dd3a8b6ef295f7b40d3d4dbd2eaaa87ebe346246f74",
+  "created_at_utc": "2026-12-26T05:51:21.895278+00:00",
   "status": "förhandsfryst – experimentella alternativ, ingen automatisk ändring",
   "models_available": [
     "form",
@@ -64,9 +64,9 @@
       "home": "Hull",
       "away": "Liverpool",
       "market_p": [
-        0.149533,
-        0.202492,
-        0.647975
+        0.150096,
+        0.195124,
+        0.65478
       ],
       "crowd_p": [
         0.16,
@@ -74,17 +74,17 @@
         0.62
       ],
       "market_minus_crowd_pp": [
-        -1.05,
-        -1.75,
-        2.8
+        -0.99,
+        -2.49,
+        3.48
       ],
       "form_delta_pp": [
-        0.42,
-        0.15,
+        0.43,
+        0.14,
         -0.57
       ],
       "most_likely_sign": "2",
-      "market_favourite_prob_pct": 64.8,
+      "market_favourite_prob_pct": 65.5,
       "baseline_choices": {
         "100": "2",
         "1800": "2"
@@ -99,7 +99,7 @@
           "1800": "2"
         }
       },
-      "review_priority": 3.03,
+      "review_priority": 3.71,
       "explanation": "Inga stora skillnader mellan tillgängliga analyser."
     },
     {
@@ -112,14 +112,14 @@
         0.204074
       ],
       "crowd_p": [
-        0.64,
+        0.65,
         0.23,
-        0.13
+        0.12
       ],
       "market_minus_crowd_pp": [
-        -11.62,
+        -12.62,
         4.21,
-        7.41
+        8.41
       ],
       "form_delta_pp": [
         -0.45,
@@ -142,7 +142,7 @@
           "1800": "1X2"
         }
       },
-      "review_priority": 16.8,
+      "review_priority": 17.8,
       "explanation": "Marknad och folket skiljer sig tydligt; granska spiken/garderingen."
     },
     {
@@ -285,13 +285,13 @@
       ],
       "crowd_p": [
         0.28,
-        0.27,
-        0.45
+        0.26,
+        0.46
       ],
       "market_minus_crowd_pp": [
         0.13,
-        0.34,
-        -0.48
+        1.34,
+        -1.48
       ],
       "form_delta_pp": [
         -0.37,
@@ -314,7 +314,7 @@
           "1800": "1X2"
         }
       },
-      "review_priority": 3.16,
+      "review_priority": 4.16,
       "explanation": "Experimenten väljer andra tecken – jämför, men byt inte automatiskt."
     },
     {
@@ -413,14 +413,14 @@
         0.478804
       ],
       "crowd_p": [
-        0.16,
+        0.15,
         0.22,
-        0.62
+        0.63
       ],
       "market_minus_crowd_pp": [
-        8.49,
+        9.49,
         5.63,
-        -14.12
+        -15.12
       ],
       "form_delta_pp": [
         -2.24,
@@ -443,7 +443,7 @@
           "1800": "1X2"
         }
       },
-      "review_priority": 20.31,
+      "review_priority": 21.31,
       "explanation": "Marknad och folket skiljer sig tydligt; granska spiken/garderingen."
     },
     {
@@ -617,8 +617,8 @@
           ],
           "changes": 0,
           "same_cost": true,
-          "market_probability_baseline": 0.003313825,
-          "market_probability_experiment": 0.003313825,
+          "market_probability_baseline": 0.003348625,
+          "market_probability_experiment": 0.003348625,
           "activated": false
         },
         {
@@ -642,8 +642,8 @@
           ],
           "changes": 2,
           "same_cost": true,
-          "market_probability_baseline": 0.003313825,
-          "market_probability_experiment": 0.003081539,
+          "market_probability_baseline": 0.003348625,
+          "market_probability_experiment": 0.0031139,
           "activated": false
         }
       ]
@@ -688,8 +688,8 @@
           ],
           "changes": 3,
           "same_cost": true,
-          "market_probability_baseline": 0.02255472,
-          "market_probability_experiment": 0.022311103,
+          "market_probability_baseline": 0.022791582,
+          "market_probability_experiment": 0.022545407,
           "activated": false
         },
         {
@@ -713,8 +713,8 @@
           ],
           "changes": 2,
           "same_cost": true,
-          "market_probability_baseline": 0.02255472,
-          "market_probability_experiment": 0.021500271,
+          "market_probability_baseline": 0.022791582,
+          "market_probability_experiment": 0.021726059,
           "activated": false
         }
       ]
@@ -731,9 +731,9 @@
     5,
     12,
     9,
-    1,
     7,
-    2
+    2,
+    1
   ],
   "warnings": [
     "Streck−marknad i procentenheter är inte verifierat vinstvärde.",
