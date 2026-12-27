@@ -4,7 +4,8 @@ from unittest.mock import patch
 import json, re, shutil, subprocess
 from pathlib import Path
 from scripts.v22_rows import (top_rows, exact_coverage, validate_rows, row_index, value_scores,
-    value_rows, settle_value, VALUE_FIRST_DRAW)
+    value_rows, settle_value, VALUE_FIRST_DRAW,
+    upset_candidates, settle_upsets)
 from math import prod
 
 class V22Tests(unittest.TestCase):
@@ -57,13 +58,29 @@ class V22Tests(unittest.TestCase):
         core=re.search(r"/\*rows-core\*/(.*?)/\*end-rows-core\*/",Path("v22-radoptimering.html").read_text(encoding="utf-8"),re.S).group(1)
         js=core+"""const m=JSON.parse(require('fs').readFileSync(0,'utf8'));const ps=m.map(x=>x.market_p);
         const a=topRows(ps,1728),b=topRows(m.map(x=>valueScores(x.market_p,x.streck,1)),1728);
-        console.log(JSON.stringify({a,b,ca:coverage(a,ps),f:rowFile(a)}))"""
+        console.log(JSON.stringify({u:upsetCandidates(m),a,b,ca:coverage(a,ps),f:rowFile(a)}))"""
         out=json.loads(subprocess.run(["node","-e",js],input=json.dumps(report["matches"]),capture_output=True,text=True,check=True).stdout)
         ps=[m["market_p"] for m in report["matches"]]
         likely=top_rows(ps,1728)
         self.assertEqual(set(out["a"]),set(likely))
         self.assertEqual(set(out["b"]),set(value_rows(report["matches"])))
         for k,v in exact_coverage(likely,ps).items():self.assertAlmostEqual(out["ca"][k],v,8)
+        self.assertEqual([(u["number"],u["sign"]) for u in out["u"]],[(u["number"],u["sign"]) for u in upset_candidates(report["matches"])])
         lines=out["f"].split("\r\n")
         self.assertEqual((lines[0],len(lines)),("Stryktipset",1730))
         self.assertRegex(lines[1],r"^E(,[1X2]){13}$")
+
+    def test_upset_profile_limits(self):
+        def pick(p,s):return [c["sign"] for c in upset_candidates([{"number":1,"market_p":p,"streck":s}])]
+        self.assertEqual(pick([.5,.25,.25],[60,20,20]),["2"])
+        self.assertEqual(pick([.25,.25,.5],[20,20,60]),["1"])
+        self.assertEqual(pick([.6,.26,.14],[70,18,12]),[])
+        self.assertEqual(pick([.5,.25,.25],[70,15,15]),[])
+        self.assertEqual(pick([.5,.25,.25],[50,25,25]),[])
+    def test_upset_settlement_only_from_locked_draw(self):
+        report=self.frozen()
+        with self.assertRaises(ValueError):settle_upsets(report,{})
+        report["draw_number"]=VALUE_FIRST_DRAW
+        result=dict(json.loads(Path("data/results/4985.json").read_text(encoding="utf-8")),draw_number=VALUE_FIRST_DRAW)
+        with patch("scripts.v22_rows.valid_result",return_value=True):out=settle_upsets(report,result)
+        self.assertEqual((len(out["candidates"]),out["hits"]),(11,4))

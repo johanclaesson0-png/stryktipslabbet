@@ -15,3 +15,7 @@ Testa: python -m unittest tests.test_v22_rows (eller discover).
 Sidan låter användaren välja 1–1 800 rader, antingen de troligaste eller med skrällvikt: per tecken `p*(p/s)` där `s` är folkets streckandel (golv 0,5 %). V22:s frysta rapport och schema är oförändrade. Skrällraderna härleds ur den frysta rapporten med en låst regel, och `data/v22_value_settlements` jämför dem med lika många troligaste rader (1 728) efter facit. Omgångar före 4986 rättas inte med regeln, eftersom den valdes efter dem.
 
 Historiskt test, 241 omgångar 2022–2026, 1 728 rader (Svenska Spels startodds och slutstreck, officiella utdelningar): 13 rätt i 18 omgångar för troligaste raderna, 11 för M-systemet, 8 för skrällvikten. Återbetalning per krona 2024–2026: 0,50 / 0,51 / 0,75. Skrällviktens intervall är brett (0,30–1,47) och utan de tre bästa omgångarna är siffran 0,33. Inget alternativ är bevisat lönsamt.
+
+## Skrällista (låst 2026-12-27, från omgång 4986)
+
+Lagseger för icke-favorit, marknadsodds 15–36 %, kvot odds/streck 1,1–1,5. Kryss ingår inte. Endast information, inga rader ändras. Historik (Svenska Spels startodds och slutstreck): 769 tecken 2022–juni 2024 slog in i 29,1 % mot 26,6 % enligt oddsen; 671 tecken juli 2024–2026 i 31,9 % mot 26,8 %. Båda perioderna var kända när regeln valdes bland många varianter, så testet är inte oberoende. `data/v22_upset_settlements` följer regeln mot facit framåt.
