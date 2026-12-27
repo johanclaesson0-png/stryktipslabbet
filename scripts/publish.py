@@ -78,6 +78,9 @@ def main(test_now=None):
         shutil.rmtree(dest)
     (dest / "data").mkdir(parents=True)
     shutil.copy2(root / "index.html", dest / "index.html")
+    # Isolated V173 device test: static code only, never provider data or credentials.
+    if (root/"privat-test.html").is_file():
+        shutil.copy2(root/"privat-test.html",dest/"privat-test.html")
     shutil.copy2(root / "matcher.html", dest / "matcher.html")
     shutil.copy2(root / "laboratorium.html", dest / "laboratorium.html")
     shutil.copy2(root / "status.html", dest / "status.html")
