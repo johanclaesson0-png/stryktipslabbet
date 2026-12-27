@@ -16,6 +16,10 @@ from scripts.v19_decision import original_ok
 SCHEMA = "stryktipslabbet-v22-rows-v1"
 BUDGET = 1800
 SIGNS = "1X2"
+# Rule locked 2026-12-27, before draw 4986. Earlier draws are never settled with it.
+VALUE_WEIGHT = 1
+VALUE_ROWS = 1728
+VALUE_FIRST_DRAW = 4986
 
 def top_rows(ps, k):
     """Exact top-k under independent positive match probabilities.
@@ -31,6 +35,18 @@ def top_rows(ps, k):
         candidates = sorted(((v*q, r+s) for v,r in candidates
                             for q,s in zip(p,SIGNS)), key=lambda x:(-x[0],x[1]))[:k]
     return [r for _,r in candidates]
+
+def value_scores(p, streck, weight=VALUE_WEIGHT):
+    """Per-match p*(p/s)^weight, normalised. Streck share has a 0.5 % floor."""
+    total=sum(streck)
+    if len(streck)!=3 or min(streck)<0 or not total>0 or min(p)<=0:
+        raise ValueError("Invalid public shares")
+    raw=[a**(1+weight)/max(b/total,.005)**weight for a,b in zip(p,streck)]
+    return [x/sum(raw) for x in raw]
+
+def value_rows(matches, k=VALUE_ROWS):
+    """Locked underbet-weighted alternative, derived only from the frozen report."""
+    return top_rows([value_scores(m["market_p"],m["streck"]) for m in matches],k)
 
 def validate_rows(rows, n=13):
     if not 1 <= len(rows) <= BUDGET or len(set(rows))!=len(rows):
@@ -192,25 +208,42 @@ def valid_report(report,base,now):
                    for m,b in zip(report["matches"],base["matches"]))
     except (TypeError,ValueError,KeyError,IndexError): return False
 
-def settle(report,result):
+def check_settleable(report,result):
     close=instant(report["reg_close_time"])
     if not instant(report["observed_at_utc"])<=instant(report["created_at_utc"])<close:
         raise ValueError("Not pre-close")
     if not valid_result(result,{report["draw_number"]:close},instant(result["observed_at_utc"])):
         raise ValueError("Invalid official result")
-    systems=[]
-    for s in report["systems"]:
-        counts=[0]*14
-        for r in validate_rows(s["rows"]):
-            counts[sum(a==b for a,b in zip(r,result["outcome"]))]+=1
-        paid=sum(counts[k]*result["payouts"][str(k)] for k in range(10,14))
-        systems.append({"id":s["id"],"cost":len(s["rows"]),
-                        "best":max(i for i,n in enumerate(counts) if n),
-                        "correct_rows":{str(k):counts[k] for k in range(10,14)},
-                        "gross":paid,"net":paid-len(s["rows"])})
+
+def settle_rows(key,rows,result):
+    counts=[0]*14
+    for r in validate_rows(rows):
+        counts[sum(a==b for a,b in zip(r,result["outcome"]))]+=1
+    paid=sum(counts[k]*result["payouts"][str(k)] for k in range(10,14))
+    return {"id":key,"cost":len(rows),
+            "best":max(i for i,n in enumerate(counts) if n),
+            "correct_rows":{str(k):counts[k] for k in range(10,14)},
+            "gross":paid,"net":paid-len(rows)}
+
+def settle(report,result):
+    check_settleable(report,result)
     return {"schema":"stryktipslabbet-v22-settlement-v1","draw_number":report["draw_number"],
             "source_snapshot_sha256":report["source_snapshot_sha256"],
-            "official_result_sha256":result.get("sha256"),"hypothetical":True,"systems":systems}
+            "official_result_sha256":result.get("sha256"),"hypothetical":True,
+            "systems":[settle_rows(s["id"],s["rows"],result) for s in report["systems"]]}
+
+def settle_value(report,result):
+    """Prospective only: same row count for likely and underbet-weighted rows."""
+    if report["draw_number"]<VALUE_FIRST_DRAW:
+        raise ValueError("Rule was not locked before this draw")
+    check_settleable(report,result)
+    likely=top_rows([m["market_p"] for m in report["matches"]],VALUE_ROWS)
+    return {"schema":"stryktipslabbet-v22-value-settlement-v1","draw_number":report["draw_number"],
+            "source_snapshot_sha256":report["source_snapshot_sha256"],
+            "official_result_sha256":result.get("sha256"),"hypothetical":True,
+            "rule":{"weight":VALUE_WEIGHT,"rows":VALUE_ROWS,"locked":"2026-12-27"},
+            "systems":[settle_rows("likely",likely,result),
+                       settle_rows("value",value_rows(report["matches"]),result)]}
 
 def main():
     ap=argparse.ArgumentParser()
@@ -234,9 +267,10 @@ def main():
         report=read(p)
         result=read(data/"results"/p.name)
         if report and result:
-            target=data/"v22_settlements"/p.name
-            if not target.exists():
-                try: write_json(target,settle(report,result))
-                except (ValueError,KeyError,TypeError): continue
+            for folder,fn in (("v22_settlements",settle),("v22_value_settlements",settle_value)):
+                target=data/folder/p.name
+                if not target.exists():
+                    try: write_json(target,fn(report,result))
+                    except (ValueError,KeyError,TypeError): continue
 
 if __name__=="__main__": main()

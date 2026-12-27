@@ -8,4 +8,10 @@ Datakvalitet: matchad källsnapshot, formens senaste källmatch per lag, varning
 
 Export: tekniskt utkast med produktnamn och E-rader, kommaseparerat. Se https://liverattning.se/vanliga-fragor och https://r-system.se/stryktipset. Rubrikrad och aktuell laggräns måste verifieras i Svenska Spels inloggade tjänst innan användning. Ingen automatisk uppladdning eller inlämning.
 
-Testa: python -m unittest tests.test_v22_rows (eller discover). 
+Testa: python -m unittest tests.test_v22_rows (eller discover).
+
+## Radval och skrällvikt (låst 2026-12-27, från omgång 4986)
+
+Sidan låter användaren välja 1–1 800 rader, antingen de troligaste eller med skrällvikt: per tecken `p*(p/s)` där `s` är folkets streckandel (golv 0,5 %). V22:s frysta rapport och schema är oförändrade. Skrällraderna härleds ur den frysta rapporten med en låst regel, och `data/v22_value_settlements` jämför dem med lika många troligaste rader (1 728) efter facit. Omgångar före 4986 rättas inte med regeln, eftersom den valdes efter dem.
+
+Historiskt test, 241 omgångar 2022–2026, 1 728 rader (Svenska Spels startodds och slutstreck, officiella utdelningar): 13 rätt i 18 omgångar för troligaste raderna, 11 för M-systemet, 8 för skrällvikten. Återbetalning per krona 2024–2026: 0,50 / 0,51 / 0,75. Skrällviktens intervall är brett (0,30–1,47) och utan de tre bästa omgångarna är siffran 0,33. Inget alternativ är bevisat lönsamt.
