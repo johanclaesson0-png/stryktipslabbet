@@ -19,3 +19,7 @@ Historiskt test, 241 omgångar 2022–2026, 1 728 rader (Svenska Spels startodds
 ## Skrällista (låst 2026-12-27, från omgång 4986)
 
 Lagseger för icke-favorit, marknadsodds 15–36 %, kvot odds/streck 1,1–1,5. Kryss ingår inte. Endast information, inga rader ändras. Historik (Svenska Spels startodds och slutstreck): 769 tecken 2022–juni 2024 slog in i 29,1 % mot 26,6 % enligt oddsen; 671 tecken juli 2024–2026 i 31,9 % mot 26,8 %. Båda perioderna var kända när regeln valdes bland många varianter, så testet är inte oberoende. `data/v22_upset_settlements` följer regeln mot facit framåt.
+
+### Oberoende prov av skrällistan (2026-12-27)
+
+Streck från Stryktipset.org:s sammanställning (Svenska Spels uppgifter) kopplades till marknadens snittodds före match för september 2020–december 2021, en period som inte användes när regeln valdes. 142 tecken uppfyllde regeln; 25,4 % slog in mot 26,9 % enligt oddsen och 21,2 % enligt strecken. Ingen träffördel mot oddsen kunde bekräftas. Osäkerheten är stor (ungefär ±7 procentenheter) och Championship/League One 2020/21 saknas i underlaget. Regeln är oförändrad.
