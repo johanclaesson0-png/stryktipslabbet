@@ -57,9 +57,17 @@ class OperationsTests(unittest.TestCase):
         s=snap();s["reg_close_time"]=(NOW+timedelta(days=3)).isoformat()
         s["observed_at_utc"]=(NOW-timedelta(hours=3)).isoformat()
         d=cadence(s,NOW)
-        self.assertEqual(d["status"],"scheduled_pause")
+        self.assertEqual(d["status"],"collection_due")
         self.assertTrue(d["quality_stale"])
-        self.assertEqual(d["planned_interval_minutes"],360)
+        self.assertEqual(d["planned_interval_minutes"],60)
+        self.assertEqual(d["quality_limit_minutes"],120)
+        s["observed_at_utc"]=(NOW-timedelta(minutes=40)).isoformat()
+        self.assertEqual(cadence(s,NOW)["status"],"scheduled_pause")
+        self.assertFalse(cadence(s,NOW)["quality_stale"])
+        s["reg_close_time"]=(NOW+timedelta(hours=24)).isoformat()
+        self.assertEqual(cadence(s,NOW)["planned_interval_minutes"],30)
+        self.assertEqual(cadence(s,NOW)["quality_limit_minutes"],60)
+        self.assertEqual(cadence(s,NOW)["status"],"collection_due")
 
     def test_log_bound_to_run_and_attempt(self):
         with TemporaryDirectory() as tmp:
