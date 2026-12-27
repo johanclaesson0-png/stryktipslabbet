@@ -20,6 +20,10 @@ SIGNS = "1X2"
 VALUE_WEIGHT = 1
 VALUE_ROWS = 1728
 VALUE_FIRST_DRAW = 4986
+# Upset profile, locked 2026-12-27: non-favourite team win, market 15-36 %,
+# market/public ratio 1.1-1.5. Information only; never changes any rows.
+UPSET_P = (.15, .36)
+UPSET_RATIO = (1.1, 1.5)
 
 def top_rows(ps, k):
     """Exact top-k under independent positive match probabilities.
@@ -47,6 +51,21 @@ def value_scores(p, streck, weight=VALUE_WEIGHT):
 def value_rows(matches, k=VALUE_ROWS):
     """Locked underbet-weighted alternative, derived only from the frozen report."""
     return top_rows([value_scores(m["market_p"],m["streck"]) for m in matches],k)
+
+def upset_candidates(matches):
+    out=[]
+    for m in matches:
+        p=m["market_p"]
+        total=sum(m["streck"])
+        if len(p)!=3 or len(m["streck"])!=3 or min(m["streck"])<0 or not total>0:
+            raise ValueError("Invalid public shares")
+        for k in (0,2):
+            share=max(m["streck"][k]/total,.005)
+            if (k!=p.index(max(p)) and UPSET_P[0]<=p[k]<UPSET_P[1]
+                    and UPSET_RATIO[0]<=p[k]/share<UPSET_RATIO[1]):
+                out.append({"number":m["number"],"sign":SIGNS[k],"market_p":p[k],
+                            "public_share":share,"ratio":p[k]/share})
+    return sorted(out,key=lambda x:(-x["ratio"],x["number"]))
 
 def validate_rows(rows, n=13):
     if not 1 <= len(rows) <= BUDGET or len(set(rows))!=len(rows):
@@ -245,6 +264,20 @@ def settle_value(report,result):
             "systems":[settle_rows("likely",likely,result),
                        settle_rows("value",value_rows(report["matches"]),result)]}
 
+def settle_upsets(report,result):
+    """Prospective only: how often did the locked profile hit against the odds?"""
+    if report["draw_number"]<VALUE_FIRST_DRAW:
+        raise ValueError("Rule was not locked before this draw")
+    check_settleable(report,result)
+    found=[{**c,"hit":result["outcome"][c["number"]-1]==c["sign"]}
+           for c in upset_candidates(report["matches"])]
+    return {"schema":"stryktipslabbet-v22-upsets-v1","draw_number":report["draw_number"],
+            "source_snapshot_sha256":report["source_snapshot_sha256"],
+            "official_result_sha256":result.get("sha256"),
+            "rule":{"market_p":list(UPSET_P),"ratio":list(UPSET_RATIO),"locked":"2026-12-27"},
+            "candidates":found,"hits":sum(c["hit"] for c in found),
+            "expected_hits":round(sum(c["market_p"] for c in found),6)}
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--outdir",default="data")
@@ -267,7 +300,8 @@ def main():
         report=read(p)
         result=read(data/"results"/p.name)
         if report and result:
-            for folder,fn in (("v22_settlements",settle),("v22_value_settlements",settle_value)):
+            for folder,fn in (("v22_settlements",settle),("v22_value_settlements",settle_value),
+                              ("v22_upset_settlements",settle_upsets)):
                 target=data/folder/p.name
                 if not target.exists():
                     try: write_json(target,fn(report,result))
