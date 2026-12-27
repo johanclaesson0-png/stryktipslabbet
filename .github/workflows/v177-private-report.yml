@@ -1,0 +1,48 @@
+name: V177 – krypterad privat matchfaktarapport
+on:
+  workflow_dispatch:
+    inputs:
+      recipient_public_key:
+        description: "Publik mottagarnyckel (SPKI base64, inte privat nyckel)"
+        required: true
+        type: string
+      approve_research:
+        description: "Godkänner privat användning och har kontrollerat mottagarnyckeln"
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: v177-private-report
+  cancel-in-progress: false
+jobs:
+  encrypted:
+    if: github.ref == 'refs/heads/main' && inputs.approve_research == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Synthetic encryption self-test
+        run: node scripts/v177_seal.mjs --selftest
+      - name: Collect and seal private report
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+          PITCHAPI_RESEARCH_APPROVED: "1"
+          RECIPIENT_PUBLIC_KEY: ${{ inputs.recipient_public_key }}
+        run: python -m scripts.v177_private_export
+      - name: Upload ciphertext only
+        uses: actions/upload-artifact@v4
+        with:
+          name: v177-private-envelope
+          path: ${{ runner.temp }}/v177-private-envelope.json
+          retention-days: 1
+          if-no-files-found: error
