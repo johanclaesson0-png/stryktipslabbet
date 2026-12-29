@@ -2,10 +2,10 @@
   "schema": "stryktipslabbet-spikvakt-v1",
   "version": "spikvakt-fixed-2026-11-13-v1",
   "draw_number": 4986,
-  "source_observed_at_utc": "2026-12-29T02:24:25.687493+00:00",
+  "source_observed_at_utc": "2026-12-29T10:01:38.606332+00:00",
   "reg_close_time": "2027-01-02T14:59:00+00:00",
-  "source_snapshot_sha256": "27c1fb9ab957ed5875709aa9c60ca215f31e3d069b7af5726cc205fc557f2b59",
-  "created_at_utc": "2026-12-29T02:24:26.072928+00:00",
+  "source_snapshot_sha256": "1daf3c60378c0aa1f81a46381773617a251bf40e878cf644f7e191b7976190fa",
+  "created_at_utc": "2026-12-29T10:01:38.903456+00:00",
   "spike_threshold": 0.55,
   "x_threshold": 0.27,
   "safe_penalty": 0.85,
@@ -29,7 +29,7 @@
         "1X2",
         "1X2"
       ],
-      "baseline_p13": 0.048624913,
+      "baseline_p13": 0.048404077,
       "baseline_miss_risk_spikes": 2,
       "baseline_x_included": 6,
       "risk_report": {
@@ -107,8 +107,8 @@
             "home": "Sunderland",
             "away": "Hull",
             "x_probability": 0.284551,
-            "crowd_x_percentage": 25.0,
-            "x_minus_crowd_percentage_points": 3.455,
+            "crowd_x_percentage": 26.0,
+            "x_minus_crowd_percentage_points": 2.455,
             "extra_row_cost_to_include_x_alone": 2916,
             "requires_rebalancing": true
           }
@@ -134,7 +134,7 @@
             "1X2",
             "1X2"
           ],
-          "estimated_p13": 0.048624913,
+          "estimated_p13": 0.048404077,
           "miss_risk_spikes": 2,
           "x_included": 6
         },
@@ -157,7 +157,7 @@
             "1X2",
             "1X2"
           ],
-          "estimated_p13": 0.048624913,
+          "estimated_p13": 0.048404077,
           "miss_risk_spikes": 2,
           "x_included": 6
         }
@@ -181,7 +181,7 @@
         "1X2",
         "12"
       ],
-      "baseline_p13": 0.005783481,
+      "baseline_p13": 0.005757215,
       "baseline_miss_risk_spikes": 3,
       "baseline_x_included": 1,
       "risk_report": {
@@ -270,8 +270,8 @@
             "home": "Sunderland",
             "away": "Hull",
             "x_probability": 0.284551,
-            "crowd_x_percentage": 25.0,
-            "x_minus_crowd_percentage_points": 3.455,
+            "crowd_x_percentage": 26.0,
+            "x_minus_crowd_percentage_points": 2.455,
             "extra_row_cost_to_include_x_alone": 192,
             "requires_rebalancing": true
           },
@@ -280,8 +280,8 @@
             "home": "Gillingham",
             "away": "Exeter",
             "x_probability": 0.282612,
-            "crowd_x_percentage": 26.0,
-            "x_minus_crowd_percentage_points": 2.261,
+            "crowd_x_percentage": 27.0,
+            "x_minus_crowd_percentage_points": 1.261,
             "extra_row_cost_to_include_x_alone": 144,
             "requires_rebalancing": true
           },
@@ -290,8 +290,8 @@
             "home": "Northampton",
             "away": "Bristol Rovers",
             "x_probability": 0.282309,
-            "crowd_x_percentage": 26.0,
-            "x_minus_crowd_percentage_points": 2.231,
+            "crowd_x_percentage": 27.0,
+            "x_minus_crowd_percentage_points": 1.231,
             "extra_row_cost_to_include_x_alone": 144,
             "requires_rebalancing": true
           },
@@ -313,13 +313,13 @@
           "name": "Färre osäkra spikar (test)",
           "cost": 96,
           "choices": [
-            "1",
-            "1",
-            "1",
-            "1",
-            "1",
-            "1",
             "12",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "2",
             "12",
             "1",
             "12",
@@ -327,7 +327,7 @@
             "1X2",
             "12"
           ],
-          "estimated_p13": 0.005783481,
+          "estimated_p13": 0.005756338,
           "miss_risk_spikes": 3,
           "x_included": 1
         },
@@ -350,7 +350,7 @@
             "1X2",
             "12"
           ],
-          "estimated_p13": 0.005783481,
+          "estimated_p13": 0.005757215,
           "miss_risk_spikes": 3,
           "x_included": 1
         }
