@@ -2,10 +2,10 @@
   "schema": "stryktipslabbet-spikvakt-v1",
   "version": "spikvakt-fixed-2026-11-13-v1",
   "draw_number": 4986,
-  "source_observed_at_utc": "2026-12-30T07:54:16.436151+00:00",
+  "source_observed_at_utc": "2026-12-30T16:05:12.484740+00:00",
   "reg_close_time": "2027-01-02T14:59:00+00:00",
-  "source_snapshot_sha256": "93f08622f3814dd7b58ff45c6510db77c0c15d27dff4cf0e86ae68993c4ca775",
-  "created_at_utc": "2026-12-30T07:54:16.811992+00:00",
+  "source_snapshot_sha256": "dbec76bff49e0c918c864fd911907c45084a8cb5ffab9fd5ff9bcf3c5b09de51",
+  "created_at_utc": "2026-12-30T16:05:12.895872+00:00",
   "spike_threshold": 0.55,
   "x_threshold": 0.27,
   "safe_penalty": 0.85,
@@ -29,7 +29,7 @@
         "1X2",
         "1X2"
       ],
-      "baseline_p13": 0.052511479,
+      "baseline_p13": 0.05316331,
       "baseline_miss_risk_spikes": 2,
       "baseline_x_included": 7,
       "risk_report": {
@@ -50,10 +50,10 @@
             "home": "Nottingham",
             "away": "Fulham",
             "chosen": "1",
-            "estimated_miss_probability": 0.492292,
+            "estimated_miss_probability": 0.49491,
             "high_risk": true,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.269367,
+            "extra_outcome_probability": 0.269381,
             "cost_if_added_without_rebalancing": 2916
           },
           {
@@ -123,7 +123,7 @@
             "1X2",
             "1X2"
           ],
-          "estimated_p13": 0.052511479,
+          "estimated_p13": 0.05316331,
           "miss_risk_spikes": 2,
           "x_included": 7
         },
@@ -146,7 +146,7 @@
             "1X2",
             "1X2"
           ],
-          "estimated_p13": 0.052511479,
+          "estimated_p13": 0.05316331,
           "miss_risk_spikes": 2,
           "x_included": 7
         }
@@ -170,22 +170,11 @@
         "1X2",
         "12"
       ],
-      "baseline_p13": 0.006630527,
+      "baseline_p13": 0.006835484,
       "baseline_miss_risk_spikes": 3,
       "baseline_x_included": 1,
       "risk_report": {
         "spikes": [
-          {
-            "number": 6,
-            "home": "Sunderland",
-            "away": "Hull",
-            "chosen": "1",
-            "estimated_miss_probability": 0.532621,
-            "high_risk": true,
-            "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.284551,
-            "cost_if_added_without_rebalancing": 192
-          },
           {
             "number": 7,
             "home": "Plymouth",
@@ -198,14 +187,25 @@
             "cost_if_added_without_rebalancing": 192
           },
           {
+            "number": 6,
+            "home": "Sunderland",
+            "away": "Hull",
+            "chosen": "1",
+            "estimated_miss_probability": 0.513817,
+            "high_risk": true,
+            "suggested_second_sign": "X",
+            "extra_outcome_probability": 0.279027,
+            "cost_if_added_without_rebalancing": 192
+          },
+          {
             "number": 5,
             "home": "Nottingham",
             "away": "Fulham",
             "chosen": "1",
-            "estimated_miss_probability": 0.492292,
+            "estimated_miss_probability": 0.49491,
             "high_risk": true,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.269367,
+            "extra_outcome_probability": 0.269381,
             "cost_if_added_without_rebalancing": 192
           },
           {
@@ -255,16 +255,6 @@
         ],
         "possible_draws": [
           {
-            "number": 6,
-            "home": "Sunderland",
-            "away": "Hull",
-            "x_probability": 0.284551,
-            "crowd_x_percentage": 27.0,
-            "x_minus_crowd_percentage_points": 1.455,
-            "extra_row_cost_to_include_x_alone": 192,
-            "requires_rebalancing": true
-          },
-          {
             "number": 11,
             "home": "Gillingham",
             "away": "Exeter",
@@ -279,9 +269,19 @@
             "home": "Northampton",
             "away": "Bristol Rovers",
             "x_probability": 0.282309,
-            "crowd_x_percentage": 27.0,
-            "x_minus_crowd_percentage_points": 1.231,
+            "crowd_x_percentage": 28.0,
+            "x_minus_crowd_percentage_points": 0.231,
             "extra_row_cost_to_include_x_alone": 144,
+            "requires_rebalancing": true
+          },
+          {
+            "number": 6,
+            "home": "Sunderland",
+            "away": "Hull",
+            "x_probability": 0.279027,
+            "crowd_x_percentage": 27.0,
+            "x_minus_crowd_percentage_points": 0.903,
+            "extra_row_cost_to_include_x_alone": 192,
             "requires_rebalancing": true
           },
           {
@@ -316,7 +316,7 @@
             "1X2",
             "12"
           ],
-          "estimated_p13": 0.006630527,
+          "estimated_p13": 0.006835484,
           "miss_risk_spikes": 3,
           "x_included": 1
         },
@@ -339,7 +339,7 @@
             "1X2",
             "12"
           ],
-          "estimated_p13": 0.006630527,
+          "estimated_p13": 0.006835484,
           "miss_risk_spikes": 3,
           "x_included": 1
         }
