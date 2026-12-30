@@ -2,10 +2,10 @@
   "schema": "stryktipslabbet-spikvakt-v1",
   "version": "spikvakt-fixed-2026-11-13-v1",
   "draw_number": 4986,
-  "source_observed_at_utc": "2026-12-29T17:59:50.777753+00:00",
+  "source_observed_at_utc": "2026-12-30T00:37:36.068243+00:00",
   "reg_close_time": "2027-01-02T14:59:00+00:00",
-  "source_snapshot_sha256": "68086fffacc8a9b00905cb661aab0760e51265d755b830f0bdc1a72a4c7d68ac",
-  "created_at_utc": "2026-12-29T17:59:51.089631+00:00",
+  "source_snapshot_sha256": "d25647fd1276a29fdd9710757868dcf944d9e5ff985c32e548415e7abe933b7e",
+  "created_at_utc": "2026-12-30T00:37:36.442993+00:00",
   "spike_threshold": 0.55,
   "x_threshold": 0.27,
   "safe_penalty": 0.85,
@@ -20,8 +20,8 @@
         "1",
         "1",
         "1",
-        "1",
-        "12",
+        "1X",
+        "2",
         "1X2",
         "1",
         "1X2",
@@ -29,20 +29,20 @@
         "1X2",
         "1X2"
       ],
-      "baseline_p13": 0.050038995,
+      "baseline_p13": 0.052511479,
       "baseline_miss_risk_spikes": 2,
-      "baseline_x_included": 6,
+      "baseline_x_included": 7,
       "risk_report": {
         "spikes": [
           {
-            "number": 6,
-            "home": "Sunderland",
-            "away": "Hull",
-            "chosen": "1",
-            "estimated_miss_probability": 0.532621,
+            "number": 7,
+            "home": "Plymouth",
+            "away": "Luton",
+            "chosen": "2",
+            "estimated_miss_probability": 0.514412,
             "high_risk": true,
-            "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.284551,
+            "suggested_second_sign": "1",
+            "extra_outcome_probability": 0.25898,
             "cost_if_added_without_rebalancing": 2916
           },
           {
@@ -101,18 +101,7 @@
             "cost_if_added_without_rebalancing": 2916
           }
         ],
-        "possible_draws": [
-          {
-            "number": 6,
-            "home": "Sunderland",
-            "away": "Hull",
-            "x_probability": 0.284551,
-            "crowd_x_percentage": 27.0,
-            "x_minus_crowd_percentage_points": 1.455,
-            "extra_row_cost_to_include_x_alone": 2916,
-            "requires_rebalancing": true
-          }
-        ]
+        "possible_draws": []
       },
       "experiments": [
         {
@@ -125,8 +114,8 @@
             "1",
             "1",
             "1",
-            "1",
-            "12",
+            "1X",
+            "2",
             "1X2",
             "1",
             "1X2",
@@ -134,9 +123,9 @@
             "1X2",
             "1X2"
           ],
-          "estimated_p13": 0.050038995,
+          "estimated_p13": 0.052511479,
           "miss_risk_spikes": 2,
-          "x_included": 6
+          "x_included": 7
         },
         {
           "key": "draw",
@@ -157,7 +146,7 @@
             "1X2",
             "1X2"
           ],
-          "estimated_p13": 0.049936637,
+          "estimated_p13": 0.052511479,
           "miss_risk_spikes": 2,
           "x_included": 7
         }
@@ -181,22 +170,11 @@
         "1X2",
         "12"
       ],
-      "baseline_p13": 0.006305407,
+      "baseline_p13": 0.006630527,
       "baseline_miss_risk_spikes": 3,
       "baseline_x_included": 1,
       "risk_report": {
         "spikes": [
-          {
-            "number": 7,
-            "home": "Plymouth",
-            "away": "Luton",
-            "chosen": "2",
-            "estimated_miss_probability": 0.538223,
-            "high_risk": true,
-            "suggested_second_sign": "1",
-            "extra_outcome_probability": 0.282664,
-            "cost_if_added_without_rebalancing": 192
-          },
           {
             "number": 6,
             "home": "Sunderland",
@@ -206,6 +184,17 @@
             "high_risk": true,
             "suggested_second_sign": "X",
             "extra_outcome_probability": 0.284551,
+            "cost_if_added_without_rebalancing": 192
+          },
+          {
+            "number": 7,
+            "home": "Plymouth",
+            "away": "Luton",
+            "chosen": "2",
+            "estimated_miss_probability": 0.514412,
+            "high_risk": true,
+            "suggested_second_sign": "1",
+            "extra_outcome_probability": 0.25898,
             "cost_if_added_without_rebalancing": 192
           },
           {
@@ -290,8 +279,8 @@
             "home": "Northampton",
             "away": "Bristol Rovers",
             "x_probability": 0.282309,
-            "crowd_x_percentage": 28.0,
-            "x_minus_crowd_percentage_points": 0.231,
+            "crowd_x_percentage": 27.0,
+            "x_minus_crowd_percentage_points": 1.231,
             "extra_row_cost_to_include_x_alone": 144,
             "requires_rebalancing": true
           },
@@ -327,7 +316,7 @@
             "1X2",
             "12"
           ],
-          "estimated_p13": 0.006305407,
+          "estimated_p13": 0.006630527,
           "miss_risk_spikes": 3,
           "x_included": 1
         },
@@ -350,7 +339,7 @@
             "1X2",
             "12"
           ],
-          "estimated_p13": 0.006305407,
+          "estimated_p13": 0.006630527,
           "miss_risk_spikes": 3,
           "x_included": 1
         }

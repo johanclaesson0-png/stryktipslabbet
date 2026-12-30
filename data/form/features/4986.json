@@ -1,11 +1,11 @@
 {
   "schema": "stryktipslabbet-team-form-v1",
   "draw_number": 4986,
-  "source_observed_at_utc": "2026-12-29T17:59:50.777753+00:00",
+  "source_observed_at_utc": "2026-12-30T00:37:36.068243+00:00",
   "reg_close_time": "2027-01-02T14:59:00+00:00",
-  "source_snapshot_sha256": "68086fffacc8a9b00905cb661aab0760e51265d755b830f0bdc1a72a4c7d68ac",
-  "created_at_utc": "2026-12-29T23:36:54.188644+00:00",
-  "cutoff_date_exclusive": "2026-12-29",
+  "source_snapshot_sha256": "d25647fd1276a29fdd9710757868dcf944d9e5ff985c32e548415e7abe933b7e",
+  "created_at_utc": "2026-12-30T00:37:36.583887+00:00",
+  "cutoff_date_exclusive": "2026-12-30",
   "source": "OpenFootball football.json · CC0 1.0; OpenLigaDB (ODbL 1.0; https://www.openligadb.de); English Football League Data, Sean Elvidge (CC BY 4.0; https://github.com/seanelvidge/England-football-results)",
   "league_files_read": 79,
   "freshness_gate_version": "v36-21-days",
@@ -194,12 +194,12 @@
       "historical_coverage": "båda",
       "home_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       },
       "away_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       }
     },
@@ -382,12 +382,12 @@
       "historical_coverage": "båda",
       "home_quality": {
         "state": "current",
-        "age_days": 2,
+        "age_days": 3,
         "sample_size": 5
       },
       "away_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       }
     },
@@ -570,12 +570,12 @@
       "historical_coverage": "båda",
       "home_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       },
       "away_quality": {
         "state": "current",
-        "age_days": 2,
+        "age_days": 3,
         "sample_size": 5
       }
     },
@@ -589,9 +589,9 @@
         0.087939698
       ],
       "streck": [
-        66.0,
-        17.0,
-        17.0
+        68.0,
+        16.0,
+        16.0
       ],
       "home_form": {
         "canonical_name": "liverpool",
@@ -758,12 +758,12 @@
       "historical_coverage": "båda",
       "home_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       },
       "away_quality": {
         "state": "current",
-        "age_days": 2,
+        "age_days": 3,
         "sample_size": 5
       }
     },
@@ -946,12 +946,12 @@
       "historical_coverage": "båda",
       "home_quality": {
         "state": "current",
-        "age_days": 2,
+        "age_days": 3,
         "sample_size": 5
       },
       "away_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       }
     },
@@ -1051,26 +1051,35 @@
       },
       "away_form": {
         "canonical_name": "hull",
-        "games_available": 246,
+        "games_available": 247,
         "last5": {
           "n": 5,
-          "points_per_game": 1.6,
-          "goals_for_per_game": 1.4,
-          "goals_against_per_game": 0.8,
+          "points_per_game": 1.4,
+          "goals_for_per_game": 1.2,
+          "goals_against_per_game": 1.6,
           "wins": 2,
-          "draws": 2,
-          "losses": 1
+          "draws": 1,
+          "losses": 2
         },
         "last10": {
           "n": 10,
-          "points_per_game": 1.6,
-          "goals_for_per_game": 1.5,
-          "goals_against_per_game": 1.0,
+          "points_per_game": 1.5,
+          "goals_for_per_game": 1.4,
+          "goals_against_per_game": 1.4,
           "wins": 4,
-          "draws": 4,
-          "losses": 2
+          "draws": 3,
+          "losses": 3
         },
         "last5_matches": [
+          {
+            "date": "2026-12-29",
+            "opponent": "leeds united",
+            "goals_for": 0,
+            "goals_against": 5,
+            "outcome": "F",
+            "venue": "home",
+            "competition": "en.1"
+          },
           {
             "date": "2026-12-26",
             "opponent": "liverpool",
@@ -1106,15 +1115,6 @@
             "outcome": "V",
             "venue": "away",
             "competition": "en.1"
-          },
-          {
-            "date": "2026-12-02",
-            "opponent": "nottingham forest",
-            "goals_for": 1,
-            "goals_against": 1,
-            "outcome": "O",
-            "venue": "home",
-            "competition": "en.1"
           }
         ],
         "venue5": {
@@ -1126,20 +1126,20 @@
           "draws": 0,
           "losses": 3
         },
-        "last_match_date": "2026-12-26",
-        "form_last5": "OVVFO"
+        "last_match_date": "2026-12-29",
+        "form_last5": "VVFOF"
       },
       "h2h_last5": 5,
       "coverage": "båda",
       "historical_coverage": "båda",
       "home_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       },
       "away_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 1,
         "sample_size": 5
       }
     },
@@ -1148,14 +1148,14 @@
       "home": "Plymouth",
       "away": "Luton",
       "market_p": [
-        0.282663702,
-        0.255558963,
-        0.461777335
+        0.258980044,
+        0.255432373,
+        0.485587583
       ],
       "streck": [
-        37.0,
+        36.0,
         28.0,
-        35.0
+        36.0
       ],
       "home_form": {
         "canonical_name": "plymouth argyle",
@@ -1322,12 +1322,12 @@
       "historical_coverage": "båda",
       "home_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       },
       "away_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       }
     },
@@ -1510,12 +1510,12 @@
       "historical_coverage": "båda",
       "home_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       },
       "away_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       }
     },
@@ -1529,9 +1529,9 @@
         0.085658634
       ],
       "streck": [
-        61.0,
-        20.0,
-        19.0
+        63.0,
+        19.0,
+        18.0
       ],
       "home_form": {
         "canonical_name": "stockport county",
@@ -1698,12 +1698,12 @@
       "historical_coverage": "båda",
       "home_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       },
       "away_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       }
     },
@@ -1718,8 +1718,8 @@
       ],
       "streck": [
         43.0,
-        28.0,
-        29.0
+        27.0,
+        30.0
       ],
       "home_form": {
         "canonical_name": "northampton town",
@@ -1886,12 +1886,12 @@
       "historical_coverage": "båda",
       "home_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       },
       "away_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       }
     },
@@ -2074,12 +2074,12 @@
       "historical_coverage": "båda",
       "home_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       },
       "away_quality": {
         "state": "current",
-        "age_days": 3,
+        "age_days": 4,
         "sample_size": 5
       }
     },
@@ -2094,8 +2094,8 @@
       ],
       "streck": [
         37.0,
-        28.0,
-        35.0
+        27.0,
+        36.0
       ],
       "home_form": {
         "canonical_name": "levante",
@@ -2221,7 +2221,7 @@
       },
       "away_quality": {
         "state": "stale",
-        "age_days": 100,
+        "age_days": 101,
         "sample_size": 5
       }
     },
@@ -2236,8 +2236,8 @@
       ],
       "streck": [
         35.0,
-        28.0,
-        37.0
+        27.0,
+        38.0
       ],
       "home_form": {
         "canonical_name": "brest",
