@@ -1,10 +1,10 @@
 {
   "schema": "stryktipslabbet-decision-studio-v19",
   "draw_number": 4986,
-  "observed_at_utc": "2026-12-31T18:43:38.425268+00:00",
+  "observed_at_utc": "2026-12-31T21:23:53.939242+00:00",
   "reg_close_time": "2027-01-02T14:59:00+00:00",
-  "source_snapshot_sha256": "a6b5dcf87c5e31e657725731ed02b7735294f0e1ed9c55f4ea8b83f6cba49ffb",
-  "created_at_utc": "2026-12-31T18:43:50.601371+00:00",
+  "source_snapshot_sha256": "4460af568baee8eab015204281d14c0b1894ca6326509bec272e940b9d91ec1b",
+  "created_at_utc": "2026-12-31T21:24:04.280398+00:00",
   "status": "förhandsfryst – experimentella alternativ, ingen automatisk ändring",
   "models_available": [
     "form",
@@ -64,9 +64,9 @@
       "home": "Arsenal",
       "away": "Ipswich",
       "market_p": [
-        0.824365,
-        0.121594,
-        0.054042
+        0.840377,
+        0.108315,
+        0.051307
       ],
       "crowd_p": [
         0.81,
@@ -74,17 +74,17 @@
         0.08
       ],
       "market_minus_crowd_pp": [
-        1.44,
-        1.16,
-        -2.6
+        3.04,
+        -0.17,
+        -2.87
       ],
       "form_delta_pp": [
-        3.39,
-        -1.87,
-        -1.52
+        3.15,
+        -1.7,
+        -1.45
       ],
       "most_likely_sign": "1",
-      "market_favourite_prob_pct": 82.4,
+      "market_favourite_prob_pct": 84.0,
       "baseline_choices": {
         "100": "1",
         "1800": "1"
@@ -99,7 +99,7 @@
           "1800": "1"
         }
       },
-      "review_priority": 3.95,
+      "review_priority": 4.3,
       "explanation": "Inga stora skillnader mellan tillgängliga analyser."
     },
     {
@@ -150,27 +150,27 @@
       "home": "Liverpool",
       "away": "Coventry",
       "market_p": [
-        0.77007,
-        0.144887,
-        0.085043
+        0.782123,
+        0.139665,
+        0.078212
       ],
       "crowd_p": [
-        0.79,
-        0.12,
+        0.8,
+        0.11,
         0.09
       ],
       "market_minus_crowd_pp": [
-        -1.99,
-        2.49,
-        -0.5
+        -1.79,
+        2.97,
+        -1.18
       ],
       "form_delta_pp": [
-        3.21,
-        -1.49,
-        -1.72
+        3.06,
+        -1.47,
+        -1.6
       ],
       "most_likely_sign": "1",
-      "market_favourite_prob_pct": 77.0,
+      "market_favourite_prob_pct": 78.2,
       "baseline_choices": {
         "100": "1",
         "1800": "1"
@@ -185,7 +185,7 @@
           "1800": "1"
         }
       },
-      "review_priority": 3.77,
+      "review_priority": 4.19,
       "explanation": "Inga stora skillnader mellan tillgängliga analyser."
     },
     {
@@ -198,13 +198,13 @@
         0.225528
       ],
       "crowd_p": [
-        0.55,
-        0.27,
+        0.56,
+        0.26,
         0.18
       ],
       "market_minus_crowd_pp": [
-        -4.43,
-        -0.12,
+        -5.43,
+        0.88,
         4.55
       ],
       "form_delta_pp": [
@@ -225,11 +225,11 @@
         },
         "value": {
           "100": "1",
-          "1800": "1"
+          "1800": "1X"
         }
       },
-      "review_priority": 6.01,
-      "explanation": "Inga stora skillnader mellan tillgängliga analyser."
+      "review_priority": 9.39,
+      "explanation": "Experimenten väljer andra tecken – jämför, men byt inte automatiskt."
     },
     {
       "number": 6,
@@ -268,11 +268,11 @@
         },
         "value": {
           "100": "1",
-          "1800": "1X"
+          "1800": "1"
         }
       },
-      "review_priority": 4.57,
-      "explanation": "Inga stora skillnader mellan tillgängliga analyser."
+      "review_priority": 7.07,
+      "explanation": "Experimenten väljer andra tecken – jämför, men byt inte automatiskt."
     },
     {
       "number": 7,
@@ -617,8 +617,8 @@
           ],
           "changes": 0,
           "same_cost": true,
-          "market_probability_baseline": 0.007051731,
-          "market_probability_experiment": 0.007051731,
+          "market_probability_baseline": 0.007301221,
+          "market_probability_experiment": 0.007301221,
           "activated": false
         },
         {
@@ -642,8 +642,8 @@
           ],
           "changes": 0,
           "same_cost": true,
-          "market_probability_baseline": 0.007051731,
-          "market_probability_experiment": 0.007051731,
+          "market_probability_baseline": 0.007301221,
+          "market_probability_experiment": 0.007301221,
           "activated": false
         }
       ]
@@ -688,8 +688,8 @@
           ],
           "changes": 0,
           "same_cost": true,
-          "market_probability_baseline": 0.054980193,
-          "market_probability_experiment": 0.054980193,
+          "market_probability_baseline": 0.056925392,
+          "market_probability_experiment": 0.056925392,
           "activated": false
         },
         {
@@ -701,8 +701,8 @@
             "1",
             "1",
             "1",
-            "1",
             "1X",
+            "1",
             "2",
             "1X2",
             "1",
@@ -711,10 +711,10 @@
             "1X2",
             "1X2"
           ],
-          "changes": 0,
+          "changes": 2,
           "same_cost": true,
-          "market_probability_baseline": 0.054980193,
-          "market_probability_experiment": 0.054980193,
+          "market_probability_baseline": 0.056925392,
+          "market_probability_experiment": 0.054986584,
           "activated": false
         }
       ]
@@ -722,14 +722,14 @@
   ],
   "review_order": [
     8,
+    5,
     11,
     10,
+    6,
     7,
     12,
-    5,
     1,
     13,
-    6,
     2,
     4,
     9,
