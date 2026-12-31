@@ -1,0 +1,89 @@
+{
+  "schema": "stryktipslabbet-personal-100-v1",
+  "draw_number": 4986,
+  "model_version": "market-no-vig-v1",
+  "original_observed_at_utc": "2026-12-30T22:05:18.102977+00:00",
+  "reg_close_time": "2027-01-02T14:59:00+00:00",
+  "created_at_utc": "2026-12-30T22:05:18.431366+00:00",
+  "derived_before_close": true,
+  "source_snapshot_sha256": "31e11a1653919ca15433ee0d03103968b48e38577f013c36579e6f876fb17aae",
+  "max_budget": 100,
+  "note": "Hypotetiska system; sannolikheter bygger på normaliserade odds, ingen bekräftad överavkastning.",
+  "systems": [
+    {
+      "key": "balanserad",
+      "name": "Balanserad",
+      "cost": 96,
+      "rows": 96,
+      "choices": [
+        "12",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "12",
+        "1",
+        "12",
+        "12",
+        "1X2",
+        "12"
+      ],
+      "probability_all_13": 0.006923478,
+      "singles": 7,
+      "doubles": 5,
+      "triples": 1
+    },
+    {
+      "key": "varde",
+      "name": "Streckvärde – experiment",
+      "cost": 96,
+      "rows": 96,
+      "choices": [
+        "12",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "12",
+        "1",
+        "12",
+        "1X2",
+        "12",
+        "12"
+      ],
+      "probability_all_13": 0.006920085,
+      "singles": 7,
+      "doubles": 5,
+      "triples": 1
+    },
+    {
+      "key": "skrall",
+      "name": "Skräll – experiment",
+      "cost": 96,
+      "rows": 96,
+      "choices": [
+        "12",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "12",
+        "1",
+        "12",
+        "1X2",
+        "12",
+        "12"
+      ],
+      "probability_all_13": 0.006920085,
+      "singles": 7,
+      "doubles": 5,
+      "triples": 1
+    }
+  ]
+}

@@ -2,11 +2,11 @@
   "schema": "stryktipslabbet-match-insights-v1",
   "version": "2026-11-14-v1",
   "draw_number": 4986,
-  "source_observed_at_utc": "2026-12-30T22:05:18.102977+00:00",
-  "source_snapshot_sha256": "31e11a1653919ca15433ee0d03103968b48e38577f013c36579e6f876fb17aae",
+  "source_observed_at_utc": "2026-12-31T06:19:33.131177+00:00",
+  "source_snapshot_sha256": "fc663d47ab85d5261b34617b17d2f3a82c8470feaff9d3719bf19ac072aebe54",
   "reg_close_time": "2027-01-02T14:59:00+00:00",
-  "created_at_utc": "2026-12-30T22:05:19.225490+00:00",
-  "cutoff_date_exclusive": "2026-12-30",
+  "created_at_utc": "2026-12-31T06:19:35.301854+00:00",
+  "cutoff_date_exclusive": "2026-12-31",
   "league_files_read": 79,
   "sources": [
     {
@@ -38,6 +38,19 @@
       "home_facts": {
         "team": "Bournemouth",
         "last10_matches": [
+          {
+            "date": "2026-12-30",
+            "gf": 2,
+            "ga": 0,
+            "points": 3,
+            "venue": "away",
+            "outcome": "V",
+            "opponent": "crystal palace",
+            "league": "en.1",
+            "season": "2026-27",
+            "neutral": false,
+            "opponent_pre_form_ppg": 1.2
+          },
           {
             "date": "2026-12-26",
             "gf": 0,
@@ -154,27 +167,14 @@
             "season": "2026-27",
             "neutral": false,
             "opponent_pre_form_ppg": 1.2
-          },
-          {
-            "date": "2026-10-25",
-            "gf": 3,
-            "ga": 0,
-            "points": 3,
-            "venue": "away",
-            "outcome": "V",
-            "opponent": "manchester united",
-            "league": "en.1",
-            "season": "2026-27",
-            "neutral": false,
-            "opponent_pre_form_ppg": 0.8
           }
         ],
-        "last_match_date": "2026-12-26",
-        "days_since_last_match_at_observation": 4,
-        "matches_last_7_days": 1,
-        "matches_last_14_days": 2,
-        "unbeaten_streak": 0,
-        "winless_streak": 5,
+        "last_match_date": "2026-12-30",
+        "days_since_last_match_at_observation": 1,
+        "matches_last_7_days": 2,
+        "matches_last_14_days": 3,
+        "unbeaten_streak": 1,
+        "winless_streak": 0,
         "clean_sheets_last5": 1,
         "both_scored_last5": 2,
         "opponent_pre_form_ppg_last5": 1.28,
@@ -182,17 +182,30 @@
         "inferred_league_table": {
           "league": "en.1",
           "season": "2026-27",
-          "position": 12,
+          "position": 10,
           "of_teams": 20,
-          "points": 23,
-          "played": 17,
-          "goal_difference": -1,
+          "points": 26,
+          "played": 18,
+          "goal_difference": 1,
           "method": "beräknat enbart från källans färdigspelade matcher; ej officiell tabell"
         }
       },
       "away_facts": {
         "team": "Aston Villa",
         "last10_matches": [
+          {
+            "date": "2026-12-30",
+            "gf": 2,
+            "ga": 5,
+            "points": 0,
+            "venue": "home",
+            "outcome": "F",
+            "opponent": "liverpool",
+            "league": "en.1",
+            "season": "2026-27",
+            "neutral": false,
+            "opponent_pre_form_ppg": 1.6
+          },
           {
             "date": "2026-12-26",
             "gf": 2,
@@ -309,39 +322,26 @@
             "season": "2026-27",
             "neutral": false,
             "opponent_pre_form_ppg": 1.6
-          },
-          {
-            "date": "2026-10-24",
-            "gf": 2,
-            "ga": 1,
-            "points": 3,
-            "venue": "home",
-            "outcome": "V",
-            "opponent": "manchester city",
-            "league": "en.1",
-            "season": "2026-27",
-            "neutral": false,
-            "opponent_pre_form_ppg": 3.0
           }
         ],
-        "last_match_date": "2026-12-26",
-        "days_since_last_match_at_observation": 4,
-        "matches_last_7_days": 1,
-        "matches_last_14_days": 2,
-        "unbeaten_streak": 10,
-        "winless_streak": 0,
+        "last_match_date": "2026-12-30",
+        "days_since_last_match_at_observation": 1,
+        "matches_last_7_days": 2,
+        "matches_last_14_days": 3,
+        "unbeaten_streak": 0,
+        "winless_streak": 1,
         "clean_sheets_last5": 3,
         "both_scored_last5": 2,
-        "opponent_pre_form_ppg_last5": 1.2,
+        "opponent_pre_form_ppg_last5": 1.24,
         "opponent_form_samples": 5,
         "inferred_league_table": {
           "league": "en.1",
           "season": "2026-27",
-          "position": 6,
+          "position": 8,
           "of_teams": 20,
           "points": 28,
-          "played": 17,
-          "goal_difference": 8,
+          "played": 18,
+          "goal_difference": 5,
           "method": "beräknat enbart från källans färdigspelade matcher; ej officiell tabell"
         }
       },
@@ -388,9 +388,9 @@
         }
       ],
       "odds_p": [
-        0.430590191,
-        0.261845387,
-        0.307564422
+        0.413298245,
+        0.260266192,
+        0.326435563
       ],
       "streck": [
         39.0,
@@ -405,6 +405,19 @@
       "home_facts": {
         "team": "Arsenal",
         "last10_matches": [
+          {
+            "date": "2026-12-30",
+            "gf": 2,
+            "ga": 1,
+            "points": 3,
+            "venue": "away",
+            "outcome": "V",
+            "opponent": "fulham",
+            "league": "en.1",
+            "season": "2026-27",
+            "neutral": false,
+            "opponent_pre_form_ppg": 0.4
+          },
           {
             "date": "2026-12-27",
             "gf": 1,
@@ -521,45 +534,45 @@
             "season": "2026-27",
             "neutral": false,
             "opponent_pre_form_ppg": 2.0
-          },
-          {
-            "date": "2026-10-24",
-            "gf": 2,
-            "ga": 0,
-            "points": 3,
-            "venue": "home",
-            "outcome": "V",
-            "opponent": "everton",
-            "league": "en.1",
-            "season": "2026-27",
-            "neutral": false,
-            "opponent_pre_form_ppg": 1.2
           }
         ],
-        "last_match_date": "2026-12-27",
-        "days_since_last_match_at_observation": 3,
-        "matches_last_7_days": 1,
-        "matches_last_14_days": 2,
+        "last_match_date": "2026-12-30",
+        "days_since_last_match_at_observation": 1,
+        "matches_last_7_days": 2,
+        "matches_last_14_days": 3,
         "unbeaten_streak": 10,
-        "winless_streak": 1,
+        "winless_streak": 0,
         "clean_sheets_last5": 0,
         "both_scored_last5": 5,
-        "opponent_pre_form_ppg_last5": 1.52,
+        "opponent_pre_form_ppg_last5": 1.2,
         "opponent_form_samples": 5,
         "inferred_league_table": {
           "league": "en.1",
           "season": "2026-27",
           "position": 1,
           "of_teams": 20,
-          "points": 38,
-          "played": 17,
-          "goal_difference": 14,
+          "points": 41,
+          "played": 18,
+          "goal_difference": 15,
           "method": "beräknat enbart från källans färdigspelade matcher; ej officiell tabell"
         }
       },
       "away_facts": {
         "team": "Ipswich",
         "last10_matches": [
+          {
+            "date": "2026-12-30",
+            "gf": 0,
+            "ga": 4,
+            "points": 0,
+            "venue": "home",
+            "outcome": "F",
+            "opponent": "chelsea",
+            "league": "en.1",
+            "season": "2026-27",
+            "neutral": false,
+            "opponent_pre_form_ppg": 2.0
+          },
           {
             "date": "2026-12-26",
             "gf": 0,
@@ -676,30 +689,17 @@
             "season": "2026-27",
             "neutral": false,
             "opponent_pre_form_ppg": 0.6
-          },
-          {
-            "date": "2026-10-23",
-            "gf": 1,
-            "ga": 1,
-            "points": 1,
-            "venue": "home",
-            "outcome": "O",
-            "opponent": "nottingham forest",
-            "league": "en.1",
-            "season": "2026-27",
-            "neutral": false,
-            "opponent_pre_form_ppg": 0.8
           }
         ],
-        "last_match_date": "2026-12-26",
-        "days_since_last_match_at_observation": 4,
-        "matches_last_7_days": 1,
-        "matches_last_14_days": 2,
-        "unbeaten_streak": 1,
+        "last_match_date": "2026-12-30",
+        "days_since_last_match_at_observation": 1,
+        "matches_last_7_days": 2,
+        "matches_last_14_days": 3,
+        "unbeaten_streak": 0,
         "winless_streak": 10,
         "clean_sheets_last5": 1,
         "both_scored_last5": 1,
-        "opponent_pre_form_ppg_last5": 1.44,
+        "opponent_pre_form_ppg_last5": 1.6,
         "opponent_form_samples": 5,
         "inferred_league_table": {
           "league": "en.1",
@@ -707,8 +707,8 @@
           "position": 20,
           "of_teams": 20,
           "points": 13,
-          "played": 17,
-          "goal_difference": -17,
+          "played": 18,
+          "goal_difference": -21,
           "method": "beräknat enbart från källans färdigspelade matcher; ej officiell tabell"
         }
       },
@@ -736,9 +736,9 @@
         0.060728745
       ],
       "streck": [
-        76.0,
-        13.0,
-        11.0
+        78.0,
+        12.0,
+        10.0
       ]
     },
     {
@@ -748,6 +748,19 @@
       "home_facts": {
         "team": "Brentford",
         "last10_matches": [
+          {
+            "date": "2026-12-30",
+            "gf": 3,
+            "ga": 1,
+            "points": 3,
+            "venue": "away",
+            "outcome": "V",
+            "opponent": "coventry",
+            "league": "en.1",
+            "season": "2026-27",
+            "neutral": false,
+            "opponent_pre_form_ppg": 0.8
+          },
           {
             "date": "2026-12-26",
             "gf": 0,
@@ -864,45 +877,45 @@
             "season": "2026-27",
             "neutral": false,
             "opponent_pre_form_ppg": 0.8
-          },
-          {
-            "date": "2026-10-25",
-            "gf": 1,
-            "ga": 1,
-            "points": 1,
-            "venue": "away",
-            "outcome": "O",
-            "opponent": "hull",
-            "league": "en.1",
-            "season": "2026-27",
-            "neutral": false,
-            "opponent_pre_form_ppg": 0.6
           }
         ],
-        "last_match_date": "2026-12-26",
-        "days_since_last_match_at_observation": 4,
-        "matches_last_7_days": 1,
-        "matches_last_14_days": 2,
-        "unbeaten_streak": 1,
-        "winless_streak": 2,
+        "last_match_date": "2026-12-30",
+        "days_since_last_match_at_observation": 1,
+        "matches_last_7_days": 2,
+        "matches_last_14_days": 3,
+        "unbeaten_streak": 2,
+        "winless_streak": 0,
         "clean_sheets_last5": 2,
         "both_scored_last5": 3,
-        "opponent_pre_form_ppg_last5": 1.24,
+        "opponent_pre_form_ppg_last5": 0.96,
         "opponent_form_samples": 5,
         "inferred_league_table": {
           "league": "en.1",
           "season": "2026-27",
-          "position": 7,
+          "position": 6,
           "of_teams": 20,
-          "points": 26,
-          "played": 17,
-          "goal_difference": 12,
+          "points": 29,
+          "played": 18,
+          "goal_difference": 14,
           "method": "beräknat enbart från källans färdigspelade matcher; ej officiell tabell"
         }
       },
       "away_facts": {
         "team": "Crystal Palace",
         "last10_matches": [
+          {
+            "date": "2026-12-30",
+            "gf": 0,
+            "ga": 2,
+            "points": 0,
+            "venue": "home",
+            "outcome": "F",
+            "opponent": "bournemouth",
+            "league": "en.1",
+            "season": "2026-27",
+            "neutral": false,
+            "opponent_pre_form_ppg": 0.4
+          },
           {
             "date": "2026-12-27",
             "gf": 1,
@@ -1019,30 +1032,17 @@
             "season": "2026-27",
             "neutral": false,
             "opponent_pre_form_ppg": 1.6
-          },
-          {
-            "date": "2026-10-25",
-            "gf": 0,
-            "ga": 2,
-            "points": 0,
-            "venue": "home",
-            "outcome": "F",
-            "opponent": "newcastle united",
-            "league": "en.1",
-            "season": "2026-27",
-            "neutral": false,
-            "opponent_pre_form_ppg": 0.8
           }
         ],
-        "last_match_date": "2026-12-27",
-        "days_since_last_match_at_observation": 3,
-        "matches_last_7_days": 1,
-        "matches_last_14_days": 2,
-        "unbeaten_streak": 4,
-        "winless_streak": 2,
+        "last_match_date": "2026-12-30",
+        "days_since_last_match_at_observation": 1,
+        "matches_last_7_days": 2,
+        "matches_last_14_days": 3,
+        "unbeaten_streak": 0,
+        "winless_streak": 3,
         "clean_sheets_last5": 0,
-        "both_scored_last5": 5,
-        "opponent_pre_form_ppg_last5": 1.12,
+        "both_scored_last5": 4,
+        "opponent_pre_form_ppg_last5": 1.08,
         "opponent_form_samples": 5,
         "inferred_league_table": {
           "league": "en.1",
@@ -1050,8 +1050,8 @@
           "position": 19,
           "of_teams": 20,
           "points": 13,
-          "played": 17,
-          "goal_difference": -16,
+          "played": 18,
+          "goal_difference": -18,
           "method": "beräknat enbart från källans färdigspelade matcher; ej officiell tabell"
         }
       },
@@ -1115,6 +1115,19 @@
       "home_facts": {
         "team": "Liverpool",
         "last10_matches": [
+          {
+            "date": "2026-12-30",
+            "gf": 5,
+            "ga": 2,
+            "points": 3,
+            "venue": "away",
+            "outcome": "V",
+            "opponent": "aston villa",
+            "league": "en.1",
+            "season": "2026-27",
+            "neutral": false,
+            "opponent_pre_form_ppg": 2.6
+          },
           {
             "date": "2026-12-26",
             "gf": 1,
@@ -1231,45 +1244,45 @@
             "season": "2026-27",
             "neutral": false,
             "opponent_pre_form_ppg": 2.4
-          },
-          {
-            "date": "2026-10-25",
-            "gf": 2,
-            "ga": 0,
-            "points": 3,
-            "venue": "home",
-            "outcome": "V",
-            "opponent": "brighton hove albion",
-            "league": "en.1",
-            "season": "2026-27",
-            "neutral": false,
-            "opponent_pre_form_ppg": 2.6
           }
         ],
-        "last_match_date": "2026-12-26",
-        "days_since_last_match_at_observation": 4,
-        "matches_last_7_days": 1,
-        "matches_last_14_days": 2,
-        "unbeaten_streak": 3,
-        "winless_streak": 1,
+        "last_match_date": "2026-12-30",
+        "days_since_last_match_at_observation": 1,
+        "matches_last_7_days": 2,
+        "matches_last_14_days": 3,
+        "unbeaten_streak": 4,
+        "winless_streak": 0,
         "clean_sheets_last5": 1,
         "both_scored_last5": 3,
-        "opponent_pre_form_ppg_last5": 1.64,
+        "opponent_pre_form_ppg_last5": 1.96,
         "opponent_form_samples": 5,
         "inferred_league_table": {
           "league": "en.1",
           "season": "2026-27",
-          "position": 5,
+          "position": 4,
           "of_teams": 20,
-          "points": 30,
-          "played": 17,
-          "goal_difference": 7,
+          "points": 33,
+          "played": 18,
+          "goal_difference": 10,
           "method": "beräknat enbart från källans färdigspelade matcher; ej officiell tabell"
         }
       },
       "away_facts": {
         "team": "Coventry",
         "last10_matches": [
+          {
+            "date": "2026-12-30",
+            "gf": 1,
+            "ga": 3,
+            "points": 0,
+            "venue": "home",
+            "outcome": "F",
+            "opponent": "brentford",
+            "league": "en.1",
+            "season": "2026-27",
+            "neutral": false,
+            "opponent_pre_form_ppg": 1.2
+          },
           {
             "date": "2026-12-27",
             "gf": 1,
@@ -1386,39 +1399,26 @@
             "season": "2026-27",
             "neutral": false,
             "opponent_pre_form_ppg": 0.2
-          },
-          {
-            "date": "2026-10-24",
-            "gf": 0,
-            "ga": 1,
-            "points": 0,
-            "venue": "home",
-            "outcome": "F",
-            "opponent": "fulham",
-            "league": "en.1",
-            "season": "2026-27",
-            "neutral": false,
-            "opponent_pre_form_ppg": 1.0
           }
         ],
-        "last_match_date": "2026-12-27",
-        "days_since_last_match_at_observation": 3,
-        "matches_last_7_days": 1,
-        "matches_last_14_days": 2,
+        "last_match_date": "2026-12-30",
+        "days_since_last_match_at_observation": 1,
+        "matches_last_7_days": 2,
+        "matches_last_14_days": 3,
         "unbeaten_streak": 0,
-        "winless_streak": 4,
-        "clean_sheets_last5": 1,
-        "both_scored_last5": 3,
-        "opponent_pre_form_ppg_last5": 1.0,
+        "winless_streak": 5,
+        "clean_sheets_last5": 0,
+        "both_scored_last5": 4,
+        "opponent_pre_form_ppg_last5": 1.12,
         "opponent_form_samples": 5,
         "inferred_league_table": {
           "league": "en.1",
           "season": "2026-27",
-          "position": 16,
+          "position": 17,
           "of_teams": 20,
           "points": 16,
-          "played": 17,
-          "goal_difference": -19,
+          "played": 18,
+          "goal_difference": -21,
           "method": "beräknat enbart från källans färdigspelade matcher; ej officiell tabell"
         }
       },
@@ -1429,9 +1429,9 @@
         0.087939698
       ],
       "streck": [
-        74.0,
-        14.0,
-        12.0
+        76.0,
+        13.0,
+        11.0
       ]
     },
     {
@@ -1441,6 +1441,19 @@
       "home_facts": {
         "team": "Nottingham",
         "last10_matches": [
+          {
+            "date": "2026-12-30",
+            "gf": 2,
+            "ga": 2,
+            "points": 1,
+            "venue": "away",
+            "outcome": "O",
+            "opponent": "newcastle united",
+            "league": "en.1",
+            "season": "2026-27",
+            "neutral": false,
+            "opponent_pre_form_ppg": 1.8
+          },
           {
             "date": "2026-12-27",
             "gf": 0,
@@ -1557,38 +1570,25 @@
             "season": "2026-27",
             "neutral": false,
             "opponent_pre_form_ppg": 1.2
-          },
-          {
-            "date": "2026-10-23",
-            "gf": 1,
-            "ga": 1,
-            "points": 1,
-            "venue": "away",
-            "outcome": "O",
-            "opponent": "ipswich town",
-            "league": "en.1",
-            "season": "2026-27",
-            "neutral": false,
-            "opponent_pre_form_ppg": 1.2
           }
         ],
-        "last_match_date": "2026-12-27",
-        "days_since_last_match_at_observation": 3,
-        "matches_last_7_days": 1,
-        "matches_last_14_days": 2,
-        "unbeaten_streak": 0,
-        "winless_streak": 1,
+        "last_match_date": "2026-12-30",
+        "days_since_last_match_at_observation": 1,
+        "matches_last_7_days": 2,
+        "matches_last_14_days": 3,
+        "unbeaten_streak": 1,
+        "winless_streak": 2,
         "clean_sheets_last5": 1,
         "both_scored_last5": 3,
-        "opponent_pre_form_ppg_last5": 1.08,
+        "opponent_pre_form_ppg_last5": 1.12,
         "opponent_form_samples": 5,
         "inferred_league_table": {
           "league": "en.1",
           "season": "2026-27",
-          "position": 14,
+          "position": 13,
           "of_teams": 20,
-          "points": 18,
-          "played": 17,
+          "points": 19,
+          "played": 18,
           "goal_difference": -6,
           "method": "beräknat enbart från källans färdigspelade matcher; ej officiell tabell"
         }
@@ -1596,6 +1596,19 @@
       "away_facts": {
         "team": "Fulham",
         "last10_matches": [
+          {
+            "date": "2026-12-30",
+            "gf": 1,
+            "ga": 2,
+            "points": 0,
+            "venue": "home",
+            "outcome": "F",
+            "opponent": "arsenal",
+            "league": "en.1",
+            "season": "2026-27",
+            "neutral": false,
+            "opponent_pre_form_ppg": 1.8
+          },
           {
             "date": "2026-12-26",
             "gf": 0,
@@ -1712,30 +1725,17 @@
             "season": "2026-27",
             "neutral": false,
             "opponent_pre_form_ppg": 2.0
-          },
-          {
-            "date": "2026-10-24",
-            "gf": 1,
-            "ga": 0,
-            "points": 3,
-            "venue": "away",
-            "outcome": "V",
-            "opponent": "coventry",
-            "league": "en.1",
-            "season": "2026-27",
-            "neutral": false,
-            "opponent_pre_form_ppg": 1.2
           }
         ],
-        "last_match_date": "2026-12-26",
-        "days_since_last_match_at_observation": 4,
-        "matches_last_7_days": 1,
-        "matches_last_14_days": 2,
+        "last_match_date": "2026-12-30",
+        "days_since_last_match_at_observation": 1,
+        "matches_last_7_days": 2,
+        "matches_last_14_days": 3,
         "unbeaten_streak": 0,
-        "winless_streak": 9,
+        "winless_streak": 10,
         "clean_sheets_last5": 0,
         "both_scored_last5": 2,
-        "opponent_pre_form_ppg_last5": 1.8,
+        "opponent_pre_form_ppg_last5": 1.68,
         "opponent_form_samples": 5,
         "inferred_league_table": {
           "league": "en.1",
@@ -1743,8 +1743,8 @@
           "position": 18,
           "of_teams": 20,
           "points": 13,
-          "played": 17,
-          "goal_difference": -12,
+          "played": 18,
+          "goal_difference": -13,
           "method": "beräknat enbart från källans färdigspelade matcher; ej officiell tabell"
         }
       },
@@ -1808,6 +1808,19 @@
       "home_facts": {
         "team": "Sunderland",
         "last10_matches": [
+          {
+            "date": "2026-12-30",
+            "gf": 0,
+            "ga": 2,
+            "points": 0,
+            "venue": "away",
+            "outcome": "F",
+            "opponent": "manchester united",
+            "league": "en.1",
+            "season": "2026-27",
+            "neutral": false,
+            "opponent_pre_form_ppg": 1.2
+          },
           {
             "date": "2026-12-26",
             "gf": 2,
@@ -1924,39 +1937,26 @@
             "season": "2026-27",
             "neutral": false,
             "opponent_pre_form_ppg": 1.2
-          },
-          {
-            "date": "2026-10-25",
-            "gf": 0,
-            "ga": 0,
-            "points": 1,
-            "venue": "home",
-            "outcome": "O",
-            "opponent": "leeds united",
-            "league": "en.1",
-            "season": "2026-27",
-            "neutral": false,
-            "opponent_pre_form_ppg": 1.2
           }
         ],
-        "last_match_date": "2026-12-26",
-        "days_since_last_match_at_observation": 4,
-        "matches_last_7_days": 1,
-        "matches_last_14_days": 2,
-        "unbeaten_streak": 4,
-        "winless_streak": 0,
+        "last_match_date": "2026-12-30",
+        "days_since_last_match_at_observation": 1,
+        "matches_last_7_days": 2,
+        "matches_last_14_days": 3,
+        "unbeaten_streak": 0,
+        "winless_streak": 1,
         "clean_sheets_last5": 2,
-        "both_scored_last5": 3,
-        "opponent_pre_form_ppg_last5": 1.28,
+        "both_scored_last5": 2,
+        "opponent_pre_form_ppg_last5": 1.12,
         "opponent_form_samples": 5,
         "inferred_league_table": {
           "league": "en.1",
           "season": "2026-27",
-          "position": 15,
+          "position": 16,
           "of_teams": 20,
           "points": 17,
-          "played": 17,
-          "goal_difference": -9,
+          "played": 18,
+          "goal_difference": -11,
           "method": "beräknat enbart från källans färdigspelade matcher; ej officiell tabell"
         }
       },
@@ -2095,7 +2095,7 @@
           }
         ],
         "last_match_date": "2026-12-29",
-        "days_since_last_match_at_observation": 1,
+        "days_since_last_match_at_observation": 2,
         "matches_last_7_days": 2,
         "matches_last_14_days": 3,
         "unbeaten_streak": 0,
@@ -2107,7 +2107,7 @@
         "inferred_league_table": {
           "league": "en.1",
           "season": "2026-27",
-          "position": 10,
+          "position": 11,
           "of_teams": 20,
           "points": 25,
           "played": 18,
@@ -2307,7 +2307,7 @@
           }
         ],
         "last_match_date": "2026-12-29",
-        "days_since_last_match_at_observation": 1,
+        "days_since_last_match_at_observation": 2,
         "matches_last_7_days": 2,
         "matches_last_14_days": 3,
         "unbeaten_streak": 0,
@@ -2462,7 +2462,7 @@
           }
         ],
         "last_match_date": "2026-12-29",
-        "days_since_last_match_at_observation": 1,
+        "days_since_last_match_at_observation": 2,
         "matches_last_7_days": 2,
         "matches_last_14_days": 3,
         "unbeaten_streak": 3,
@@ -2658,7 +2658,7 @@
           }
         ],
         "last_match_date": "2026-12-29",
-        "days_since_last_match_at_observation": 1,
+        "days_since_last_match_at_observation": 2,
         "matches_last_7_days": 2,
         "matches_last_14_days": 3,
         "unbeaten_streak": 1,
@@ -2813,7 +2813,7 @@
           }
         ],
         "last_match_date": "2026-12-29",
-        "days_since_last_match_at_observation": 1,
+        "days_since_last_match_at_observation": 2,
         "matches_last_7_days": 2,
         "matches_last_14_days": 4,
         "unbeaten_streak": 0,
@@ -3001,7 +3001,7 @@
           }
         ],
         "last_match_date": "2026-12-29",
-        "days_since_last_match_at_observation": 1,
+        "days_since_last_match_at_observation": 2,
         "matches_last_7_days": 2,
         "matches_last_14_days": 3,
         "unbeaten_streak": 5,
@@ -3156,7 +3156,7 @@
           }
         ],
         "last_match_date": "2026-12-29",
-        "days_since_last_match_at_observation": 1,
+        "days_since_last_match_at_observation": 2,
         "matches_last_7_days": 2,
         "matches_last_14_days": 3,
         "unbeaten_streak": 0,
@@ -3208,9 +3208,9 @@
         0.085658634
       ],
       "streck": [
-        70.0,
+        71.0,
         16.0,
-        14.0
+        13.0
       ]
     },
     {
@@ -3352,7 +3352,7 @@
           }
         ],
         "last_match_date": "2026-12-29",
-        "days_since_last_match_at_observation": 1,
+        "days_since_last_match_at_observation": 2,
         "matches_last_7_days": 2,
         "matches_last_14_days": 3,
         "unbeaten_streak": 1,
@@ -3507,7 +3507,7 @@
           }
         ],
         "last_match_date": "2026-12-29",
-        "days_since_last_match_at_observation": 1,
+        "days_since_last_match_at_observation": 2,
         "matches_last_7_days": 2,
         "matches_last_14_days": 3,
         "unbeaten_streak": 0,
@@ -3695,7 +3695,7 @@
           }
         ],
         "last_match_date": "2026-12-29",
-        "days_since_last_match_at_observation": 1,
+        "days_since_last_match_at_observation": 2,
         "matches_last_7_days": 2,
         "matches_last_14_days": 3,
         "unbeaten_streak": 3,
@@ -3850,7 +3850,7 @@
           }
         ],
         "last_match_date": "2026-12-29",
-        "days_since_last_match_at_observation": 1,
+        "days_since_last_match_at_observation": 2,
         "matches_last_7_days": 2,
         "matches_last_14_days": 3,
         "unbeaten_streak": 1,
@@ -4036,7 +4036,7 @@
           }
         ],
         "last_match_date": "2026-09-20",
-        "days_since_last_match_at_observation": 101,
+        "days_since_last_match_at_observation": 102,
         "matches_last_7_days": 0,
         "matches_last_14_days": 0,
         "unbeaten_streak": 0,
@@ -4054,9 +4054,9 @@
         0.348650968
       ],
       "streck": [
-        34.0,
+        33.0,
         29.0,
-        37.0
+        38.0
       ]
     },
     {
@@ -4100,8 +4100,8 @@
         0.372455447
       ],
       "streck": [
-        32.0,
-        27.0,
+        31.0,
+        28.0,
         41.0
       ]
     }
