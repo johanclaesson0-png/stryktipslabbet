@@ -23,3 +23,16 @@ Lagseger för icke-favorit, marknadsodds 15–36 %, kvot odds/streck 1,1–1,5. 
 ### Oberoende prov av skrällistan (2026-12-27)
 
 Streck från Stryktipset.org:s sammanställning (Svenska Spels uppgifter) kopplades till marknadens snittodds före match för september 2020–december 2021, en period som inte användes när regeln valdes. 142 tecken uppfyllde regeln; 25,4 % slog in mot 26,9 % enligt oddsen och 21,2 % enligt strecken. Ingen träffördel mot oddsen kunde bekräftas. Osäkerheten är stor (ungefär ±7 procentenheter) och Championship/League One 2020/21 saknas i underlaget. Regeln är oförändrad.
+
+### Större oberoende prov (2027-01-01)
+
+Folkets streck 2013–2021 (Stryktipset.org, uppgifter från Svenska Spel) kopplades till marknadens snittodds före match. 6 402 av 9 180 matcher 2013–2026 kopplades, utan avvikande resultat. Rådata publiceras inte.
+
+| Tecken, 2013–dec 2021 | Antal | Slog in | Odds | Streck |
+|---|---:|---:|---:|---:|
+| Skrällistan (kvot 1,1–1,5) | 1 722 | 26,9 % | 26,8 % | 21,2 % |
+| Kvot 1,5 eller mer | 710 | 22,5 % | 23,3 % | 13,9 % |
+| Ej understreckade lagskrällar | 1 084 | 29,4 % | 29,9 % | 31,5 % |
+| Understreckade kryss | 1 768 | 22,8 % | 25,2 % | 20,0 % |
+
+Ingen träffördel mot oddsen bekräftades. Mönstren för lag med tur (mål mot skott på mål) krympte på orörda säsonger till ungefär 1–2 procentenheter och försvann i England 1–3 mot Pinnacles slutodds. En korrigering av oddsen för favoritbias (exponent 1,077 skattad på England 2005–2020) förbättrade stora ligadata marginellt men inte Svenska Spels odds eller antalet rätt på 241 omgångar. Inga regler eller vikter är ändrade.
