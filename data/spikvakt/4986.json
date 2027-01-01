@@ -2,10 +2,10 @@
   "schema": "stryktipslabbet-spikvakt-v1",
   "version": "spikvakt-fixed-2026-11-13-v1",
   "draw_number": 4986,
-  "source_observed_at_utc": "2027-01-01T08:16:03.497854+00:00",
+  "source_observed_at_utc": "2027-01-01T13:49:45.206342+00:00",
   "reg_close_time": "2027-01-02T14:59:00+00:00",
-  "source_snapshot_sha256": "b4a821eb6b33bfc5e49171fc0fcf27b8e3cb81adf16c9d4a275e9895e715d407",
-  "created_at_utc": "2027-01-01T08:16:03.991105+00:00",
+  "source_snapshot_sha256": "880139b6ea8f2f4cf79bdecf30450c1c2510268f1fddd298e31571877858a7f5",
+  "created_at_utc": "2027-01-01T13:49:45.699832+00:00",
   "spike_threshold": 0.55,
   "x_threshold": 0.27,
   "safe_penalty": 0.85,
@@ -29,7 +29,7 @@
         "1X2",
         "1X2"
       ],
-      "baseline_p13": 0.057557344,
+      "baseline_p13": 0.058533433,
       "baseline_miss_risk_spikes": 2,
       "baseline_x_included": 7,
       "risk_report": {
@@ -61,10 +61,10 @@
             "home": "Brentford",
             "away": "Crystal Palace",
             "chosen": "1",
-            "estimated_miss_probability": 0.408031,
+            "estimated_miss_probability": 0.392433,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.227151,
+            "extra_outcome_probability": 0.222314,
             "cost_if_added_without_rebalancing": 2916
           },
           {
@@ -94,10 +94,10 @@
             "home": "Arsenal",
             "away": "Ipswich",
             "chosen": "1",
-            "estimated_miss_probability": 0.159623,
+            "estimated_miss_probability": 0.167311,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.108315,
+            "extra_outcome_probability": 0.115597,
             "cost_if_added_without_rebalancing": 2916
           }
         ],
@@ -123,7 +123,7 @@
             "1X2",
             "1X2"
           ],
-          "estimated_p13": 0.057557344,
+          "estimated_p13": 0.058533433,
           "miss_risk_spikes": 2,
           "x_included": 7
         },
@@ -146,7 +146,7 @@
             "1X2",
             "1X2"
           ],
-          "estimated_p13": 0.057557344,
+          "estimated_p13": 0.058533433,
           "miss_risk_spikes": 2,
           "x_included": 7
         }
@@ -170,7 +170,7 @@
         "12",
         "12"
       ],
-      "baseline_p13": 0.0074223,
+      "baseline_p13": 0.007581791,
       "baseline_miss_risk_spikes": 3,
       "baseline_x_included": 1,
       "risk_report": {
@@ -213,10 +213,10 @@
             "home": "Brentford",
             "away": "Crystal Palace",
             "chosen": "1",
-            "estimated_miss_probability": 0.408031,
+            "estimated_miss_probability": 0.392433,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.227151,
+            "extra_outcome_probability": 0.222314,
             "cost_if_added_without_rebalancing": 192
           },
           {
@@ -246,10 +246,10 @@
             "home": "Arsenal",
             "away": "Ipswich",
             "chosen": "1",
-            "estimated_miss_probability": 0.159623,
+            "estimated_miss_probability": 0.167311,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.108315,
+            "extra_outcome_probability": 0.115597,
             "cost_if_added_without_rebalancing": 192
           }
         ],
@@ -265,22 +265,22 @@
             "requires_rebalancing": true
           },
           {
-            "number": 12,
-            "home": "Levante",
-            "away": "Valencia",
-            "x_probability": 0.2831,
-            "crowd_x_percentage": 29.0,
-            "x_minus_crowd_percentage_points": -0.69,
-            "extra_row_cost_to_include_x_alone": 144,
-            "requires_rebalancing": true
-          },
-          {
             "number": 11,
             "home": "Gillingham",
             "away": "Exeter",
             "x_probability": 0.282612,
             "crowd_x_percentage": 28.0,
             "x_minus_crowd_percentage_points": 0.261,
+            "extra_row_cost_to_include_x_alone": 144,
+            "requires_rebalancing": true
+          },
+          {
+            "number": 12,
+            "home": "Levante",
+            "away": "Valencia",
+            "x_probability": 0.2804,
+            "crowd_x_percentage": 30.0,
+            "x_minus_crowd_percentage_points": -1.96,
             "extra_row_cost_to_include_x_alone": 144,
             "requires_rebalancing": true
           },
@@ -316,7 +316,7 @@
             "12",
             "12"
           ],
-          "estimated_p13": 0.0074223,
+          "estimated_p13": 0.007581791,
           "miss_risk_spikes": 3,
           "x_included": 1
         },
@@ -339,7 +339,7 @@
             "12",
             "12"
           ],
-          "estimated_p13": 0.0074223,
+          "estimated_p13": 0.007581791,
           "miss_risk_spikes": 3,
           "x_included": 1
         }
