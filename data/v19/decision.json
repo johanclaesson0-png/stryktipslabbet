@@ -1,10 +1,10 @@
 {
   "schema": "stryktipslabbet-decision-studio-v19",
   "draw_number": 4986,
-  "observed_at_utc": "2027-01-02T03:29:37.175783+00:00",
+  "observed_at_utc": "2027-01-02T06:07:14.171113+00:00",
   "reg_close_time": "2027-01-02T14:59:00+00:00",
-  "source_snapshot_sha256": "99249bf3167feebd75b36027142f61146bc80183c96fe6bbe115b8466105d1b4",
-  "created_at_utc": "2027-01-02T03:29:51.463568+00:00",
+  "source_snapshot_sha256": "1667c6e6784dfc5aa85a7e929ba9776de4b2dbe7a921fc736c7b68440d55b998",
+  "created_at_utc": "2027-01-02T06:07:22.727446+00:00",
   "status": "förhandsfryst – experimentella alternativ, ingen automatisk ändring",
   "models_available": [
     "form",
@@ -21,9 +21,9 @@
       "home": "Bournemouth",
       "away": "Aston Villa",
       "market_p": [
-        0.428177,
-        0.256906,
-        0.314917
+        0.447569,
+        0.256764,
+        0.295667
       ],
       "crowd_p": [
         0.36,
@@ -31,17 +31,17 @@
         0.37
       ],
       "market_minus_crowd_pp": [
-        6.82,
-        -1.31,
-        -5.51
+        8.76,
+        -1.32,
+        -7.43
       ],
       "form_delta_pp": [
         -3.17,
-        -0.02,
-        3.19
+        0.07,
+        3.1
       ],
       "most_likely_sign": "1",
-      "market_favourite_prob_pct": 42.8,
+      "market_favourite_prob_pct": 44.8,
       "baseline_choices": {
         "100": "12",
         "1800": "1X2"
@@ -52,12 +52,12 @@
           "1800": "1X2"
         },
         "value": {
-          "100": "12",
-          "1800": "1X2"
+          "100": "1",
+          "1800": "1"
         }
       },
-      "review_priority": 8.09,
-      "explanation": "Inga stora skillnader mellan tillgängliga analyser."
+      "review_priority": 15.03,
+      "explanation": "Marknad och folket skiljer sig tydligt; granska spiken/garderingen."
     },
     {
       "number": 2,
@@ -198,14 +198,14 @@
         0.212624
       ],
       "crowd_p": [
-        0.56,
+        0.55,
         0.28,
-        0.16
+        0.17
       ],
       "market_minus_crowd_pp": [
-        -3.7,
+        -2.7,
         -1.57,
-        5.26
+        4.26
       ],
       "form_delta_pp": [
         3.61,
@@ -228,7 +228,7 @@
           "1800": "1"
         }
       },
-      "review_priority": 6.7,
+      "review_priority": 5.7,
       "explanation": "Inga stora skillnader mellan tillgängliga analyser."
     },
     {
@@ -236,9 +236,9 @@
       "home": "Sunderland",
       "away": "Hull",
       "market_p": [
-        0.477402,
-        0.290717,
-        0.231881
+        0.476182,
+        0.291395,
+        0.232422
       ],
       "crowd_p": [
         0.45,
@@ -246,9 +246,9 @@
         0.26
       ],
       "market_minus_crowd_pp": [
-        2.74,
-        0.07,
-        -2.81
+        2.62,
+        0.14,
+        -2.76
       ],
       "form_delta_pp": [
         0.44,
@@ -256,23 +256,23 @@
         -0.33
       ],
       "most_likely_sign": "1",
-      "market_favourite_prob_pct": 47.7,
+      "market_favourite_prob_pct": 47.6,
       "baseline_choices": {
         "100": "1",
         "1800": "1X"
       },
       "experimental_choices": {
         "form": {
-          "100": "1",
+          "100": "1X",
           "1800": "1X"
         },
         "value": {
-          "100": "1",
+          "100": "1X",
           "1800": "1X"
         }
       },
-      "review_priority": 2.99,
-      "explanation": "Inga stora skillnader mellan tillgängliga analyser."
+      "review_priority": 7.93,
+      "explanation": "Experimenten väljer andra tecken – jämför, men byt inte automatiskt."
     },
     {
       "number": 7,
@@ -311,11 +311,11 @@
         },
         "value": {
           "100": "2",
-          "1800": "2"
+          "1800": "1X2"
         }
       },
-      "review_priority": 3.96,
-      "explanation": "Inga stora skillnader mellan tillgängliga analyser."
+      "review_priority": 6.46,
+      "explanation": "Experimenten väljer andra tecken – jämför, men byt inte automatiskt."
     },
     {
       "number": 8,
@@ -349,7 +349,7 @@
       },
       "experimental_choices": {
         "form": {
-          "100": "12",
+          "100": "1",
           "1800": "1X2"
         },
         "value": {
@@ -357,7 +357,7 @@
           "1800": "1X2"
         }
       },
-      "review_priority": 16.9,
+      "review_priority": 19.4,
       "explanation": "Marknad och folket skiljer sig tydligt; granska spiken/garderingen."
     },
     {
@@ -537,9 +537,9 @@
       "home": "Brest",
       "away": "Marseille",
       "market_p": [
-        0.361247,
-        0.263612,
-        0.375141
+        0.350288,
+        0.265083,
+        0.38463
       ],
       "crowd_p": [
         0.3,
@@ -547,9 +547,9 @@
         0.42
       ],
       "market_minus_crowd_pp": [
-        6.12,
-        -1.64,
-        -4.49
+        5.03,
+        -1.49,
+        -3.54
       ],
       "form_delta_pp": [
         0.0,
@@ -557,7 +557,7 @@
         0.0
       ],
       "most_likely_sign": "2",
-      "market_favourite_prob_pct": 37.5,
+      "market_favourite_prob_pct": 38.5,
       "baseline_choices": {
         "100": "12",
         "1800": "1X2"
@@ -572,7 +572,7 @@
           "1800": "1X2"
         }
       },
-      "review_priority": 6.12,
+      "review_priority": 5.03,
       "explanation": "Inga stora skillnader mellan tillgängliga analyser."
     }
   ],
@@ -606,19 +606,19 @@
             "1",
             "1",
             "1",
-            "1",
+            "1X",
             "2",
-            "12",
+            "1",
             "1",
             "1X2",
             "12",
             "12",
             "12"
           ],
-          "changes": 0,
+          "changes": 2,
           "same_cost": true,
-          "market_probability_baseline": 0.00777663,
-          "market_probability_experiment": 0.00777663,
+          "market_probability_baseline": 0.007742759,
+          "market_probability_experiment": 0.007182385,
           "activated": false
         },
         {
@@ -626,12 +626,12 @@
           "title": "Streckvärdescenario",
           "status": "endast experimentella systemjämförelser",
           "choices": [
-            "12",
             "1",
             "1",
             "1",
             "1",
             "1",
+            "1X",
             "2",
             "12",
             "1",
@@ -640,10 +640,10 @@
             "12",
             "12"
           ],
-          "changes": 2,
+          "changes": 4,
           "same_cost": true,
-          "market_probability_baseline": 0.00777663,
-          "market_probability_experiment": 0.00772017,
+          "market_probability_baseline": 0.007742759,
+          "market_probability_experiment": 0.007461282,
           "activated": false
         }
       ]
@@ -688,8 +688,8 @@
           ],
           "changes": 0,
           "same_cost": true,
-          "market_probability_baseline": 0.060982098,
-          "market_probability_experiment": 0.060982098,
+          "market_probability_baseline": 0.060939126,
+          "market_probability_experiment": 0.060939126,
           "activated": false
         },
         {
@@ -697,13 +697,13 @@
           "title": "Streckvärdescenario",
           "status": "endast experimentella systemjämförelser",
           "choices": [
-            "1X2",
+            "1",
             "1",
             "1",
             "1",
             "1",
             "1X",
-            "2",
+            "1X2",
             "1X2",
             "1",
             "1X2",
@@ -711,10 +711,10 @@
             "1X2",
             "1X2"
           ],
-          "changes": 0,
+          "changes": 2,
           "same_cost": true,
-          "market_probability_baseline": 0.060982098,
-          "market_probability_experiment": 0.060982098,
+          "market_probability_baseline": 0.060939126,
+          "market_probability_experiment": 0.054962914,
           "activated": false
         }
       ]
@@ -722,18 +722,18 @@
   ],
   "review_order": [
     8,
+    1,
     11,
     12,
     10,
-    1,
+    6,
+    7,
     5,
-    13,
     4,
+    13,
     2,
     9,
-    3,
-    7,
-    6
+    3
   ],
   "warnings": [
     "Streck−marknad i procentenheter är inte verifierat vinstvärde.",
