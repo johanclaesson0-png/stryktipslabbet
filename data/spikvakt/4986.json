@@ -2,10 +2,10 @@
   "schema": "stryktipslabbet-spikvakt-v1",
   "version": "spikvakt-fixed-2026-11-13-v1",
   "draw_number": 4986,
-  "source_observed_at_utc": "2027-01-02T06:07:14.171113+00:00",
+  "source_observed_at_utc": "2027-01-02T10:51:37.922990+00:00",
   "reg_close_time": "2027-01-02T14:59:00+00:00",
-  "source_snapshot_sha256": "1667c6e6784dfc5aa85a7e929ba9776de4b2dbe7a921fc736c7b68440d55b998",
-  "created_at_utc": "2027-01-02T06:07:14.599781+00:00",
+  "source_snapshot_sha256": "1e320a546bf0fc2a9d099c5e5f370fafb2e3379df824845f21416017848743b6",
+  "created_at_utc": "2027-01-02T10:51:38.258399+00:00",
   "spike_threshold": 0.55,
   "x_threshold": 0.27,
   "safe_penalty": 0.85,
@@ -29,7 +29,7 @@
         "1X2",
         "1X2"
       ],
-      "baseline_p13": 0.060939126,
+      "baseline_p13": 0.060681177,
       "baseline_miss_risk_spikes": 2,
       "baseline_x_included": 7,
       "risk_report": {
@@ -72,10 +72,10 @@
             "home": "Stockport",
             "away": "Burton",
             "chosen": "1",
-            "estimated_miss_probability": 0.265099,
+            "estimated_miss_probability": 0.272877,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.171032,
+            "extra_outcome_probability": 0.178351,
             "cost_if_added_without_rebalancing": 2916
           },
           {
@@ -94,10 +94,10 @@
             "home": "Arsenal",
             "away": "Ipswich",
             "chosen": "1",
-            "estimated_miss_probability": 0.166129,
+            "estimated_miss_probability": 0.169222,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.11478,
+            "extra_outcome_probability": 0.12254,
             "cost_if_added_without_rebalancing": 2916
           }
         ],
@@ -123,7 +123,7 @@
             "1X2",
             "1X2"
           ],
-          "estimated_p13": 0.060939126,
+          "estimated_p13": 0.060681177,
           "miss_risk_spikes": 2,
           "x_included": 7
         },
@@ -146,7 +146,7 @@
             "1X2",
             "1X2"
           ],
-          "estimated_p13": 0.060939126,
+          "estimated_p13": 0.060681177,
           "miss_risk_spikes": 2,
           "x_included": 7
         }
@@ -170,7 +170,7 @@
         "12",
         "12"
       ],
-      "baseline_p13": 0.007742759,
+      "baseline_p13": 0.007609367,
       "baseline_miss_risk_spikes": 3,
       "baseline_x_included": 1,
       "risk_report": {
@@ -180,10 +180,10 @@
             "home": "Sunderland",
             "away": "Hull",
             "chosen": "1",
-            "estimated_miss_probability": 0.523818,
+            "estimated_miss_probability": 0.51629,
             "high_risk": true,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.291395,
+            "extra_outcome_probability": 0.29167,
             "cost_if_added_without_rebalancing": 192
           },
           {
@@ -224,10 +224,10 @@
             "home": "Stockport",
             "away": "Burton",
             "chosen": "1",
-            "estimated_miss_probability": 0.265099,
+            "estimated_miss_probability": 0.272877,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.171032,
+            "extra_outcome_probability": 0.178351,
             "cost_if_added_without_rebalancing": 192
           },
           {
@@ -246,10 +246,10 @@
             "home": "Arsenal",
             "away": "Ipswich",
             "chosen": "1",
-            "estimated_miss_probability": 0.166129,
+            "estimated_miss_probability": 0.169222,
             "high_risk": false,
             "suggested_second_sign": "X",
-            "extra_outcome_probability": 0.11478,
+            "extra_outcome_probability": 0.12254,
             "cost_if_added_without_rebalancing": 192
           }
         ],
@@ -258,10 +258,20 @@
             "number": 6,
             "home": "Sunderland",
             "away": "Hull",
-            "x_probability": 0.291395,
-            "crowd_x_percentage": 29.0,
-            "x_minus_crowd_percentage_points": 0.14,
+            "x_probability": 0.29167,
+            "crowd_x_percentage": 30.0,
+            "x_minus_crowd_percentage_points": -0.833,
             "extra_row_cost_to_include_x_alone": 192,
+            "requires_rebalancing": true
+          },
+          {
+            "number": 12,
+            "home": "Levante",
+            "away": "Valencia",
+            "x_probability": 0.28789,
+            "crowd_x_percentage": 31.0,
+            "x_minus_crowd_percentage_points": -2.211,
+            "extra_row_cost_to_include_x_alone": 144,
             "requires_rebalancing": true
           },
           {
@@ -269,18 +279,8 @@
             "home": "Gillingham",
             "away": "Exeter",
             "x_probability": 0.282612,
-            "crowd_x_percentage": 28.0,
-            "x_minus_crowd_percentage_points": 0.261,
-            "extra_row_cost_to_include_x_alone": 144,
-            "requires_rebalancing": true
-          },
-          {
-            "number": 12,
-            "home": "Levante",
-            "away": "Valencia",
-            "x_probability": 0.278282,
-            "crowd_x_percentage": 30.0,
-            "x_minus_crowd_percentage_points": -2.172,
+            "crowd_x_percentage": 27.0,
+            "x_minus_crowd_percentage_points": 1.261,
             "extra_row_cost_to_include_x_alone": 144,
             "requires_rebalancing": true
           },
@@ -288,9 +288,9 @@
             "number": 8,
             "home": "Cambridge",
             "away": "Mansfield",
-            "x_probability": 0.275796,
+            "x_probability": 0.281799,
             "crowd_x_percentage": 26.0,
-            "x_minus_crowd_percentage_points": 1.58,
+            "x_minus_crowd_percentage_points": 2.18,
             "extra_row_cost_to_include_x_alone": 144,
             "requires_rebalancing": true
           }
@@ -316,7 +316,7 @@
             "12",
             "12"
           ],
-          "estimated_p13": 0.007742759,
+          "estimated_p13": 0.007609367,
           "miss_risk_spikes": 3,
           "x_included": 1
         },
@@ -339,7 +339,7 @@
             "12",
             "12"
           ],
-          "estimated_p13": 0.007742759,
+          "estimated_p13": 0.007609367,
           "miss_risk_spikes": 3,
           "x_included": 1
         }
